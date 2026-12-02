@@ -282,6 +282,23 @@ else
   echo "[cold] 无检查点，冷启动"
 fi
 
+# ── 依赖自愈钩子（2026-12-02 加）──
+# 沙箱的 /opt 属易失层，重置后 onnxruntime / curl_cffi / tokenizers / daemon 会消失。
+# 本会话连撞三次才醒悟：每次手动重装是浪费，应该在会话开头就自动对账。
+# 依据 Crusoe 官方支持文档：容器易失层每次重建都回滚基础镜像，标准解法是幂等 bootstrap。
+if [ "$MODE" != "check" ] && [ -f /sandbox/workspace/skills/own-search/scripts/heal.sh ]; then
+  echo ""
+  bash /sandbox/workspace/skills/own-search/scripts/heal.sh 2>&1 | tail -3
+fi
+
+# ── 环境体检（2026-12-02 加）──
+# heal 只保证「能跑」，env_doctor 说明「环境状态如何」：fuse 盘、真实可写空间、
+# 内存、网络（直连 / 代抓通道）、外部工具。只读，不改任何东西。
+if [ "$MODE" != "check" ] && [ -f /sandbox/workspace/skills/own-search/scripts/env_doctor.sh ]; then
+  echo ""
+  bash /sandbox/workspace/skills/own-search/scripts/env_doctor.sh 2>&1 | tail -6
+fi
+
 [ "$failed" -gt 0 ] && exit 2
 [ "$MODE" = "check" ] && [ "$drift" -gt 0 ] && exit 2
 exit 0
