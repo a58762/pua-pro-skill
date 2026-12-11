@@ -129,3 +129,11 @@ PUA #21 复用门有原则缺清单,此清单补齐:
 - **21 项静态 lint + 测试测试**:harness 扫整棵 skill 树(含 scripts/references)查 `curl|sh`/`rm -rf`/base64/外发 POST/泄露凭证;smells 是 WARN 不是 verdict,人工裁决;并反向测试测试本身(#13 bug 变回归)。
 - **staging-drift 检测**:晋升后与 staging/ 做 diff,漂移告警。
 成立条件:有 staging 目录与 CI lint;单人无 CI 时至少保留 tests.md 真实运行+Last verified 日期+晋升前盲测。
+
+## §2f Harness Check 具体化与指令文件 A/B(源自 GitHub 一手源,2026-12-09)
+逐行读一手 README,把 #41 的 Harness Check 从原则补成可执行的边界数字:
+- **harness 加载矩阵实测**(NVIDIA/SkillEvaluator,Apache 2.0,arXiv:2608.20614):同一 skill 在不同 harness 的加载状态不同——codex 把 description 截到 1021 字符+省略号(degraded)、claude-code 不扫描 `.agents/skills`(not loaded)、copilot-cli 用 UTF-16 单位计数 1028 超 1024 上限(not loaded)、opencode/hermes/openclaw loads。**关键**:description 上限按 UTF-16 单位算,中文/emoji 等 BMP 外字符占 2 单位——这与 PUA 既有"前 80 字节/建议<500 字符"互补,补一条"按 UTF-16 单位数,非字节非字符"。零 API key 即可跑 harness-check。
+- **三层 tier 分工**:Tier1 validation(质量/schema/版本/PII/license/Unicode/脚本 lint+harness check+安全扫描,500+ 静态规则)/Tier2 dedup(重复与重叠,含跨 skill 目录)/Tier3 live agent eval(真正测 skill 是否提升任务结果)。对口 #41 三层 eval,增量=静态门具体化为 11 项 CI check + 安全扫描器(SkillSpector/Gitleaks/Bandit/Semgrep)。
+- **确定性 A/B 无 LLM judge**(perron/skilleval):同一 case 跑 with/without skill,用 `contains/not_contains/regex/exit_code/file_exists/file_contains` 六种确定性 check 打分,无需 API key、CI hermetic。这是 #42 A/B eval 的最低成本落地——行为可验证的 skill 用确定性 check 即可,不必上 LLM judge。
+- **指令文件 Keep Test 六准则**(vltansky/agents-md-evals):指令文件每条规则须过 Specificity/Behavior change/Surprise/Pain/Frequency/No feedback loop 至少一条,否则 A/B 不区分即删。其硬数据:25/26 断言在有/无 755 行指令文件下同样通过——与 PUA v6.0-lean"知识已内化基座"的 A/B 盲评结论**外部互证**。Clean Baseline Protocol:不能口头叫 agent"忽略 CLAUDE.md",必须物理移走文件(7 阶段隔离)——A/B 门控的操作细节(#42)。
+成立条件:有目标 harness 与可移走的指令文件;多 harness 场景逐个跑加载矩阵,单 harness 只对该 harness 下结论。

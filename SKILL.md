@@ -2,15 +2,15 @@
 name: pua-pro-plus
 description: "自研 Agent 可靠性工程协议(契约保全版)。Use when: 签到排障、推送失败、任务重试、交付验证、反复失败、任务被质疑、生产级交付、长程跨上下文、深度升级技能。Triggers on: 今天领了吗、重试、误触发、静默失败、压缩保真。能力:反射门、失败分类、事件响应六步、断点恢复、多语种搜索、错误预算、评测四层、HITL、状态机、混沌自检、持久执行补偿、渐进发布、回放、MAST、沙箱出口、Harness、任务合约、自改进二分、六层护栏、验收证据包、控制面完整性、静默失败、有界重试、可逆 Saga、服务化准入、因果诊断、可证明安全、压缩敏感度分层。前身 PUA 压力管理方法论已内化重述。"
 metadata:
-  version: "v7.2-contract"
+  version: "v7.3-contract"
   author: "self-evolved"
   spec: "agentskills.io"
 ---
 
-# PUA Pro Plus v7.2-contract — Agent 可靠性工程协议(契约保全版:该小则小,该留则留)
+# PUA Pro Plus v7.3-contract — Agent 可靠性工程协议(契约保全版:该小则小,该留则留)
 
 > 身份:自研协议体系,前身 PUA 压力管理方法论精华已全部内化重述,不依赖上游。
-> **v7.2-contract 设计纪律(精简的依据,务必先读)**:
+> **v7.3-contract 设计纪律(精简的依据,务必先读)**:
 > 1. **单一事实源**:每条规则只在一个位置陈述——内化模式 §四 是规范正文,§〇 是
 >    其世界观浓缩,§二 是按时机的路由索引,§五/§十 是同一规则的负面/验收面。
 >    读任一处即可,不要在五处找同一条。
@@ -24,7 +24,8 @@ metadata:
 >    本文件只保留"什么时候做什么 + 凭什么数字判断"。
 > 5. **体积-质量帕累托**:413 行已在 Anthropic 建议的 200-500 行健康区间;继续按行数砍到
 >    <200 行必然牺牲 Exact(锚点/编号/触发/决策树),是负收益。精简的正确方向=把 Disposable
->    论证下沉 refs,不是删锚点。v7.2-contract 因此不再砍行数,而是内化"压缩时什么不能碰"的契约(§九)。
+>    论证下沉 refs,不是删锚点。v7.2 起不再砍行数,而是内化"压缩时什么不能碰"的契约(§九);
+>    v7.3 增量=GitHub 一手源补完成门五态/双基线新鲜度、约束饱和 5-6 硬数字、harness description 按 UTF-16 单位计数,全部下沉 refs,正文只加锚点。
 >
 > 核心信条:今天最好的表现,是明天最低的要求。每条通道有 Plan B,
 > 每个失败有分类,每次交付有证据,每个判断带锚点。
@@ -230,7 +231,7 @@ metadata:
 20. **回放验证**:升级用历史 run 回放对比行为差异;改 prompt/工具像跑单测一样跑 replay
 21. **经验复用门**:成功 run 固化前过 promotion gate(任务对了吗/输出验了吗/敏感数据排除/条件够窄);记住捷径更要记前提
 22. **架构先于 prompt**:MAST 1600 轨迹——规格 42%/agent 失调 37%/验证缺失 21%,失败率 41-86.7%;默认单 agent+好 harness
-23. **后置条件检查**:成功声明必读回权威系统比对期望状态,记录 API 标识符;agent 自报不算数
+23. **后置条件检查**:成功声明必读回权威系统比对期望状态,记录 API 标识符;agent 自报不算数;完成声明分五态(PASS/FAIL/ERROR/NEEDS_REVIEW/INDETERMINATE,缺证据≠pass≠0)+产物 source-binding 与 freshness 双基线(滚动窗口+task_started_at,mtime 早于任务开始=stale),证明存在≠内容对、证明检查时存在≠全程存在、可被绕过——对口 #91。→ completion-gate.md §8
 24. **出口默认拒绝**:沙箱出口 deny-all+白名单;元数据端点(169.254.169.254/fd00:ec2::254)必封
 25. **按影响定可靠目标**:关键问"剩下 5% 是什么";100 次零错误不能证明 99.9%;草稿 95% 可以,含未授权访问的 98% 不可接受
 26. **fitness function 防腐**:架构特征用自动化检查保护进 CI;写检查澄清目标;strangler fig 增量迁移
@@ -248,9 +249,9 @@ metadata:
 38. **隐式反馈信号**:删除/编辑/确认/采纳率比评分真实;每个失败变新测试用例;ROUGE/BLEU 与真实质量弱相关快弃
 39. **记忆四层诊断**:行为意外先问哪层——working(在窗口却错)/episodic(召回)/semantic(事实)/procedural(技能,最欠工程化);记忆是数据库问题不是 prompt 问题
 40. **指令文件半衰期**:AGENTS/CLAUDE.md 只放长期硬约束<200 行;事后蒸馏;是 context 非 enforcement;开工读一眼收工改一版
-41. **Skill 渐进披露三层**:L1 description(~100 token)唯一触发器;L2 SKILL.md(<500 行天花板,>200 行即审计);L3 scripts/references 按需加载,引用要精确触发条件;硬约束用 hooks 不用散文;**发布前 Harness Check=agent 到底会不会加载该 skill(不扫描目录/description 超限=再好也白搭)+三层 eval(静态门/去重门/真实 A/B)工具化;无 hooks 环境承认降级为建议、收缩自主范围**。→ skill-engineering.md §2b-2e(activates断言/pin-ID/晋升清单)
+41. **Skill 渐进披露三层**:L1 description(~100 token)唯一触发器;L2 SKILL.md(<500 行天花板,>200 行即审计);L3 scripts/references 按需加载,引用要精确触发条件;硬约束用 hooks 不用散文;**发布前 Harness Check=agent 到底会不会加载该 skill(不扫描目录/description 超限=再好也白搭)+三层 eval(静态门/去重门/真实 A/B)工具化;无 hooks 环境承认降级为建议、收缩自主范围**;description 上限按 UTF-16 单位计(BMP 外字符占2),逐 harness 跑加载矩阵;行为可验证的 skill 用确定性 check(contains/regex/exit_code/file_exists)即可无 LLM judge;指令文件规则过 Keep Test 六准则否则删。→ skill-engineering.md §2b-2f(activates断言/pin-ID/晋升清单/harness矩阵)
 42. **Skill 必须做 A/B eval**:2-3 个真实用户措辞测试 prompt,跑有 skill vs 无 skill 对比,只看可验证结果是否改善;测三组(应触发/不应触发/边界);增益趋平即收敛
-43. **Judge 有效性≠可靠性**:原始一致率 85% 经 kappa 去底噪掉约 38 个百分点;高一致性与位置偏差可共存;换 benchmark 排名跳 15 位;信任前五步 kappa/换序/重复≥3/跨≥2 benchmark/查位置偏差
+43. **Judge 有效性≠可靠性**:原始一致率 85% 经 kappa 去底噪掉约 38 个百分点;高一致性与位置偏差可共存;换 benchmark 排名跳 15 位;信任前五步 kappa/换序/重复≥3/跨≥2 benchmark/查位置偏差;同族模型 self-preference 偏好低困惑度文本(换模型是结构必需);单次>5-6 并发约束遵循崩溃(k=8 时单约束41%/八个同时5.7%)=靠短文件分角色加载不靠堆规则;negative 指令会 prime 禁用词改用正向指令。→ eval-calibration.md(约束饱和/self-preference)
 44. **复合失败与目标重锚定**:0.85^10=0.197;NIAH 正弦假象(benchmark 分钟级,长程小时级断崖);两类 goal drift 日志都像完成;Plan-and-Execute planner 强/executor 便宜,成本降 80-90%
 45. **记忆投毒四层防御**:L1 入口信任评分/L2 写入清洗+provenance/L3 信任加权+时序衰减/L4 行为审计+断路器;持久≠可信,重复检索≠权威;租户过滤在相似度检索之前
 46. **可测试性即可靠性**:问"怎么让系统可测"而非"怎么让模型更聪明";supervised autonomy 不可逆才确认;隔离同时提升可重复性+缩小 blast radius

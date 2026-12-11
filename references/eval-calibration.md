@@ -116,3 +116,12 @@ p95 延迟/每万次安全违规率;任一指标偏离滚动 7 天基线 >2σ �
 - **agent 专用指标集**:Task Completion / Tool Correctness / Step Efficiency(有没有多余步骤)/ Plan Adherence(是否遵循计划)/ Argument Correctness——补 #47 轨迹双分的具体维度,尤其 Step Efficiency 对应用户反复强调的"少步骤+幂等"(#10)。
 - 本地 NLP 模型可跑,零云端依赖(符合零算力纪律的方向)。
 成立条件:有 eval harness;概率型 judge 需模型本身支持,不支持时退化为常规LLM judge并显式标注。
+
+## 约束饱和与自我偏好偏差(源自 GitHub 一手源 alexpiar/be-ambitious-harness,2026-12-09)
+逐行读一手 README(含其引用的 arXiv 一手研究),给 #33 结构性约束 / #43 Judge 校准 / #54 注意力热区补硬数字:
+- **约束饱和相变**:单次生成中超过 5-6 个并发约束,可靠遵循崩溃——k=8 采样下单个约束仍过约 41%,但 8 个同时成立仅 5.7%(Vasileva arXiv:2608.12426)。这是 #54"编号平铺给每条约束独立锚点"的反面证据:约束不是越多越好,超阈值就双双失守;对策=templates/短文件分角色加载,而非把规则全塞进一个 prompt。
+- **negative instruction backfire**:点名禁用词反而 prime 模型产出该词,失败时抑制信号弱 4.4×(Rana arXiv:2601.08070,单模型 Qwen2.5-7B)。对策=用正向指令("只含模板小节"而非"不要包含分析");对口 #33,但标注单模型单预印本,证据级别低。
+- **self-preference bias**:LLM judge 对低困惑度(评审者熟悉)文本打分偏高,无论谁写的;GPT-4 最强(Wataoka NeurIPS 2024 workshop)。这解释 #43 为何必须"换模型/独立验证"——同模型同族验证是结构上不完整的。
+- **gate 五属性 + 三结果**:昂贵的探索分支前设廉价 gate——具体动作+可观察结果+**事前固定的通过标准**+远小于所解锁工作的成本上限+passed/failed/insufficient-data 三结果动作。歧义归第三态(insufficient data)而非第一态;标准被发现不适用=insufficient data,不是移动球门。对口 #32 任务合约,增量=把 gate 显式化且三态化。
+- **诚实 eval 边界(该项目自报)**:8 任务只跑了 2;X/Y 换序重评后某结论从"harness 更好"变"equal"=position effect,计为 Unknown(与 #43"换序"纪律一致);其胜出在纪律(test-before-fix/scope/标准照读不改)而非深度——**明确"赢了流程不等于赢了结果"**,对口 #13"eval 非演示"。
+成立条件:约束数/角色隔离可结构化;单模型场景下 self-preference 只能缓解不能消除,须显式标注。

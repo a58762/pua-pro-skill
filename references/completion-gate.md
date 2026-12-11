@@ -96,3 +96,20 @@ skill-engineering.md §2)作为 RED 基线;(2)每项改动后自动重跑同一�
 - **零依赖确定性 gate**:diff-review/gate.cjs 对 agent 输出的 JSON 做校验并设 pipeline 状态——政策在代码层执行(#33),不看 agent 措辞。
 - **coverage-ledger.json**:审计覆盖度作为一等工件,未覆盖范围显式列出(对应 NEEDS-VALIDATION.md)。
 - 对口 PUA #43(Judge 独立性)/#7(外部客观信号)/#23(后置条件)/#34(工具清单整体安全),增量=把"独立审计"从原则变成"fresh agent 证伪 + 独立二检 + 机读 gate + 覆盖账本"四件套。成立条件:有隔离 verifier 与机器可读中间格式;单人单 agent 场景退化为自审,不得宣称独立验证。
+
+## §8 完成声明的 source-binding 与 typed outcomes(源自 GitHub 一手源,2026-12-09)
+
+本轮锁定 GitHub 一手 README 逐行验证(非二手榜单),三个项目给出 #23/#91 的操作级增量:
+
+**8a. execution-proofs 四态判定 + freshness 双基线**(zaxardery8011-design/execution-proofs):
+- 完成声明按路径 token 与真实产物做 source-binding,四态而非二元:
+  `NO_CLAIM`(无可验证产物 token)/ `PSEUDO_DONE`(至少一个产物无法 source-bind 或绝对路径越界)/
+  `STALE`(产物存在但过旧)/ `TRUE_DONE`(产物存在且新鲜)。
+- **freshness 双基线**:滚动窗口 `since_minutes` + 绝对基线 `task_started_at`——产物 mtime 早于任务开始时刻即 STALE,即使在滚动窗口内。这是 PUA #23"读回权威系统"此前没有的一条:不只查"在不在",还查"是不是本任务期间生成的"。
+- **三层诚实边界**:①证明存在≠内容正确(内容仍需测试/review);②证明检查时刻存在≠全程存在(生产时打 receipt=path+hash+timestamp 事后对账);③可被绕过(agent 改 claim 格式省略路径→gate 无可验对象)。三层都写进完成门的 residual risks,不宣称 gate 万能。
+- **静默失败五形态目录**(其 README beyond-the-gate):结构性不可能满足的 health check(永远黄)/writer-reader 字段或通道错位(某列静默 null 数周)/告警 false-positive 分支要求主体首观察永不到达的状态(每次都触发)/绿色仪表盘里 checker 自己返回 null 且 null 被当 pass。补 PUA #65 静默失败观的具体形态目录。
+
+**8b. nano-step typed outcomes**(nano-step/eval-harness v0.5.0):结果分 `PASS/FAIL/ERROR/NEEDS_REVIEW/INDETERMINATE` 五态——**缺证据既不是 pass 也不是测得的 0**;human review 与执行错误保持可见。对口 PUA #13"100% pass 可疑":二元通过率把 NEEDS_REVIEW/INDETERMINATE 压成 0 或 pass 都是失真。其 `attribution` 明确"hash 共现不是因果证据"(与 #82 同源),其 discovery gate "generator cannot approve its own findings"(与 #28 测试独立性同源)。
+
+**8c. 成立条件与降级**:source-binding 需要 agent 声明里带可解析的产物引用且 gate 与 agent 在同一文件系统视图;容器/VM 隔离下 gate 看不到 agent 写入的文件会假阴性(PSEUDO_DONE 误报)。无文件系统证据时退化为 #23 通用读回,不得宣称经 source-bound 验证。对口 #23/#91,增量=五态判定 + 双基线新鲜度 + 三层诚实边界。
+
