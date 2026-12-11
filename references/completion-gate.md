@@ -1,0 +1,98 @@
+# 完成门与反合理化拦截(completion-gate)
+
+> SKILL.md §四 #91 的操作级展开。
+> 来源:用户安装的新技能 `superpowers`(obra/superpowers)源码逆向——
+> `verification-before-completion` / `writing-skills` / `systematic-debugging` / `diagnosing-superpowers`。
+> 与 PUA §三反射门、#4根因定性、#7验证证据、#23后置条件、#42 A/B eval、#81四层诊断同源;
+> 本文件不重复道理,只补**可强制执行的硬钩子与操作模板**。
+
+## §1 The Iron Law(铁律)
+
+```
+NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
+NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
+```
+
+- **违反字面 = 违反精神**:换措辞、 paraphrase、只说暗示成功的词,一律算违规。
+- "本次消息里没跑过验证命令,就不能声称通过"——上一次运行结果不算。
+
+## §2 Gate Function(完成前 5 步门)
+
+声明任何"完成/修好/通过"之前,顺序执行,跳过任一步 = 谎报:
+
+1. **IDENTIFY**:什么命令能证明这个声明?
+2. **RUN**:跑完整命令(新鲜、完整,不是部分)。
+3. **READ**:读全部输出,看退出码,数失败数。
+4. **VERIFY**:输出是否证实声明?
+   - 否 → 用证据陈述真实状态
+   - 是 → 带证据陈述声明
+5. **ONLY THEN**:才可以说。
+
+**红旗词(出现即 STOP)**:should / probably / seems to / "应该没问题" / "大概" / "看起来";
+"Great!" / "Perfect!" / "Done!" 等满足感表达;提交/推送/PR 前的任何正向状态陈述。
+
+## §3 反合理化拦截表(完成前自查)
+
+| 自我合理化 | 反制 |
+|---|---|
+| "应该没问题了" | RUN 验证命令 |
+| "我很有信心" | 信心 ≠ 证据 |
+| "就这一次" | 无例外 |
+| "linter 过了" | linter ≠ 编译器 |
+| "agent 说成功" | 独立验证(查 VCS diff / 读回权威系统) |
+| "我累了" | 疲惫 ≠ 借口 |
+| "部分检查够了" | 部分证明不了任何事 |
+| "换种说法规则就不适用了" | 精神高于字面 |
+| "测试写过一次通过了" | 回归测试要走 red-green 闭环(§4) |
+
+## §4 技能 TDD:RED-GREEN 闭环(#42 的操作化)
+
+写/改技能前:**先跑无技能基线(RED)**——让 agent 在没有该技能时执行压力场景,
+记录它具体怎么违反规则、用了哪些合理化借口;然后写技能(GREEN),再跑同一场景看是否遵守;
+没过就找新漏洞补上再验。
+
+- **没看过 agent 无技能时失败,就不知道技能教对了没有。**
+- 技能是"经过验证技术的参考指南",不是"某次怎么解决的叙事"。
+- 能用 regex/校验自动化的机械约束 → 写成代码,别浪费文档;技能只留判断类内容。
+
+**§4b RED-GREEN 流水线工程化(源自 ECC v2.0,方法论蒸馏)**:把上面的 RED→GREEN 做成
+可重复流水线而非一次性动作——(1)固定压力场景集(应触发/不应触发/边界三类,见
+skill-engineering.md §2)作为 RED 基线;(2)每项改动后自动重跑同一场景集(GREEN);
+(3)新增失败即转回归用例加入场景集,集合只增不减;(4)three-gate 顺序=静态检查
+(schema/lint/harness-check)→行为检查(有 vs 无 A/B)→完成门(#91 五步),任一不过即停。
+工程化增量 = 把"某次记得跑"变成"每次改技能流水线自动跑";与 §4 同源,只补流水线与
+回归集合持久化,不重复"先看失败再写技能"的道理。
+
+## §5 多组件边界插桩模板(#81 的操作化)
+
+多组件系统(CI→build→sign、API→service→DB、daemon→CLI→文件)在提修复前,
+**先在每个组件边界插桩**,跑一次看断在哪层,再定位该层:
+
+```
+边界1 入口:  记录进入组件的数据(环境变量/配置/参数)是否 SET
+边界2 出口:  记录组件输出的数据
+边界3 传播:  验证配置/状态在层间是否传递
+边界4 落点:  检查各层实际状态(文件/DB/签名)
+→ 跑一次 → 证据显示 WHERE 断 → 分析 → 只查该组件
+```
+
+真实判例:20261209 跨进程凭证写竞争——先在 `accounts.json` mtime/网关启动时刻/verify 输出
+三处插桩,才定位到 daemon tick 与 CLI verify 的 read-modify-write lost update(#81 因果层)。
+
+## §6 与现有条目的边界(不重复)
+
+| 本文件 | 已在 PUA 正文 |
+|---|---|
+| Iron Law / Gate Function | §三反射门、#7验证证据、#23后置条件 |
+| 反合理化表 | §五事前反模式(但那是动手前,本文件是完成前) |
+| 技能 TDD RED-GREEN | #42 A/B eval(本文件补 RED 前置) |
+| 边界插桩 | #81 四层诊断(本文件补可执行模板) |
+
+本文件只做一件事:把散落的道理收成**可背诵、可拦截、可复现**的硬钩子。
+
+## §7 独立验证者 tries-to-disprove(源自 cloudflare/security-audit-skill,2026-10 周飙星榜,方法论蒸馏)
+榜单项目(单周+2326/月+17008 star)的六阶段审计给出可复用验证钩子:
+- **fresh verifier 证伪制**:每个候选给一个全新验证者,目标是"try to disprove it",不是确认它;最终结论再经 second independent check;报告 target-neutral(从已验证记录+coverage ledger 派生,不由写结论的人直接写)。
+- **零依赖确定性 gate**:diff-review/gate.cjs 对 agent 输出的 JSON 做校验并设 pipeline 状态——政策在代码层执行(#33),不看 agent 措辞。
+- **coverage-ledger.json**:审计覆盖度作为一等工件,未覆盖范围显式列出(对应 NEEDS-VALIDATION.md)。
+- 对口 PUA #43(Judge 独立性)/#7(外部客观信号)/#23(后置条件)/#34(工具清单整体安全),增量=把"独立审计"从原则变成"fresh agent 证伪 + 独立二检 + 机读 gate + 覆盖账本"四件套。成立条件:有隔离 verifier 与机器可读中间格式;单人单 agent 场景退化为自审,不得宣称独立验证。
