@@ -282,3 +282,34 @@ agent 会**主动出示**证据。paperfoot/ritalin-cli(G3 一手 README 逐行�
 发出完成声明(`.incomplete` 标记/gate hook/CI 任一);证据新鲜度 = 时间窗 AND 依赖文件未变。
 证据 G3(一手 README + 命令工作流逐行读),PUA 未实装其二进制但吸收其**绑定结构+物理强制**
 纪律;不照搬实现。与 §13 关系:§13 防"测试绿但行为变",§14 防"自报完成但无证据"。
+
+## §15 反理性化表 + 每阶段 exit gate + 常驻护栏(2026-12-11 G3一手源 notaaaronfr/ship-ready)
+
+§13 查 reward hacking(改测试),§14 查"自报完成无证据",本节补第三种失效:**agent 用
+听起来合理的借口绕过门** + **关键护栏没被加载**。ship-ready(G3 一手 README 逐行读)给
+三层可操作纪律:
+
+- **每阶段 exit gate + 命令输出证据(8 阶段流水线)**:Phase0 Baseline→`.quality/baseline.json`;
+  Phase1 锁行为→characterization tests 必须**被证明在注入改动时会 fail**(不只是当前 green);
+  Phase5 Prove→property-based + mutation testing;Phase7 Report→"any open P0 → NOT READY"。
+  **纪律:gate 的证据形式要具体(文件路径/测试结果/falsifiable claim with severity+confidence+
+  file:line),不是笼统的"做完了";且紧急只改深度不改门("Urgency changes the depth, never the gates")**。
+  对口 #91 完成门 + §14 proof-carrying,补"证据形式化 + 紧急不降门"。
+- **反理性化表(anti-rationalization table)**:显式列出并阻止 "should pass"(应该能过)、
+  "it's just a refactor"(只是重构)、"tests were green earlier"(之前绿过) 这类借口。
+  **纪律:把"听起来对但不构成证据"的话术做成清单,命中即视为无证据**——与 §13 reward
+  hacking 清单互补:§13 防"动手改测试/环境",本节防"不动手只用话术绕过"。PUA 的 #9
+  "看起来对不是验收"是原则,这里是它的具体话术清单。
+- **characterization-first + oracle property tests**:重构未测试代码前先锁当前行为(含 bug),
+  优化时用 oracle property test 证明"优化没改变行为",Big-O 时间/空间/I/O 显式度量 + keep/
+  revert 规则,benchmark 超过噪声**且** oracle test 通过才保留,neutral=revert。
+- **常驻护栏 > 按需 skill(最关键)**:ship-ready 实测 "quick cleanup, skip the tests" 请求
+  **从不激活 skill**(描述不匹配),agent 于是静默改行为。解法=安装时往 agent 指令文件写
+  5 条 always-on guardrails(装包前验证/前后跑测试/不静默改行为/标记 P0/cleanup 用该 skill)。
+  **纪律:skill 是按需加载的,关键安全/质量护栏不能只写在 skill 里等匹配——必须常驻基础
+  指令(如 AGENTS.md/CLAUDE.md),否则 agent 在"看起来不需要该 skill"的请求下会绕过**。
+  这直接对口 PUA 自身:AGENTS.md 的硬约束就是常驻层,不要把最高优先级纪律下沉到按需 ref。
+
+**Decision**:完成门加三类硬化:①证据形式具体化 + 紧急不降门;②反理性化话术清单(命中=无证据);
+③关键护栏常驻基础指令而非只在按需 skill 里。证据 G3(一手 README + 实测"skip tests 请求
+不激活 skill"),PUA 的 AGENTS.md 机制是③的已有体现(互证),但①②是新增操作纪律。

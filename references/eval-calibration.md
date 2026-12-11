@@ -125,3 +125,33 @@ p95 延迟/每万次安全违规率;任一指标偏离滚动 7 天基线 >2σ �
 - **gate 五属性 + 三结果**:昂贵的探索分支前设廉价 gate——具体动作+可观察结果+**事前固定的通过标准**+远小于所解锁工作的成本上限+passed/failed/insufficient-data 三结果动作。歧义归第三态(insufficient data)而非第一态;标准被发现不适用=insufficient data,不是移动球门。对口 #32 任务合约,增量=把 gate 显式化且三态化。
 - **诚实 eval 边界(该项目自报)**:8 任务只跑了 2;X/Y 换序重评后某结论从"harness 更好"变"equal"=position effect,计为 Unknown(与 #43"换序"纪律一致);其胜出在纪律(test-before-fix/scope/标准照读不改)而非深度——**明确"赢了流程不等于赢了结果"**,对口 #13"eval 非演示"。
 成立条件:约束数/角色隔离可结构化;单模型场景下 self-preference 只能缓解不能消除,须显式标注。
+
+## §4 验证"测试本身"的有效性:变形测试/变异分数/保形预测(2026-12-11 G3一手源)
+
+§1 校准的是 judge 结论可靠≠有效。本轮第8轮 GitHub(新角度:形式化验证/混沌/因果/形变)
+的一手源补一个正交盲区:**PUA 传统验证门假设测试/判据本身是好的,但这些源给出"验证测试
+是否有效"的操作纪律**。三件互不相同的工具,分别解决"无答案键/测试强度/判定区间":
+
+- **变形测试(metamorphic testing, tarunagarwal1981/wobbly)**:无答案键(no oracle)场景下,
+  不靠"标准答案比对",而是对输入施加保持输出的变换(等价改写/顺序置换/单位换算),断言
+  输出满足不变量或变换关系。**纪律:当没有可信 oracle 时,用"输入变换→输出不变量"代替
+  答案比对来发现 LLM 错误**——这与 #7 不轻信自报、"确定性≠已校准"(§1)正交:前面解决
+  判据对不对,这里解决根本没有判据时怎么测。PUA 的 replay/差分探针有 oracle 或双版本
+  可比,变形测试补"单版本无 oracle"的空。
+- **变异分数(mutation score, dmoka/skills + mootantjs/mootant)**:dmoka 原文 "Measures whether
+  your tests would actually catch bugs — not whether code ran." 流程=生成变异体(改条件/改
+  常量/删语句)→跑测试→分类 killed(测试抓到)/survived(漏掉)/timeout→算变异分数→对
+  survived 的弱测试补强。**纪律:测试全绿只证明代码跑过,不证明测试能抓 bug;用变异体
+  存活率反向度量测试强度,形成"测试质量的验证门"**。这是 PUA #9"deterministic but not
+  calibrated = 只算 signal"的直接操作化——确定性测试跑过只是 signal,变异分数才是校准。
+- **保形预测(conformal prediction, BruceSheng1202/Analyzing_Uncertainty_of_LLM-as-a-Judge)**:
+  给 LLM-as-judge 的判定输出一个带**统计覆盖保证**的置信区间(而非裸打一个分数),把判定
+  不确定性量化为可操作的区间。**纪律:判据输出带区间+覆盖保证,单点分数不据此做硬门**
+  ——补 PUA 三值判定 VERIFIED/CONFLICT/UNVERIFIABLE 的"置信度有多高"量化层。
+
+**Decision**:验证门之上加"元验证"层:①无 oracle 用变形测试(输入变换→输出不变量);
+②有测试用变异分数测测试强度(killed/survived/timeout,绿≠强);③judge 判定带保形区间与
+覆盖保证,不做单点硬门。证据 G3(一手 README 逐行读 + GLM-5.3 判定 16 YES 交叉),
+PUA 未实装这三工具但吸收其"验证测试本身"的元纪律;与 §1 judge 校准/§2 轨迹双分正交,
+不重复。与 completion-gate §13 差分探针关系:§13 比"两个版本行为等价",这里比"测试
+能否抓 bug",方向相反。
