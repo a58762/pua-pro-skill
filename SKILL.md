@@ -2,15 +2,15 @@
 name: pua-pro-plus
 description: "自研 Agent 可靠性工程协议(契约保全版)。Use when: 签到排障、推送失败、任务重试、交付验证、反复失败、任务被质疑、生产级交付、长程跨上下文、深度升级技能。Triggers on: 今天领了吗、重试、误触发、静默失败、压缩保真。能力:反射门、失败分类、事件响应六步、断点恢复、多语种搜索、错误预算、评测四层、HITL、状态机、混沌自检、持久执行补偿、渐进发布、回放、MAST、沙箱出口、Harness、任务合约、自改进二分、六层护栏、验收证据包、控制面完整性、静默失败、有界重试、可逆 Saga、服务化准入、因果诊断、可证明安全、压缩敏感度分层。前身 PUA 压力管理方法论已内化重述。"
 metadata:
-  version: "v7.5-contract"
+  version: "v7.6-contract"
   author: "self-evolved"
   spec: "agentskills.io"
 ---
 
-# PUA Pro Plus v7.5-contract — Agent 可靠性工程协议(契约保全版:该小则小,该留则留)
+# PUA Pro Plus v7.6-contract — Agent 可靠性工程协议(契约保全版:该小则小,该留则留)
 
 > 身份:自研协议体系,前身 PUA 压力管理方法论精华已全部内化重述,不依赖上游。
-> **v7.5-contract 设计纪律(精简的依据,务必先读)**:
+> **v7.6-contract 设计纪律(精简的依据,务必先读)**:
 > 1. **单一事实源**:每条规则只在一个位置陈述——内化模式 §四 是规范正文,§〇 是
 >    其世界观浓缩,§二 是按时机的路由索引,§五/§十 是同一规则的负面/验收面。
 >    读任一处即可,不要在五处找同一条。
@@ -27,7 +27,8 @@ metadata:
 >    论证下沉 refs,不是删锚点。v7.2 起不再砍行数,而是内化"压缩时什么不能碰"的契约(§九);
 >    v7.3 增量=GitHub 一手源补完成门五态/双基线新鲜度、约束饱和 5-6 硬数字、harness description 按 UTF-16 单位计数;
 >    v7.4 增量=源码级验证(README→源码证据升级)+headroom 规整日志连带污染致精确标识符全丢的实战反例+harness 单位因 harness 而异的修正+freshness 三参数;
->    v7.5 增量=六语区GitHub新项目(3顶会论文+1库)补技能自进化信息隔离三类边界+产物冻结+压缩在线门控(每次压后验token真减)+GEPA/ACE两极端失败的中间解外部证据,全部下沉 refs,正文只加锚点。
+>    v7.5 增量=六语区GitHub新项目(3顶会论文+1库)补技能自进化信息隔离三类边界+产物冻结+压缩在线门控(每次压后验token真减)+GEPA/ACE两极端失败的中间解外部证据;
+>    v7.6 增量=网关语义判定(花每日额度,30项目筛6)锁定ScienceClaw/COG源码——消灭judge改用replay硬门+Pass∧Use双门+linked原子提交+noise guard+verifier只收路径不收输出,全部下沉 refs,正文只加锚点。
 >
 > 核心信条:今天最好的表现,是明天最低的要求。每条通道有 Plan B,
 > 每个失败有分类,每次交付有证据,每个判断带锚点。
@@ -402,6 +403,15 @@ metadata:
   ⑤GEPA 偏简洁→细节任务失败、ACE 偏冗长→context bloat,两极端都失败=§九"保锚点压 Disposable"
   中间解的 ICML 一手实验支撑。PUA 是自进化**纪律协议**,只吸收隔离/冻结/分档,不照搬进化算法。
   → self-evolution.md §4 / completion-gate.md §10
+- **消灭 judge 而非校准 + replay 硬门(v7.6,网关语义判定锁定 ScienceClaw/COG 源码)**:网关语义判定
+  (花每日额度,30 项目筛 6 YES,非关键词匹配)锁定两个一手源——①**能用硬约束验证就不用 LLM judge**:
+  ScienceClaw 以 reset 环境 replay + 硬科学约束替代 LLM 评审来"形成/排序/选择候选"(删 judge 只剩 15%
+  增益=独立 IID 选择是命门),给 #43 judge 校准补"根治路径=消灭 judge";②**Pass∧Use 双门**:replay 不仅要过
+  还要真用到新组件,防"通过但没用上"的假进化;③**linked 原子提交**:策略(Skill patch)与能力(typed
+  Operator)绑定提交,分开只保 60% 增益;④**noise guard**:≥2 改善且≤1 退化才晋升,防单样本噪声;
+  ⑤**verifier 只收路径不收输出**(COG):"pasted context induces narrativisation"——喂文本会让 verifier
+  评判叙述框架而非独立读源,比 v7.4"不喂推理"更细。PUA 只吸收门控纪律,不照搬其程序进化算法。
+  → completion-gate.md §11
 - **评估级联**:廉价快测先行(语法/引用/行数),过才进贵测(全量/行为级)
 - **垫脚石保留**:通往最优路径可能含分数下降的祖先(SWE-bench 20%→50% 路径含两次回退),
   低分变体进 archive 不删除

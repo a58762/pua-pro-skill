@@ -143,3 +143,40 @@ skill-engineering.md §2)作为 RED 基线;(2)每项改动后自动重跑同一�
 成立条件:有不可变 release 目录与 run ID 隔离能力;单 run 无分档需求时至少保留"候选不混入成功统计"
 这一条。证据级别 G2(论文/README 声称,PUA 未实装其框架),标注为外部互证。
 
+## §11 消灭 judge 与 replay 硬门(网关语义判定锁定,2026-12-11)
+
+本轮用 Loomy 网关每日额度做语义判定(30 项目→6 YES,非关键词匹配),逐行读两个 YES 的一手 README
+验证网关判定(#7 不轻信自报),得到 #43 judge 校准 / #21 promotion gate / #9 自进化的根治级增量。
+
+**11a. ScienceClaw —— 用硬约束替代 LLM judge**(beita6969/ScienceClaw,23 学科实验):
+- **"No LLM judge is needed to form, rank or select candidates"**(README 54 行):候选的形成/排序/选择
+  全靠 reset 环境重放 + 任务硬约束(单位/可行性/收敛/可复现),不靠 LLM 打分。这是 #43 的根治路径——
+  judge 校准(kappa/换序/重复)是"让裁判更可靠",这里是"根本不需要裁判":有客观硬判据时,消灭 judge
+  优于校准 judge。消融硬数据(133 行):去掉独立 IID 选择只剩 **15%** 增益、去掉 source replay 剩 55%、
+  去掉独立验证器剩 59%、Skill 与 Operator 分开提交只保 **60%**——独立验证 + replay 是命门。
+- **R_src = Pass ∧ Use 双门**(118 行):source replay 不仅要通过,还必须**实际用到**每个新组件。
+  防"测过了但没用上"的假进化——比 PUA #23"读回存在"严一层:不只看产物在,还看产物被使用。
+- **linked 原子提交**(116 行):控制编辑→Skill patch,生成的可执行节点→typed Operator,
+  二者作为一个原子 bundle 提交,"a strategy never arrives without the capability behind it"。
+  对口 #72 补偿事务的原子性思路在技能进化场景的应用。
+- **noise guard**(118 行):候选晋升要求"≥2 个改善且≤1 个退化"的验证 episode,防单样本噪声被当成
+  进化——给 #21 promotion gate 一个具体的最小样本判据(单 case 通过不算晋升)。
+- **OOD 隔离**(127 行):独立来源的 OOD 数据"never generate or select updates",只用于评估——
+  与 v7.5 CoEvoSkills"ground truth 只在最终评估解锁"同源,再次印证信息隔离。
+
+**11b. COG-second-brain —— verifier 只收路径的机制**(huytieu/COG-second-brain):
+- **"Verifiers receive paths only, never a worker's output"**(199 行),原文机制:"Pasted context
+  induces narrativisation: the verifier classifies the framing instead of independently reading the
+  source"。这比 v7.4 §9"不喂推理+sections3/5/7"更细——**连结论文本都不喂,只给产物路径让 verifier
+  自己读**。与 v7.5 OpenSkill"frozen skill"叠加:隔离输入→冻结产物→只给路径。
+- **"The worker never grades its own homework; verifiers observe the artifact, not the worker's
+  summary"**(145 行)+ read-only verifier 不能编辑文件/改外部状态(188 行)——#28 测试独立性的工程化。
+- **memory-hygiene**(81 行):信任扫描持久记忆,对活环境 re-verify 声明,盖 `last_verified` + confidence——
+  对口 #45 记忆投毒 + #23 freshness,补"记忆也要过期重验"的具体动作。
+- **risk lanes: ceremony scales with blast radius**(254 行)——验证仪式随影响面分级,对口 #60 审批经济学。
+
+**成立条件与降级**:消灭 judge 的前提是有客观硬判据(可 replay/硬约束);无硬判据的 taste 类任务
+退化为 #43 校准 judge + #28 独立验证,不得假称"无需 judge"。verifier 只收路径要求可文件系统隔离,
+单 agent 无隔离时退化为读回权威系统(#23)并标注 residual。证据级别 G2(一手 README 声称 + 消融数据,
+PUA 未实装其框架),标注为外部互证,不宣称 PUA 已具备 replay 硬门能力。
+
