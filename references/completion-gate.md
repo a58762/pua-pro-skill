@@ -123,3 +123,23 @@ skill-engineering.md §2)作为 RED 基线;(2)每项改动后自动重跑同一�
 
 成立条件:能把产物按 section 拆分并控制 verifier 可见范围;无拆分能力时只能做到"换模型"层,按 #43 标注 residual。
 
+## §10 完成门的候选分档与证据隔离(CoEvoSkills COLM2026,2026-12-11)
+
+逐行读 Zhang-Henry/CoEvoSkills README(六语区 GitHub 新候选,排除已知项目),给 #21 promotion gate
+/ #91 完成门补三个可操作门控:
+
+- **候选 vs 已验证分档**:85 个 agent 生成的 skill 里只有 62 个(72.9%)在 fresh Skill-only run 拿到
+  canonical reward 1.0 定为 finalized,其余 23 个保留为 **candidate 且明确排除在 finalized 分数外**
+  (`--skill-set validated` vs `all` 强制区分,candidate 不能被误 staged 成 validated)。→ 完成门不只有
+  "过/不过",还要有"已验证/候选"的分档账本,未达标的成果不混入成功统计(对口 #13"100% pass 可疑")。
+- **证据隔离用 RUN_ID 不用时间戳**:`workspaces/<RUN_ID>/` mutable / `outputs/<RUN_ID>/` immutable
+  snapshot / `artifacts/` immutable release,三者生命周期刻意不同;进化中断续跑**必须换 RUN_ID +
+  EVOLUTION_MODE=continue**,不混新旧证据;runner 锁住 mutable workspace 防两个进程同时进化同一副本。
+  → 补 #64 幂等键"从 run ID 派生不用时钟"与 #83 回放保真的工程实证。
+- **产物 digest 前后 attestation**:严格适配器"make the released Skill read-only and attest its digest
+  before and after the run",且从 `/app/environment/skills/*/SKILL.md` 加载、不暴露背景文档。
+  → 补 #23 后置条件检查:不只"读回存在",还比对**运行前后产物 hash 未变**(证明完成门期间产物未被偷偷改)。
+
+成立条件:有不可变 release 目录与 run ID 隔离能力;单 run 无分档需求时至少保留"候选不混入成功统计"
+这一条。证据级别 G2(论文/README 声称,PUA 未实装其框架),标注为外部互证。
+

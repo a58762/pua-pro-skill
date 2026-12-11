@@ -100,6 +100,25 @@ RCA 的关键性质:上下文忠实度提升,但知识保持(TruthfulQA MC2/Triv
 - **与 arXiv:2610.27301 的关系**:这是 τ-bench"精确标识符被压即失效"的工程实证。压缩后双测(#9)必须验证"后续问题所需标识符是否存活",不能只看压缩率漂亮。
 - **操作纪律**:结构化候选/精确标识符(URL/路径/ID/hash)与规整日志**绝不放同一条 tool 消息**;检索结果单独成消息,日志单独成消息。多轮 tool 输出跨轮去重(实测 67.7%)是安全的,同消息内混合类型不安全。
 
+## §7 压缩在线门控:每次压后验 token 真减(2026-12-11,六语区 GitHub 新候选)
+
+§6 是"压缩后双测"(离线验收)。本轮新候选 dakshjain-1616/Agent-Memory-Compressor 补了**运行时门控**——把压缩从"相信检测器"变成"每次替换自证":
+
+- **每次替换验 token 真减**:其 `MemoryCompressor` 编排 score→pick→replace 循环,
+  "Every successful replacement is verified to actually reduce the token count"——压完不减就拒绝该次替换。
+  对口 PUA #7 输出验证证据 / #9 压缩后双测:headroom 的 99% 压缩率若把候选 URL 从 104 压到 14,
+   token 确实减了但决策信息毁了——故门控必须**双条件**:token 减 ∧ 关键标识符存活(§6 的 URI 双测)。
+- **compression_history 保留审计**:被替换的原文不删除,存进 entry 的 `compression_history` 供审计——
+  对口 #16 append-only / #17 错误保留:压缩不是擦除,是可追溯的降级。
+- **ForgettingCurve 双触发 + hysteresis**:turn 间隔(默认 10)或 token 阈值(默认 6000)任一满足即触发
+  压缩,带 hysteresis 防阈值边界抖动——补 PUA 此前只有"压什么"(§九分层)没有"何时压"的缺口:
+  确定性触发条件比"觉得 context 大了"更可靠(#33 结构性约束)。
+- **重要性三信号**:ImportanceScorer 组合多信号打分决定压谁——与 §2 热区放置互证:重要性评分
+  是"哪些放首/尾热区"的量化版。
+- **成立条件与证据级别**:该库用 tiktoken cl100k_base 计数,依赖 pydantic/tiktoken;证据级别 G2
+  (库 README 声称,PUA 未实装),标注为外部互证。核心可迁移纪律=**token 减 ∧ 标识符存活双门 +
+  替换留审计 + 确定性触发**,不照搬其库实现。
+
 ## 证据出处
 
 - CSDN AI Agent 技术社区《注意力聚焦模式》(TriangleMix 微软杨玉庆团队/

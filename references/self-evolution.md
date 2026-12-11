@@ -80,6 +80,32 @@
 - 这是 GEPA Actionable Side Information 的手工落地——文本诊断保留越完整,
   下次反思变异(升级)的信息密度越高
 
+## §4 技能自进化的信息隔离与产物冻结(六语区 GitHub 三顶会论文,2026-12-11)
+
+本轮六语区锁定 GitHub(英文变体锁一手源,排除前几轮已知项目)找到三个 2026 顶会论文,
+主题收敛于"自进化 skill 时如何防止信息泄漏与产物污染"——给 PUA #9 自进化引擎 /
+#21 promotion gate 补外部一手证据。PUA 是纪律协议,只吸收**隔离/冻结/分档**三类纪律,
+不照搬它们的进化算法(那是研究框架,不是协议条目)。
+
+- **信息隔离三类边界(CoEvoSkills, COLM 2026, arXiv:2604.01687)**:generate→verify→refine 循环中,
+  Skill Generator 与 Surrogate Verifier 协同进化,但——①背景文档(领域知识)进化期可见;
+  ②**protected benchmark answers 永不可见**;③**verifier 内部机制永不可见**。fresh ground-truth
+  Agent 只收到 task + Skill,从不给 background document 或进化对话;canonical reward=1.0 即终止
+  进化,否则"不透明失败反馈"驱动下一轮。这是 #9 verifier 结构性隔离的多文件 skill 进化场景扩展。
+- **leakage barrier + frozen skill(OpenSkill, EMNLP 2026)**:更极端——agent 仅凭 task prompt
+  从零构建 skill **和自己的验证信号**,无 target-task supervision;leakage barrier 把 ground truth
+  挡在构造期外,三阶段(开放世界知识获取→leakage-free 进化→零样本目标评估)后 **frozen skill
+  部署**,不在目标上边用边进化。这给 #9 "成功 run 固化前过 promotion gate"补了"冻结边界"的具体位置。
+- **bi-level 协同进化 + 两极端失败的中间解(MCE, ICML 2026, arXiv:2601.21557)**:meta-level
+  用 agentic crossover 进化 skill,base-level 执行 skill 产 context;context 建模为 context function
+  c(x)=(F_k∘...∘F_1)(x;ρ),静态组件 ρ(知识/规则/例子)+动态算子 F(检索/过滤/组合)。
+  **关键外部证据**:Prompt rewriting(GEPA 类)偏简洁→需细节任务失败;Additive curation(ACE 类)
+  偏冗长→context bloat;两极端都失败——这正是 PUA §九"Exact 保锚点 / Disposable 下沉 / Mixed
+  保锚点压散文"三分法的 ICML 2026 一手实验支撑(结果:MCE 离线 +18.4%/在线 +33.0% vs ACE)。
+- **成立条件与降级**:这三个是研究框架(README/论文声称,证据级别 G2),PUA 未实装其进化算法;
+  只吸收可迁移纪律(隔离/冻结/分档),标注为"外部互证"不作为 PUA 已验证能力。单 agent 无隔离
+  条件时退化为自审,按 #43 显式标注 residual,不得宣称经信息隔离验证。
+
 ## §3 来源索引
 
 - Voyager: arXiv:2305.16291 (Wang et al., NVIDIA GEAR/斯坦福/UC伯克利/MIT 开源)
