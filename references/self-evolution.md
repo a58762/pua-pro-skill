@@ -114,3 +114,33 @@
 - 技能测试: qaskills.sh/how-to-test-and-evolve-agent-skills; sekin.in stale 防线;
   laoujin/Atlas Claude Code Skill 测试调研(2026-06,含 skill-creator 盲 A/B 与
   evals.json 规范)
+
+## §5 被拒编辑缓冲与冻结生效点(网关v2筛出 SkillOpt/hermes 一手源,2026-12-11)
+
+网关 v2 三轮判定(59 新候选)锁定两个技能自进化一手源,逐行读 README 验证后补 §九产物冻结的
+具体失效模式。
+
+**SkillOpt(microsoft/SkillOpt,NeurIPS 2026 Spotlight)**——"train agent skills like neural networks
+with epochs/batchsize/learning-rate/validation gates,but without touching model weights":
+- **skill 文档=可训练状态**,冻结 LLM agent 不动,只编辑文本侧技能。对口"可靠性住在模型外"第一性原理。
+- **rejected-edit buffer**:被验证门拒绝的编辑存缓冲,避免进化搜索重复提出同一个坏编辑——PUA §九
+  champion-challenger 原来只留成功进化轨迹,这里补"失败编辑也要留档"以便搜索去重。对口 #17 错误保留。
+- **textual learning-rate budget**:限制每轮文本编辑幅度,防单次大改破坏契约——给 §九"保锚点压
+  Disposable"一个量化旋钮(每次改多少是受控的)。
+- **held-out validation score**:只有提升留出集分数才接受编辑,与 #13 评测非演示同源。
+- **SkillOpt-Sleep**:夜间离线复盘历史 session + replay,与 PUA 第三性原理 sleep-time 巩固同源,
+  工程实证"冷路径巩固"在技能进化场景的落地。
+
+**hermes(NousResearch/hermes-agent-self-evolution,ICLR 2026 Oral)**——DSPy+GEPA 反思式进化:
+- **"Caching compatibility — no mid-conversation changes"**:进化出的新技能不得在对话中途生效,
+  否则破坏缓存一致性——给 v7.5"产物冻结"补上**生效时点**这一具体失效模式:不仅"构造完即冻结",
+  还要"新产物只在会话边界切换",不在执行中途热替换。
+- **"Semantic preservation — must not drift from original"**:进化变体不得偏离原意,补 §九"保锚点"
+  的语义侧约束。
+- **guardrails 三硬门**:full test suite 100% pass + size limits(skill ≤15KB/tool desc ≤500 chars)
+  + 上述两条——把"晋升门"做成可执行的确定性 check(#41 行为可验证 skill 用确定性 check 无 LLM judge)。
+
+**成立条件与降级**:rejected-edit buffer 需要验证门能给出结构化拒绝理由才能去重;无缓冲时退化为
+普通 champion-challenger 并接受重复搜索成本。冻结生效点需要运行时支持会话边界切换,单轮无状态
+agent 退化为"进化即新版本发布"。证据级别 G2(一手 README 声称 + 会议录用,PUA 未实装其进化算法),
+标注为外部互证,只吸收纪律不照搬算法。

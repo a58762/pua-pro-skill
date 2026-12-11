@@ -2,15 +2,15 @@
 name: pua-pro-plus
 description: "自研 Agent 可靠性工程协议(契约保全版)。Use when: 签到排障、推送失败、任务重试、交付验证、反复失败、任务被质疑、生产级交付、长程跨上下文、深度升级技能。Triggers on: 今天领了吗、重试、误触发、静默失败、压缩保真。能力:反射门、失败分类、事件响应六步、断点恢复、多语种搜索、错误预算、评测四层、HITL、状态机、混沌自检、持久执行补偿、渐进发布、回放、MAST、沙箱出口、Harness、任务合约、自改进二分、六层护栏、验收证据包、控制面完整性、静默失败、有界重试、可逆 Saga、服务化准入、因果诊断、可证明安全、压缩敏感度分层。前身 PUA 压力管理方法论已内化重述。"
 metadata:
-  version: "v7.6-contract"
+  version: "v7.7-contract"
   author: "self-evolved"
   spec: "agentskills.io"
 ---
 
-# PUA Pro Plus v7.6-contract — Agent 可靠性工程协议(契约保全版:该小则小,该留则留)
+# PUA Pro Plus v7.7-contract — Agent 可靠性工程协议(契约保全版:该小则小,该留则留)
 
 > 身份:自研协议体系,前身 PUA 压力管理方法论精华已全部内化重述,不依赖上游。
-> **v7.6-contract 设计纪律(精简的依据,务必先读)**:
+> **v7.7-contract 设计纪律(精简的依据,务必先读)**:
 > 1. **单一事实源**:每条规则只在一个位置陈述——内化模式 §四 是规范正文,§〇 是
 >    其世界观浓缩,§二 是按时机的路由索引,§五/§十 是同一规则的负面/验收面。
 >    读任一处即可,不要在五处找同一条。
@@ -29,6 +29,7 @@ metadata:
 >    v7.4 增量=源码级验证(README→源码证据升级)+headroom 规整日志连带污染致精确标识符全丢的实战反例+harness 单位因 harness 而异的修正+freshness 三参数;
 >    v7.5 增量=六语区GitHub新项目(3顶会论文+1库)补技能自进化信息隔离三类边界+产物冻结+压缩在线门控(每次压后验token真减)+GEPA/ACE两极端失败的中间解外部证据;
 >    v7.6 增量=网关语义判定(花每日额度,30项目筛6)锁定ScienceClaw/COG源码——消灭judge改用replay硬门+Pass∧Use双门+linked原子提交+noise guard+verifier只收路径不收输出,全部下沉 refs,正文只加锚点。
+>    v7.7 增量=网关v2三轮判定(修复PARSE_FAIL空content根因=reasoning吃光max_tokens)+59新一手候选逐行读——三值判定VERIFIED/CONFLICT/UNVERIFIABLE(矛盾证据降置信不造确定)+n/a≠silent pass且确定性≠已校准+rejected-edit buffer+记忆门(持久化记忆写入也要会话内验证)+headroom两道门串联(工具名白名单AND行结构可压缩,缺一不压);全部下沉 refs,正文只加锚点。
 >
 > 核心信条:今天最好的表现,是明天最低的要求。每条通道有 Plan B,
 > 每个失败有分类,每次交付有证据,每个判断带锚点。
@@ -234,7 +235,7 @@ metadata:
 20. **回放验证**:升级用历史 run 回放对比行为差异;改 prompt/工具像跑单测一样跑 replay
 21. **经验复用门**:成功 run 固化前过 promotion gate(任务对了吗/输出验了吗/敏感数据排除/条件够窄);记住捷径更要记前提
 22. **架构先于 prompt**:MAST 1600 轨迹——规格 42%/agent 失调 37%/验证缺失 21%,失败率 41-86.7%;默认单 agent+好 harness
-23. **后置条件检查**:成功声明必读回权威系统比对期望状态,记录 API 标识符;agent 自报不算数;完成声明分五态(PASS/FAIL/ERROR/NEEDS_REVIEW/INDETERMINATE,缺证据≠pass≠0)+产物 source-binding 与 freshness 时间窗三参数(滚动窗口 since_minutes+起点 task_started_at+终点 task_finished_at??fresh_until,mtime 须落在[起点,终点],早于任务开始=stale),证明存在≠内容对、证明检查时存在≠全程存在、可被绕过——对口 #91。→ completion-gate.md §8
+23. **后置条件检查**:成功声明必读回权威系统比对期望状态,记录 API 标识符;agent 自报不算数;完成声明分五态(PASS/FAIL/ERROR/NEEDS_REVIEW/INDETERMINATE,缺证据≠pass≠0)+产物 source-binding 与 freshness 时间窗三参数(滚动窗口 since_minutes+起点 task_started_at+终点 task_finished_at??fresh_until,mtime 须落在[起点,终点],早于任务开始=stale),证明存在≠内容对、证明检查时存在≠全程存在、可被绕过——对口 #91。三值判定强化(VERIFIED/CONFLICT/UNVERIFIABLE):矛盾证据降置信、"判不了"绝不转成 pass 或 fail,n/a=无证据≠静默通过,确定性检查未校准只算 signal。→ completion-gate.md §8/§12
 24. **出口默认拒绝**:沙箱出口 deny-all+白名单;元数据端点(169.254.169.254/fd00:ec2::254)必封
 25. **按影响定可靠目标**:关键问"剩下 5% 是什么";100 次零错误不能证明 99.9%;草稿 95% 可以,含未授权访问的 98% 不可接受
 26. **fitness function 防腐**:架构特征用自动化检查保护进 CI;写检查澄清目标;strangler fig 增量迁移
@@ -387,7 +388,10 @@ metadata:
   与规整日志绝不放同一条 tool 消息**,否则高压缩率=高决策损失。**在线门控增量
   (Agent-Memory-Compressor 2026)**:每次压缩替换后必须验证 token 真的减少(不减则拒绝该次
   替换)+被替换内容留 compression_history 审计不删+ForgettingCurve 双触发(turn 间隔/token
-  阈值)带 hysteresis 防抖动——把"离线双测"补成"每次压缩在线自检"。→ context-heatmap.md §7
+  阈值)带 hysteresis 防抖动——把"离线双测"补成"每次压缩在线自检"。**headroom 两道门串联(v7.7
+  对照实验)**:压缩发生需同时满足①工具名白名单(logs/bash/unknown_tool 可压,read_file/grep 跳过)
+  AND ②行结构可压缩(整段规整日志才压,结构化清单任何工具名都不压)——缺一不压,单看任一条件会误判。
+  → context-heatmap.md §8
 - **frontmatter 是路由层不是说明书(v7.0 bug 教训)**:description 只用于触发判断,
   正文懒加载不参与。实测宽 description 误触率 30%→收紧后 0%;核心触发词必须落在
   前 80 字节(语义嵌入首段权重最高),name+description 硬上限 1024 字符/description
@@ -412,6 +416,11 @@ metadata:
   ⑤**verifier 只收路径不收输出**(COG):"pasted context induces narrativisation"——喂文本会让 verifier
   评判叙述框架而非独立读源,比 v7.4"不喂推理"更细。PUA 只吸收门控纪律,不照搬其程序进化算法。
   → completion-gate.md §11
+- **技能进化的被拒编辑缓冲 + 冻结生效点(v7.7,网关v2筛出的 SkillOpt/hermes 一手源)**:SkillOpt(NeurIPS2026)
+  把 skill 文档当可训练状态,"rejected-edit buffer"存被验证门拒绝的编辑避免重复踩坑+textual learning-rate
+  budget 限每轮编辑幅度+held-out validation score 才接受;hermes 补"no mid-conversation changes"(进化产物
+  不得在对话中途生效,缓存兼容)+semantic preservation(不得偏离原意)——给 §九产物冻结补具体失效模式。
+  → self-evolution.md §5
 - **评估级联**:廉价快测先行(语法/引用/行数),过才进贵测(全量/行为级)
 - **垫脚石保留**:通往最优路径可能含分数下降的祖先(SWE-bench 20%→50% 路径含两次回退),
   低分变体进 archive 不删除

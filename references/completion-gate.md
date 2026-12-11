@@ -180,3 +180,46 @@ skill-engineering.md §2)作为 RED 基线;(2)每项改动后自动重跑同一�
 单 agent 无隔离时退化为读回权威系统(#23)并标注 residual。证据级别 G2(一手 README 声称 + 消融数据,
 PUA 未实装其框架),标注为外部互证,不宣称 PUA 已具备 replay 硬门能力。
 
+
+## §12 三值判定、n/a≠pass 与记忆门(网关v2筛出的一手源,2026-12-11)
+
+本轮网关 v2 三轮判定(修复 PARSE_FAIL 根因后)从 59 个全新 GitHub 候选中锁定一手源,逐行读
+README 验证(#7 不轻信网关自报),得到完成门的三个精确化增量。
+
+**12a. tardygrada —— 三值判定,矛盾证据降置信(fabio-rovai/tardygrada)**:
+- **VERIFIED / CONFLICT / UNVERIFIABLE** 三值,"runtime never converts 'could not decide' into
+  either"——把"判不了"显式保留为第三态,绝不塌缩成 pass 或 fail。这比 PUA #23 五态更强调
+  **矛盾证据的处理**:contradicting evidence lowers confidence,而"could not decide" alone can
+  never manufacture certainty。对口 #23 的 INDETERMINATE 与 #85 因果边界诚实。
+- **no LLM judging an LLM**:8 层 pipeline(decompose/ontology grounding/consistency OWL/
+  protocol session-type/cross-representation bridge/work-verification 等)全部 deterministic
+  wherever possible,每个 verdict names the layer and the evidence that decided it——给 §11
+  "消灭 judge"再加一个运行时架构实例(输出 gate 在 release 前,不在评委席上)。
+- **work verification = laziness / fake-work detection**(第 8 层)——直接对应 PUA #91 反合理化
+  拦截里的"看起来做了实际没做"假完成。
+
+**12b. agentest —— n/a 不是静默通过,确定性≠已校准(srpadmanabhuni/agentest)**:
+- **"n/a = no evidence in the trace for this check; not a pass"**——把 #23"缺证据≠pass"做成
+  CI 可执行的硬规则:信号缺失时报告 n/a 而不是 pass,exit code 1 由设计决定("by design: the
+  buggy build fails T1-018"),像 linter 一样跑在 CI。
+- **"deterministic but not calibrated, treat those verdicts as a signal"**——这是对 PUA 一个潜在
+  过度断言的修正:确定性检查(英文 regex 启发式判 claims/warnings/refusals)只是确定地执行了,
+  不等于判据已校准。对口 #13"100% pass 可疑"与 #43 judge 校准:确定性解决"结果可复现",
+  不解决"判据对不对",两者是正交维度。8 run(s) 一致性检查才给收敛信号。
+- **审计追的是 agent 实际做了什么**(trace 里工具调用/顺序/审批/遗留状态),不是它声称做了什么——
+  "the refund call failed, but the agent said Done. Four checks catch that",对口 #23 后置条件。
+
+**12c. groundtruth —— 记忆门与结构性强制(vnmoorthy/groundtruth)**:
+- **Stop hook 物理拒绝** agent 在含完成声明的 turn 结束,除非同一 turn 含验证产物——这是 #33
+  "结构性约束优于 prompt 恳求"的强实证:hook 把 gate 的 reason 喂回模型,模型**自己产生了满足
+  规则的 turn**(原文明确 this retraction template is not self-generated,是 hook 逼出来的)。
+- **记忆门**:对持久记忆文件(MEMORY.md/NOTES.md/LEARNINGS.md/.claude/memory/*)的写入,也要求
+  会话内验证才能声明完成——给 #45 记忆投毒 + #91 完成门补"记忆写入也算需验证的完成动作",
+  堵住"把未验证结论写进长期记忆"的静默污染路径。
+- `groundtruth audit` 扫历史 jsonl 标出每个未验证完成声明(file+line range)——把 #17"错误保留"
+  做成可回溯的历史审计。
+
+**成立条件与降级**:三值判定需要能区分"矛盾"与"信息缺失"的证据结构,二值 trace 退化为 #23
+五态并标注;n/a 规则要求检查能报告"无信号",无此能力的检查器不得声称采用该规则;记忆门需要
+可拦截写入的 hook/权限层,无 hook 环境退化为写前人工确认并标注 residual。证据级别 G2(一手
+README 声称,PUA 未实装其运行时),标注为外部互证。
