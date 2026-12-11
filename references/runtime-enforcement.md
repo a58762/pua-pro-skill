@@ -122,3 +122,33 @@
 - [ ] 每个被阻断攻击记录哪个控制起作用，"pass 因无关停机"不算证据？
 - [ ] 关键控制每次重大改动重测+季度复测，不在更新后假设旧 eval 仍有效？
 - [ ] 承认没有有限护栏集能挡所有对抗 prompt，目标=提高攻击者找 exploit 成本？
+
+## §7 从实测运行归纳最小权限 + 非交互 fail-closed(2026-12-11 G3一手源 JoeProAI/mandate)
+
+本文上面的五层栈是"先写策略再强制"的经典路径。JoeProAI/mandate(G3 一手 README 逐行读)
+补一条 PUA 未明的**策略来源纪律**:最小权限策略不必手写,可从**观察到的实际运行**归纳,
+且非交互上下文必须 fail-closed。
+
+- **observed-runs → policy(complain-then-enforce)**:mandate 观察无人值守任务实际调用什么
+  (工具/path glob/命令形状/host/写预算),归纳成一份人类可读的短策略,人工批准后**在工具
+  循环内**阻断策略外调用。原文类比 AppArmor "complain, then enforce" per cron job at
+  argument level。**纪律:护栏初版可从真实 trace 归纳而非拍脑袋写全**,再用 drift inbox 暴露
+  被拦调用让人类 widen——比"先写完美规则"更贴合实际,且规则可审计。PUA 现有护栏多为手写
+  (反模式清单/工具白名单),这条补**数据驱动的策略生成 + 人工批准 + 漂移回填**闭环。
+- **fail-closed for non-interactive contexts**:mandate 引用 Hermes 的多个 open bug——
+  `cron_mode: deny` 被继承的 `HERMES_EXEC_ASK` 绕过、gateway-hosted cron 不应用 deny、
+  `command_allowlist` 在 cron 下豁免命令。**纪律:无人值守/非交互上下文默认拒绝且不可被
+  继承的宽松设置覆盖**;交互上下文的"问一次放行"绝不能泄漏到 cron/定时任务。对口 PUA
+  #59 注入防御但补"审批状态继承泄漏"这一具体失效面。
+- **drift inbox + widen-on-review**:被阻断的调用落 drift inbox 供人审查,确认合法才 widen
+  策略。**纪律:策略收紧是默认,放宽需要显式人工动作 + 留痕**——与 PUA 可逆性(#71 改配置
+  先备份)互补:这里是"改权限先审计"。
+- **对抗实测而非宣称**:mandate 在真实 Hermes v0.23.0 cron 上 29/29 攻击调用被阻断、
+  0/120 合法调用被误伤,并把 proof(命令+时间+版本)写进 README 可复跑。**纪律:权限护栏的
+  有效性必须报"攻击阻断率 AND 合法放行率"双轴**,单报阻断率可被"全拒绝"刷分(此点与本文
+  落地检查表第6条互证,mandate 提供具体反例与实测)。
+
+**Decision**:设计运行时权限护栏时,策略初版可从受控 trace 归纳→人工批准→工具循环内强制;
+非交互/cron 上下文 fail-closed 且审批状态不可继承放宽;放宽权限走 drift inbox 人工审计留痕。
+证据 G3(一手 README + 引用上游 bug 编号 + 实测双轴数字),PUA 未实装其插件但吸收策略来源与
+fail-closed 纪律。与上表不重复:上表是"强制层怎么建",本节是"策略从哪来 + 非交互怎么兜底"。

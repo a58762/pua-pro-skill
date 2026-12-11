@@ -250,3 +250,35 @@ MigrationGuard(LZH-1-G,evidence-driven agent harness for safe dependency migrati
 任务追加:①判据尽量隐藏(hidden oracle)②关键行为用差分探针而非仅绿测试③显式查 reward hacking
 清单④受保护文件零改动⑤独立只读 reviewer 有否决权。证据 G2(一手 README,PUA 未实装其 harness),
 只吸收判据纪律不照搬实现。
+
+## §14 proof-carrying completion:义务-证据-工作区三绑定 + 物理 gate(2026-12-11 G3一手源)
+
+§13 的完成门靠"隐藏判据/差分探针/独立 reviewer"对抗 reward hacking,但仍假设
+agent 会**主动出示**证据。paperfoot/ritalin-cli(G3 一手 README 逐行读)与 bar181/aisp-open-core
+给出更强一层:把完成声明变成**物理 gate 不通过就说不出**的结构性强制,补 §8 source-binding
+与 #91"无新鲜验证证据不做完成声明"的实现缺口。
+
+- **义务-证据-文件三绑定(obligation-evidence-workspace tri-binding)**:每条关键义务显式
+  绑定一个 proof 命令 + 证据类型(kind: user_path/integration/persistence/failure_path)+
+  `--depends-on` 源文件。ritalin 原文 `ritalin add "DB row persists" --proof "pnpm test
+  integration/db.test.ts" --kind persistence`——完成不是"我觉得做完了",是每条义务都有
+  **当前工作区上跑过的新鲜证据**。对口 #91 但把"证据"从纪律要求落成可机读绑定。
+- **freshness 按文件隔离(scope freshness by file)**:`--depends-on` 让义务的新鲜度只受
+  指定文件影响,别人的无关 commit 不会误失效(steam-churn)。PUA 的 freshness 三参数
+  (execution-proofs)是时间窗,这里补**依赖范围维度**:证据新鲜度 = 时间新鲜 AND 依赖文件未变。
+- **物理 incomplete 标记 + 二进制 gate**:`ritalin gate` 由 ~5MB 二进制强制,gate 不过则
+  `.task-incomplete` 文件留在磁盘;过了才移除,"Gate passes. .task-incomplete removed.
+  Actually done. With evidence on disk."。**不是模型自报完成,是磁盘上存在/不存在一个标记文件**。
+  这是 #33 结构性强制的最纯粹实现:判据不在 prompt 里(可被忽略),在二进制里(不可绕过)。
+- **skill 是推理皮,binary 是强制骨**:ritalin 明确 "The binary enforces. The skill teaches"——
+  SKILL.md 教 agent 何时 research/ground/如何拆义务,binary 只管 track + gate。对口 PUA
+  "纪律写入文本 vs 结构性强制"的分野:文本负责让 agent 懂,强制层负责让 agent 骗不过。
+- **proof-carrying 文档(aisp-open-core)**:每份文档携带 `⟦Ε⟧` 证据块 + 验证证明,规则置信低时
+  才 fallback 到 LLM 增强(不是反过来先 LLM 后验证)。纪律:**默认走可验证的确定性路径,
+  LLM 只在确定性路径置信不足时兜底**,且兜底产出仍要带证明。
+
+**Decision**:PUA 完成门在 #91(纪律)之上加一层可选的结构化强制判据:关键任务把
+"义务→proof 命令→依赖文件→磁盘证据标记"做成机器可校验绑定,gate 不过则物理不允许
+发出完成声明(`.incomplete` 标记/gate hook/CI 任一);证据新鲜度 = 时间窗 AND 依赖文件未变。
+证据 G3(一手 README + 命令工作流逐行读),PUA 未实装其二进制但吸收其**绑定结构+物理强制**
+纪律;不照搬实现。与 §13 关系:§13 防"测试绿但行为变",§14 防"自报完成但无证据"。
