@@ -137,3 +137,15 @@ PUA #21 复用门有原则缺清单,此清单补齐:
 - **确定性 A/B 无 LLM judge**(perron/skilleval):同一 case 跑 with/without skill,用 `contains/not_contains/regex/exit_code/file_exists/file_contains` 六种确定性 check 打分,无需 API key、CI hermetic。这是 #42 A/B eval 的最低成本落地——行为可验证的 skill 用确定性 check 即可,不必上 LLM judge。
 - **指令文件 Keep Test 六准则**(vltansky/agents-md-evals):指令文件每条规则须过 Specificity/Behavior change/Surprise/Pain/Frequency/No feedback loop 至少一条,否则 A/B 不区分即删。其硬数据:25/26 断言在有/无 755 行指令文件下同样通过——与 PUA v6.0-lean"知识已内化基座"的 A/B 盲评结论**外部互证**。Clean Baseline Protocol:不能口头叫 agent"忽略 CLAUDE.md",必须物理移走文件(7 阶段隔离)——A/B 门控的操作细节(#42)。
 成立条件:有目标 harness 与可移走的指令文件;多 harness 场景逐个跑加载矩阵,单 harness 只对该 harness 下结论。
+
+**2f 源码实证修正(2026-12-11,逐行读 `docs/harness-check.mdx`)**:上段"按 UTF-16 单位算"是 v7.3 从 README 的过度泛化,源码实测各 harness 单位与阈值不同,必须逐个记:
+| harness | description 上限 | 单位/行为 |
+|---|---|---|
+| Codex | 1,024 | characters,超出截断+省略号(degraded) |
+| Claude Code | 1,536 | characters;且不扫描 `.agents/skills`(not loaded) |
+| Copilot CLI | 1,024 | UTF-16 units,超出 not loaded |
+| Hermes | 60 | characters(极严) |
+| OpenClaw | ~15,000 | characters |
+| OpenCode | 51,200 / 2,000 | bytes / lines |
+
+即"UTF-16 单位"只对 Copilot CLI 成立,Codex/Claude/Hermes 按 characters、OpenCode 按 bytes——**写 skill 时按目标 harness 逐个核阈值,不存在统一上限**。这与 PUA"前 80 字节核心触发词"互补:80 字节是路由权重经验值,上表是硬性截断线,两者都要满足。零 API key 可跑 harness-check 实测自身 skill。

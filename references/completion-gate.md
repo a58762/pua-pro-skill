@@ -105,11 +105,21 @@ skill-engineering.md §2)作为 RED 基线;(2)每项改动后自动重跑同一�
 - 完成声明按路径 token 与真实产物做 source-binding,四态而非二元:
   `NO_CLAIM`(无可验证产物 token)/ `PSEUDO_DONE`(至少一个产物无法 source-bind 或绝对路径越界)/
   `STALE`(产物存在但过旧)/ `TRUE_DONE`(产物存在且新鲜)。
-- **freshness 双基线**:滚动窗口 `since_minutes` + 绝对基线 `task_started_at`——产物 mtime 早于任务开始时刻即 STALE,即使在滚动窗口内。这是 PUA #23"读回权威系统"此前没有的一条:不只查"在不在",还查"是不是本任务期间生成的"。
+- **freshness 时间窗三参数(源码实证修正 2026-12-11)**:README 说"双基线",逐行读 `src/core.ts`(GitHub API blob 通道)实测是三参数——滚动窗口 `since_minutes` + 起点 `task_started_at` + 终点 `task_finished_at ?? fresh_until`(core.ts 第 69 行),判定 mtime 须落在 `[起点, 终点]` 内,早于任务开始即 STALE。这是 PUA #23"读回权威系统"此前没有的一条:不只查"在不在",还查"是不是本任务期间生成的、有没有越过任务终点"。证据等级从 G2(README 声称)提到 G3(源码+多语区实证+持久化)。
 - **三层诚实边界**:①证明存在≠内容正确(内容仍需测试/review);②证明检查时刻存在≠全程存在(生产时打 receipt=path+hash+timestamp 事后对账);③可被绕过(agent 改 claim 格式省略路径→gate 无可验对象)。三层都写进完成门的 residual risks,不宣称 gate 万能。
 - **静默失败五形态目录**(其 README beyond-the-gate):结构性不可能满足的 health check(永远黄)/writer-reader 字段或通道错位(某列静默 null 数周)/告警 false-positive 分支要求主体首观察永不到达的状态(每次都触发)/绿色仪表盘里 checker 自己返回 null 且 null 被当 pass。补 PUA #65 静默失败观的具体形态目录。
 
 **8b. nano-step typed outcomes**(nano-step/eval-harness v0.5.0):结果分 `PASS/FAIL/ERROR/NEEDS_REVIEW/INDETERMINATE` 五态——**缺证据既不是 pass 也不是测得的 0**;human review 与执行错误保持可见。对口 PUA #13"100% pass 可疑":二元通过率把 NEEDS_REVIEW/INDETERMINATE 压成 0 或 pass 都是失真。其 `attribution` 明确"hash 共现不是因果证据"(与 #82 同源),其 discovery gate "generator cannot approve its own findings"(与 #28 测试独立性同源)。
 
 **8c. 成立条件与降级**:source-binding 需要 agent 声明里带可解析的产物引用且 gate 与 agent 在同一文件系统视图;容器/VM 隔离下 gate 看不到 agent 写入的文件会假阴性(PSEUDO_DONE 误报)。无文件系统证据时退化为 #23 通用读回,不得宣称经 source-bound 验证。对口 #23/#91,增量=五态判定 + 双基线新鲜度 + 三层诚实边界。
+
+## §9 verifier 结构性隔离:从"换模型"到"不喂推理文本"(源码实证,2026-12-11)
+
+逐行读 alexpiar/be-ambitious-harness 的 `agents/verifier.md`(v7.3 只读 README,本轮补源码),把 #43 self-preference bias 的对策从原则补成可操作 Gate:
+
+- **结构性不喂推理**:verifier 只收到 sections 1/2/4/6 + 结果 + 证据日志,**明确不传 worker 的推理、planner 的分析、以及 sections 3/5/7**——源码原话"grading familiar text is biased in its favor"。这不是抽象的"换模型",而是**从输入层剔除熟悉文本**,即使同模型也能降低 self-preference(v7.3 只写"换模型是结构必需",源码给了更细的一层:喂什么比谁在判更关键)。
+- **criterion 不可被 worker 改**:`core/gate.md` 硬约束"criterion stays as written. Revising it based on observed data is unavailable to the worker"——worker 想改标准时,结果记为 `insufficient data` 而非达成。比 #91"完成前固定标准"更具体:改标准=数据不足,不是移动球门。
+- **与 §7 的边界**:§7 cloudflare 是"fresh verifier tries to disprove"(证伪制);本节是"verifier 看不到推理"(输入隔离制)。两者正交,可叠加——先隔离输入,再让 fresh verifier 证伪。单 agent 无隔离条件时退化为自审并显式标注,不得宣称独立。
+
+成立条件:能把产物按 section 拆分并控制 verifier 可见范围;无拆分能力时只能做到"换模型"层,按 #43 标注 residual。
 

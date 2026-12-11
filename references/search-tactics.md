@@ -46,3 +46,12 @@
 - 同通道无脑重试 >2 次 = 反模式(用户点名批评过的行为)
 - 首败 → 换通道前先通道预检(一次性测全部候选连通性)
 - sleep 循环等待 = 无效;等外部事件用检查命令,不用重试循环
+
+## 多语种锁 GitHub 的硬边界(对照实验,2026-12-11)
+
+用户要求"多语种锁定 GitHub"时的诚实结论——**GitHub 一手源只能通过英文查询触达,非英语种对 GitHub 无效**:
+- **LANG_ENGINE 配置层**:nexus 只给 en/zh 配了 github 通道,ja/ko/de/ru 引擎列表无 github(nexus.py 415-417 行)。曾以为是配置 bug,按 #4 根因定性做对照实验推翻。
+- **对照实验(绕过 LANG_ENGINE 直查)**:用 `nexus.py search <原生变体> --channels github --langs {ja,ko,de,ru}` 直连 GitHub API——ja「AIエージェント スキル評価」/ko「AI 에이전트 스킬 평가」/de「AI Agent Fähigkeiten Evaluierung」/ru「оценка навыков AI агента」**全部 0 命中**。根因不是通道配置,是 GitHub 仓库搜索索引对非英文查询无结果。
+- **修正动作**:不要给 ja/ko/de/ru 补 github 通道配置(补了也没用,API 返回 0)。正确的多语种分工=**英文查询锁 GitHub 一手源**(实测 45 个一手项目),**非英语种走本土社区**(zh 变体实测 juejin/csdn/segmentfault 等 14 通道真跑,evidence.lang 全 zh)。
+- **dogfooding**:本轮用上一轮修复的 `--channels github`(deep 模式已生效)真跑,是 bug 修复的正向验证。
+- 对口 PUA #3 多语种穷尽 + #4 根因先于修复:差点误修一个"不是 bug 的 bug",对照实验阻止了无效修改。
