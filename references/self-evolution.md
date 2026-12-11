@@ -144,3 +144,24 @@ with epochs/batchsize/learning-rate/validation gates,but without touching model 
 普通 champion-challenger 并接受重复搜索成本。冻结生效点需要运行时支持会话边界切换,单轮无状态
 agent 退化为"进化即新版本发布"。证据级别 G2(一手 README 声称 + 会议录用,PUA 未实装其进化算法),
 标注为外部互证,只吸收纪律不照搬算法。
+
+## §6 Skill 修订采纳门:多维成本回归 + inconclusive 三态(2026-12-11,一手 README 互证)
+
+**skillfit(remote-controlled-man/skillfit)**——专门判定"该不该合并一次 Skill 修订"的 A/B 工具。
+它给 PUA §九自进化的**采纳决策**补上三个此前没有的硬纪律(与 v7.7 三值判定正交:三值判定管
+证据置信 YES/NO/UNVERIFIABLE,这里管**版本采纳**,也有三态但不是同一维度):
+
+- **多维成本回归门**:实测一例中总输入 token 降 21.2%(看似改进),但 uncached 输入 +101.3%、
+  output +29.6%、耗时 +34.4% → 结论是 **reject 保留旧版**。纪律=采纳判定不能只看单一总量,
+  必须对每个维度设允许的增幅上限(尤其 uncached——缓存命中率变化会掩盖真实成本);总账变好
+  但某维度爆表仍拒绝。PUA 此前"保锚点压 Disposable"只看体积,这里补多维成本视角。
+- **inconclusive 第三态**:统计质量判定可以是 `inconclusive`(单对样本不足以跨任务下质量结论),
+  不是 pass/fail 二值。**"两版都过同一任务"不等于"新版本更好"**;要跨任务下质量结论需独立验证。
+  与 PUA 三值判定互证:判不了就记判不了,不塌缩成"通过"。
+- **two-invocation ceiling**:每个版本对同一任务只跑一次,防止多次采样把噪声当差异。
+- **verifier 默认 `node --test` + preparation 零模型调用**:准备阶段(生成对比计划)不花模型,
+  只有正式 eval 才花——把"确定性可做的部分"和"需要花算力的部分"拆开,契合 PUA 确定性优先。
+
+**成立条件与降级**:多维成本门需要能拿到每维 token/耗时数据;无埋点时退化为只比总账并如实
+标注"单维不可观测"。inconclusive 需要样本量判据;单任务对比一律 inconclusive,不下质量结论。
+证据级别 G2(一手 README + 真实对比报告数字,PUA 未实装该工具),只吸收采纳纪律不照搬实现。

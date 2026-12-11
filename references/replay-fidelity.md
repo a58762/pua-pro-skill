@@ -91,3 +91,29 @@ jiyx 三阶段：① 第一周把关键节点状态存下来（每 run 有 runId
 - [ ] span 存组装后确切 prompt + 检索片段 + agent/tool 标识，OTel GenAI 规范？
 - [ ] 全量轨迹 14 天 + 高风险投诉长期保存？
 - [ ] 先定 checkpoint 数据结构再上 replay runner？
+
+## §2 回放验证的细粒度维度:工具序/调用次数/schema + 首个分歧点(2026-12-11,一手 README 互证)
+
+PUA 既有 replay 纪律主要验"结果是否一致 + 首个 bad 节点"(见上表与 §一 #83)。本轮两个一手源
+补上更细的三类可机检维度,把"回放"从"结果比对"升级为"行为轨迹结构比对":
+
+**RunLedger(runledger/Runledger)**——pytest 式 agent CI,回放录制好的工具调用,
+在 CI 里对三类回归直接 fail PR:
+- **tool-order 回归**:工具调用顺序变了就失败(不只是最终答案对不对);
+- **tool-call-count 回归**:调用次数变了就失败(如一次退款变两次——结果都报 success 但账本错);
+- **schema 回归**:工具调用结构变了就失败。
+- **incident compare 门**:把原始失败与候选修复在同输入下对比,按业务规则 gate;
+  两版都报 success 但账本一个记两次退款、一个记一次 → gate 抓出"表面成功、实质错误"。
+- recorded tools 回放时**无需 API key**——录制与回放分离,离线可复现。
+
+**agent-replay-harness(jhonydasilva/agent-replay-harness)**——同 prompt 不同次会产生不同工具调用,
+录制的 trace 本身不是确定性复现。它做:
+- **`decisions_identical` 布尔判定**:严格回放后决策序列逐点一致才算复现;
+- **首个分歧点定位**:注入 retry/fallback/fail-fast 三种故障,打印每种的"第一个分歧决策";
+- **诚实边界**:"a recorded trace alone is not an executable, deterministic reproduction"——
+  录制 ≠ 可复现,必须严格回放 + 注入才能暴露恢复策略差异;demo 结果标注"expected behavior,
+  not a live service"(不把示例当实测)。
+
+**Decision**:回放门从"结果一致"扩到"工具序 + 调用次数 + schema + 决策序列逐点一致",
+并报首个分歧点;抓"两版都 success 但副作用不同"(账本/次数)这类静默错误。录制≠复现,
+必须严格回放 + 故障注入。证据级别 G2(一手 README,PUA 未实装),只吸收判据维度不照搬实现。
