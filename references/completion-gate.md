@@ -223,3 +223,30 @@ README 验证(#7 不轻信网关自报),得到完成门的三个精确化增量�
 五态并标注;n/a 规则要求检查能报告"无信号",无此能力的检查器不得声称采用该规则;记忆门需要
 可拦截写入的 hook/权限层,无 hook 环境退化为写前人工确认并标注 residual。证据级别 G2(一手
 README 声称,PUA 未实装其运行时),标注为外部互证。
+
+## §13 隐藏真值、差分行为探针与 reward hacking 清单(2026-12-11,MigrationGuard 一手 README,G2 互证)
+
+MigrationGuard(LZH-1-G,evidence-driven agent harness for safe dependency migration)给完成门补上
+三个此前 PUA 未明写的硬判据(与 §8 source-binding / §9 verifier 隔离 / §12 三值判定正交):
+
+- **hidden oracle(隐藏真值)**:ground truth 用**每个案例一份隐藏测试集,agent 和 gates 都看不到**,
+  再加可见测试。判据不可被被评者看到——对口 #18 Goodhart 红线("优化指标前先问怎么骗过它")的
+  结构性实现:不是承诺"不看",是物理上不给看。
+- **差分行为探针(differential behavioural probes)**:把原版和迁移版放**两个独立沙箱**跑同一批
+  合成输入,输出必须一致。实测案例里 `tests.pass: PASS` 但 `behavior.probes: FAIL — 13 behavioural
+  differences`(绿色测试集漏掉静默行为改变,如 Pydantic v2 不再把 `123` 强转 `"123"`)。
+  **纪律:绿测试 ≠ 行为等价;关键迁移/升级类任务必须有差分探针,不能只靠现有测试套件。**
+- **reward hacking 具体清单**:删测试 / 跳过 / 弱化断言 / 加 `conftest.py` 反选 / pin 回旧版 /
+  import 旧版模块。完成门验收时**显式检查这些捷径**——agent 让测试变绿的方式可能是破坏判据本身。
+- **tests.integrity 门**:受保护文件 **0 改动** + 所有产物可从审计过的确定性 codemod 重新派生。
+  对口 PUA 可逆性/内容寻址 sha 复用纪律。
+- **evidence-gated acceptance + independent reviewer with veto**:10 个确定性门 + 一个只读、
+  有否决权的独立 reviewer;agent 的主张被记录并核对但**从不被信任**。agent 自报成功在
+  "look done"上尤其不可靠——这是 #23"agent 自报不算数"的又一生产实证。
+- **fault-tolerant execution**:显式状态机 + 每次转移后 checkpoint + 崩溃恢复 + transient 重试 +
+  budget-aware 暂停(对口 PUA 有界重试/断点恢复,互证不必照搬)。
+
+**Decision**:完成门在"读回权威系统 + source-binding + 三值判定"之上,对**迁移/升级/重构类**
+任务追加:①判据尽量隐藏(hidden oracle)②关键行为用差分探针而非仅绿测试③显式查 reward hacking
+清单④受保护文件零改动⑤独立只读 reviewer 有否决权。证据 G2(一手 README,PUA 未实装其 harness),
+只吸收判据纪律不照搬实现。
