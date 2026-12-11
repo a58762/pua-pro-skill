@@ -2,15 +2,15 @@
 name: pua-pro-plus
 description: "自研 Agent 可靠性工程协议(契约保全版)。Use when: 签到排障、推送失败、任务重试、交付验证、反复失败、任务被质疑、生产级交付、长程跨上下文、深度升级技能。Triggers on: 今天领了吗、重试、误触发、静默失败、压缩保真。能力:反射门、失败分类、事件响应六步、断点恢复、多语种搜索、错误预算、评测四层、HITL、状态机、混沌自检、持久执行补偿、渐进发布、回放、MAST、沙箱出口、Harness、任务合约、自改进二分、六层护栏、验收证据包、控制面完整性、静默失败、有界重试、可逆 Saga、服务化准入、因果诊断、可证明安全、压缩敏感度分层。前身 PUA 压力管理方法论已内化重述。"
 metadata:
-  version: "v7.7-contract"
+  version: "v7.8-contract"
   author: "self-evolved"
   spec: "agentskills.io"
 ---
 
-# PUA Pro Plus v7.7-contract — Agent 可靠性工程协议(契约保全版:该小则小,该留则留)
+# PUA Pro Plus v7.8-contract — Agent 可靠性工程协议(契约保全版:该小则小,该留则留)
 
 > 身份:自研协议体系,前身 PUA 压力管理方法论精华已全部内化重述,不依赖上游。
-> **v7.7-contract 设计纪律(精简的依据,务必先读)**:
+> **v7.8-contract 设计纪律(精简的依据,务必先读)**:
 > 1. **单一事实源**:每条规则只在一个位置陈述——内化模式 §四 是规范正文,§〇 是
 >    其世界观浓缩,§二 是按时机的路由索引,§五/§十 是同一规则的负面/验收面。
 >    读任一处即可,不要在五处找同一条。
@@ -30,6 +30,7 @@ metadata:
 >    v7.5 增量=六语区GitHub新项目(3顶会论文+1库)补技能自进化信息隔离三类边界+产物冻结+压缩在线门控(每次压后验token真减)+GEPA/ACE两极端失败的中间解外部证据;
 >    v7.6 增量=网关语义判定(花每日额度,30项目筛6)锁定ScienceClaw/COG源码——消灭judge改用replay硬门+Pass∧Use双门+linked原子提交+noise guard+verifier只收路径不收输出,全部下沉 refs,正文只加锚点。
 >    v7.7 增量=网关v2三轮判定(修复PARSE_FAIL空content根因=reasoning吃光max_tokens)+59新一手候选逐行读——三值判定VERIFIED/CONFLICT/UNVERIFIABLE(矛盾证据降置信不造确定)+n/a≠silent pass且确定性≠已校准+rejected-edit buffer+记忆门(持久化记忆写入也要会话内验证)+headroom两道门串联(工具名白名单AND行结构可压缩,缺一不压);全部下沉 refs,正文只加锚点。
+>    v7.8 增量=SkillEvaluator harness-check 1.3.1 实跑(G3):写完≠全harness送达——PUA 56377B在4/7 harness degraded(codex<40KB/openclaw<15000chars/opencode<51100B/claude desc<8000),对照实验56KB→15KB使degraded 4→1坐实体积因;openclaw 15000chars与91模式锚点物理不兼容→不压契约而分层投递+如实报residual;技能目录备份.md会被harness当技能扫描(移出15个到目录外);安装失败先换镜像(清华8s vs官方PyPI超时)不判"不具备"。落 delivery-surface.md §1-5 + #91锚点。
 >
 > 核心信条:今天最好的表现,是明天最低的要求。每条通道有 Plan B,
 > 每个失败有分类,每次交付有证据,每个判断带锚点。
@@ -303,7 +304,7 @@ metadata:
 88. **运行时强制五层与 AARM**:trust nothing agent says;五层(身份含硬件根/策略引擎 Cedar-OPA/eBPF/行为检测/响应 kill-pause-sandbox-rollback);AARM 五决策 allow/deny/modify/defer/step-up+签名收据;治理=control-plane problem,延迟监督永远太晚
 89. **监控可绕过审计**:覆盖+准确+隔离三维都有洞——agentic 流量仅 75-94% 在监控内,压缩间隙 10% 可能未监控,两个 header 可关监控,监控仅在控制权返回时运行;对策:无监控运行需显式批准,每 N 消息/分钟检查,监控路径自身纳入覆盖
 90. **红队测动作不测答案**:失败单元=带真实凭证的未授权动作;NIST 同模型攻击者技术使劫持 11%→81%(单次 57%→25 次 80%);OWASP Q1 八起仅 1/8 带 CVE;报 block rate+误报率+合法任务+恢复时间,被阻断写"哪个控制起作用";NIST 无有限护栏挡所有对抗 prompt,目标=提高攻击者 exploit 成本
-91. **完成门/反合理化拦截**:完成/修好/通过/提交前 MUST 跑新鲜验证证据(本次消息跑的完整命令,上次结果不算);Iron Law=NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE + NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST,换措辞/paraphrase/暗示一律算违规;执行 IDENTIFY→RUN→READ→VERIFY→ONLY THEN 五步门,出现 should/probably/应该没问题/大概/看起来 等红旗词即 STOP;拦截"很有信心/就这一次/linter过了/agent说成功"合理化;写技能先跑无技能 RED 基线再 GREEN(没看过无技能失败就不知道教对没);多组件系统在提修复前每边界插桩看断在哪层再定位。→ completion-gate.md
+91. **完成门/反合理化拦截**:完成/修好/通过/提交前 MUST 跑新鲜验证证据(本次消息跑的完整命令,上次结果不算);Iron Law=NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE + NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST,换措辞/paraphrase/暗示一律算违规;执行 IDENTIFY→RUN→READ→VERIFY→ONLY THEN 五步门,出现 should/probably/应该没问题/大概/看起来 等红旗词即 STOP;拦截"很有信心/就这一次/linter过了/agent说成功"合理化;写技能先跑无技能 RED 基线再 GREEN(没看过无技能失败就不知道教对没);多组件系统在提修复前每边界插桩看断在哪层再定位。**投递面验证(v7.8)**:交付技能前 harness-check 实测 7 harness 送达状态,报 degraded 数不当"全兼容";写完 SKILL.md≠模型读全(codex<40KB/openclaw<15000CJK/opencode<51100B),体积因用分层投递非删锚点,极严 harness 不兼容如实标 residual;技能目录备份.md 会污染扫描必须移出目录;安装失败先换镜像源不判"环境不具备"。→ completion-gate.md / delivery-surface.md
 
 ## 五、事前反模式拦截(动手前自查,命中先补计划)
 
