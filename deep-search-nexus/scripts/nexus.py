@@ -1707,9 +1707,20 @@ PROBE_TARGETS = {
 
 def probe() -> dict:
     def one(name, url):
-        body, code = curl(url, 12)
+        # R20(20261212): github 诊断必须与 fetch() 运行路径一致——带 token。
+        # 修复前裸 curl 匿名探测, GitHub 匿名配额 10/min 满时误报 403 假阴性,
+        # 而 fetch('github') 用 _default_github_token() 认证其实可用(R19 已修 fetch,
+        # 但 probe 漏改 → 诊断与运行路径分裂)。其他通道维持匿名探测。
+        headers = None
+        if name == "github":
+            tok = _default_github_token()
+            if tok:
+                headers = {"Authorization": f"Bearer {tok}",
+                           "Accept": "application/vnd.github+json"}
+        body, code = curl(url, 12, headers=headers)
         ok = code == 200 and bool(body)
-        return name, {"http": code, "len": len(body), "ok": ok, "at": NOW()}
+        return name, {"http": code, "len": len(body), "ok": ok, "at": NOW(),
+                      "authed": bool(headers)}
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
         return dict(ex.map(lambda kv: one(kv[0], kv[1]), PROBE_TARGETS.items()))
 
@@ -2067,6 +2078,9 @@ def self_test() -> bool:
             os.environ["GITHUB_TOKEN"] = _saved_gt
         if _saved_gd is not None:
             os.environ["GH_DISPATCH_TOKEN"] = _saved_gd
+    # 13. R20 回归: probe 的 github 诊断须与 fetch 一致(带 token,修匿名配额假阴性)
+    check("github:probe-uses-token", "name == \"github\"" in inspect.getsource(probe)
+          and "_default_github_token()" in inspect.getsource(probe))
 
     total = passed + len(failed)
     print(f"[self-test] {passed}/{total} passed")

@@ -9,6 +9,13 @@ metadata:
 
 # Deep Search Nexus v3.8 — 三层融合深度检索引擎（全球社区全轴版）
 
+> **R20 修复（20261212，probe 诊断路径与 fetch 对齐）**：`probe()` 对 github 目标此前用裸 curl 匿名探测，
+> GitHub 匿名配额 10/min 满时误报 403 假阴性，而 `fetch('github')` 已用 token 认证其实可用（R19 已修 fetch，
+> probe 漏改致诊断/运行路径分裂）。修复：probe 的 github 目标复用 `_default_github_token()` 带认证头，
+> 并返回 `authed` 字段。fail-to-pass RED(无 token)→GREEN(带 token)，self-test 240→241。
+> 回归测试 `tools/tests/test_r20_probe_token.py`。维基各国社区铁证：12 语区 dumps.wikimedia.org 全 200 /
+> 在线 wikipedia 全 000，离线 dump+倒排索引=不需代理的各国社区正解。
+
 > **R19 修复（20261212，GitHub 通道 token 发现，零 WB 算力）**：
 > - **根因**（nexus.py:719）：`fetch()` 只读 `os.environ["GITHUB_TOKEN"]`，本环境该键为空，
 >   而 token 实存于 `/workspace/tools/cronjob_credentials.env` 的 `GH_DISPATCH_TOKEN`（40字符）。
