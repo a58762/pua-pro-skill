@@ -313,3 +313,62 @@ agent 会**主动出示**证据。paperfoot/ritalin-cli(G3 一手 README 逐行�
 **Decision**:完成门加三类硬化:①证据形式具体化 + 紧急不降门;②反理性化话术清单(命中=无证据);
 ③关键护栏常驻基础指令而非只在按需 skill 里。证据 G3(一手 README + 实测"skip tests 请求
 不激活 skill"),PUA 的 AGENTS.md 机制是③的已有体现(互证),但①②是新增操作纪律。
+
+## §16 可执行 eval artifact 硬门 + grader 批评 eval 本身 + 双维度盲评(zhaono1@self-improving-agent / anthropics@skill-creator,G3一手源码,2026-12-12)
+
+find-skills CLI 实测 installs 最强两技能(self-improving-agent 36.6K / skill-creator 459.4K)的
+一手 SKILL + eval artifact + comparator + grader 逐行读。给 PUA 完成门补"证据本身可执行且抗伪造"
+的工程硬度,以及"评测者必须反过来批评评测"的元层。
+
+**A. 可执行 eval artifact 硬门(补 #91 proof-carrying 的本地可执行形态)**:
+验证不接受自由文本证据,只接受**可由 CLI 执行校验的 JSON artifact**:
+- scenarios 含 baseline(复现旧行为)+ candidate(证明修复),须至少一个 candidate phase;
+- `command` 是**参数数组,shell 命令字符串被拒**(`Shell command strings are rejected`)——
+  防注入和不可复现;
+- 结果文件 mode `0600`、不持久化原始 stdout/stderr、只留 scenario 状态+断言布尔+时长+hash;
+- 命令收**最小环境**(PATH/temp/locale/home),不继承父进程的任意 token 与凭证——
+  对口 PUA "无长期凭证"第一性原理;
+- 校验前**拒绝 symlink 结果路径 + 重算 scenario/summary/overall 一致性**;
+- 明确边界:这是**结构性本地证据,不是对本地用户的密码学证明**;artifact 是代码权威(command
+  启动本地进程),非 sandbox,运行前必读。
+PUA 此前 #91 要求"义务→proof 命令→磁盘证据",但 proof 格式/环境隔离/防伪造未工程化——
+§16.A 给出最小可执行契约,与 #91 正交互补(§91 管绑定,§16.A 管证据文件格式与抗伪造)。
+
+**B. grader 的双重职责:评分 + 批评 eval 本身**:一手 grader 原文
+`A passing grade on a weak assertion is worse than useless — it creates false confidence`。
+判 PASS 要求"证据反映真实任务完成而非表面合规";证据不足时**举证责任在 expectation(判 FAIL)**;
+除预定义断言外须**抽取输出的隐含 claims 逐一核验**,并输出 eval_feedback 指出"弱断言/无断言覆盖的
+重要结果/不可验证断言"。对口 PUA #23 n/a≠pass 与 v7.12 元验证,补"评测者主动挑评测漏洞"这一动作。
+
+**C. 双维度盲评 rubric(补 v7.0 盲 A/B 的结构化)**:blind comparator **不推断哪个输出来自哪个技能**
+(`Stay blind`),先按任务生成 content(正确性/完整性/准确性)+ structure(组织/格式/易用性)双维度
+rubric,各 1-5 分再合成 1-10;断言通过率只作**次要证据**不主导裁决,平局才 TIE。
+PUA v7.0 盲评是"答对率+锚点密度"两指标,§16.C 给出更结构化的双维度分离,用于 v7.14 极限对比。
+
+**Decision**:完成门加三层硬化:①可执行 eval artifact 的最小抗伪造契约;②grader 必须批评 eval
+(弱断言通过=False confidence);③盲评分 content/structure 双维度、断言降为次要。证据 G3(一手
+SKILL/eval-artifact/comparator/grader 逐行读 + GLM-5.3 判定交叉)。PUA 不照搬 CLI,吸收工程硬度
+用于 v7.14 压缩版极限对比(见报告)。→ SKILL.md #23 锚点
+
+## §17 验收托管、门完整性锁与三值门组装(koldovsky/project-factory 自改进层,G3一手README逐行读,2026-12-12)
+
+find-skills 第9轮 GLM-5.3 判定 YES(一手 README 验证),给 PUA 完成门补"门本身不可绕过/不可被叙事糊弄"的工程纪律。
+
+- **验收契约审计(acceptance escrow)**:每个声明的验证 tag 必须 join ①真实机制(G3,存在性)②**fresh 且过阈值的 artifact**(G4+),否则门 red。
+  "parity 收敛由 exit code 证明,不由 narrative 证明"——比 PUA #23 source-binding 更结构化:
+  source-binding 证"证据存在且内容对",escrow 额外证"每个声明的验证通道都有真机制+新鲜过阈产物"。
+- **三值门组装语义**:PASS / NOT-EARNED / FAIL + 显式 SKIP-pending;**没有证据永不渲染成成功,任何整体 Pass
+  不得坐在一个 NOT-EARNED 组分之上**。PUA 三值判定(VERIFIED/CONFLICT/UNVERIFIABLE)是证据置信维度,
+  这里是**门的组装规则**(局部未挣得→整体不得通过),与 #23 正交互补。
+- **过程棘轮只收紧(tighten-only guard)**:per-class phase-aware 告警预算,任何放宽 `--update` 自动拒绝,
+  需 waiver artifact + owner 签字的 RULES-CHANGELOG 行。与 PUA 阈值侵蚀审计同源,给出"放宽必须留痕签字"硬形式。
+- **门完整性锁(integrity lock)**:门控脚本在 G0 就 **hash-lock**,无批准 `Refs: PD-x` commit 的漂移 = hard red。
+  PUA #23 管"交付物 source-binding",这里补"**门控脚本自身**的防漂移"——门的实现被悄悄改弱也算失败。
+- **诚实检查无开关(no off-switch)**:telemetry=off 只停指标发射,**不停 honesty checks**;经验证的经验(lessons)
+  在 init/onboard 时 upsert 进每个新项目的 AGENTS.md——与 v7.12"常驻护栏>按需 skill"双向互证。
+- **有界自改进队列**:接收的缺陷变成带精确 diff + EXECUTED red→green 证明 + 一次回滚的提案,人工批准,
+  下次 retro 验证指标真移动(否则自动标记回滚)——落实 PUA §九 champion-challenger 的"晋升后验证真改善"。
+
+**成立条件与降级**:需门控脚本可 hash-lock;单脚本无锁环境退化为"关键门文件记 sha256 到 evolution.md +
+每次升级比对",不谎称物理锁。证据 G3(一手 README 逐行读 + GLM-5.3 YES),PUA 吸收门组装/完整性纪律,
+不照搬其 SDD 框架。→ SKILL.md #23 锚点

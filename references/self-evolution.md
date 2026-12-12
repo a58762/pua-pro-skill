@@ -165,3 +165,55 @@ agent 退化为"进化即新版本发布"。证据级别 G2(一手 README 声称
 **成立条件与降级**:多维成本门需要能拿到每维 token/耗时数据;无埋点时退化为只比总账并如实
 标注"单维不可观测"。inconclusive 需要样本量判据;单任务对比一律 inconclusive,不下质量结论。
 证据级别 G2(一手 README + 真实对比报告数字,PUA 未实装该工具),只吸收采纳纪律不照搬实现。
+
+## §7 自我改进的生命周期状态机与证据纪律(zhaono1/agent-playbook@self-improving-agent,36.6K installs,G3一手SKILL逐行读,2026-12-12)
+
+find-skills CLI 实测 installs 最强的自我进化技能(36.6K),一手 SKILL.md + lifecycle + eval artifact
+逐行读(非二手榜单)。PUA 是纪律协议,只吸收**状态机/证据/写入纪律**,不照搬其 CLI 实现。
+
+**核心纠错(直接命中 PUA §九"行为重复 3+ 会话→晋升"的过度泛化)**:一手源原文
+`occurrence count increases; it does not automatically increase truth`——行为出现次数增加是
+**候选信号,不是真理增量**。重复 3 次只能触发"进入候选队列",不能自动晋升为内化模式;
+晋升必须另有同一 candidate 的 passing 可执行 eval 结果 + 唯一 owner + change-ref。
+PUA §九晋升机制据此加严(见 SKILL.md §九同条),不因重复次数够就跳过证据门。
+
+**8 态终态机(PUA 此前只有"候选/晋升"二分,补中间态)**:
+`candidate → validate → apply → supersede | rollback`,旁路 `observe / reject`,终态含
+`candidate / validated / applied / rejected / superseded / rolled_back / no-delta / open-question`。
+- `no-delta`:eval 证明"改了但无可测改善"——PUA 此前无此状态,易把"无差异"误记为成功晋升;
+  与 skillfit inconclusive(v7.5 §6)互证:无差异不下质量结论。
+- `open-question`:证据不足挂起而非塌缩成 pass/fail,与 PUA 三值判定 UNVERIFIABLE 同构。
+
+**validate 与 apply 严格分离**:
+- validate 只接受**同一 candidate 的 CLI 生成 passing eval 结果**,且明确"不声称运行时行为已改变"
+  (证据门 ≠ 应用门,ROLLBACK 前不得写 active-rules)。
+- apply 必须绑定**唯一 durable owner + change-ref**:一次只改一个持久所有者,改动单独记录 application,
+  否则多 owner 同时变无法归因回滚。对口 PUA 可逆性 Saga(#71 补偿动作)的"持久所有者"粒度。
+
+**active-rules 是 generated projection,不是第二事实源**:活跃规则文件由规范源生成,
+禁止手工直接编辑它当新真相——否则源与投影漂移,回滚失效。PUA 对应:evolution.md/SKILL.md
+是规范源,SESSION-STATE 是投影,禁止把投影当事实源。
+
+**并发写纪律(PUA 缺口,#71 可逆性的实现层)**:写状态用**进程锁 + 临时文件 + 同目录 rename**
+(temporary file + same-directory rename),保证崩溃/并发下不留半写状态;PUA 此前只声明补偿动作,
+未规定持久化的原子写手法。
+
+**成立条件与降级**:该技能的 eval 需 CLI 可执行环境(command 数组),PUA 单 agent 无 CLI eval 时
+退化为"候选态 + 人工明确 owner/change-ref + 同一候选的结构审计",并显式记 residual,
+不得因"重复够 3 次"就宣称已验证。证据 G3(一手 SKILL + lifecycle + eval artifact 逐行读),
+PUA 不实装修复算法,只吸收状态机/证据/写入纪律。→ SKILL.md §九晋升机制锚点
+
+## §8 双棘轮共演化:谁来评评测者(amazon-science/Double-Ratchet,arXiv:2607.12790,G3一手README逐行读,2026-12-12)
+
+find-skills 第9轮 GLM-5.3 判定 YES(一手 README + arXiv 互证)。核心命题
+`Who Grades the Grader?`——当没有可靠指标时,让**评测指标与技能双棘轮共演化**,而非假设一个可信指标已给定。
+
+- **双棘轮驱动**:metric loop(evalratchet/)演化"缺点探测器池 + 表达式语言",skill loop(Ratchet)演化技能库,
+  两者交替推进(`eval:15,skill:25,eval:8,...` 交替预算)。这补 PUA eval-calibration §4 元验证层的缺口:
+  §4 验证"测试本身强不强"(变形/变异/保形),这里验证"**评分指标本身**是否随技能一起进化"——
+  防止技能变强但评测口径没跟上,导致"自己给自己打高分"。
+- **数据分片冻结**:train / dev(eval_dev) / test(eval_locked) 三份冻结,dev 上演化、locked 上终评,
+  与 PUA hidden oracle(物理不给被评者看)互证,给"评测口径变更"加数据隔离边界。
+- **成立条件与降级**:需可执行的指标演化循环;PUA 单 agent 无双循环时退化为"技能升级时同步审视判据是否仍有效 +
+  保留 held-out 探针不参与升级决策",显式记 residual。证据 G3(一手 README + arXiv 标题/作者互证),
+  PUA 吸收"判据与技能共演化"纪律,不照搬其演化算法。→ self-evolution §1 GEPA 反思/§4 冻结边界
