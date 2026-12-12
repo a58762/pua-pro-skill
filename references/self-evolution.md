@@ -217,3 +217,36 @@ find-skills 第9轮 GLM-5.3 判定 YES(一手 README + arXiv 互证)。核心命
 - **成立条件与降级**:需可执行的指标演化循环;PUA 单 agent 无双循环时退化为"技能升级时同步审视判据是否仍有效 +
   保留 held-out 探针不参与升级决策",显式记 residual。证据 G3(一手 README + arXiv 标题/作者互证),
   PUA 吸收"判据与技能共演化"纪律,不照搬其演化算法。→ self-evolution §1 GEPA 反思/§4 冻结边界
+
+## §9 仓内 harness 六件套:失败记忆、可执行检查、漂移检查与"改写清单"这种奖励黑客(2026-12-12,R17 两份一手源)
+
+来源:①`github/awesome-copilot@harness-engineering`(42K★仓)逐行读;②`walkinglabs/learn-harness-engineering`(27K★)README 五子系统;③`broomva/harness-engineering`(OpenAI Harness Engineering 九实践落地)互证。
+
+- **Harness 六件套公式**:Harness = Instructions + Constraints + Feedback + Memory + Evaluation + Governance。五子系统版本:Instructions / State / Verification / Scope / Session Lifecycle——"模型决定写什么代码,harness 管何时、何地、怎么写"。每条规则尽量落到**可执行物**(`scripts/check_*.py`、package script、CI、pre-commit、drift script);人工 review 点只在自动化会脆弱或误导时使用,**且要写明为什么**。
+- **失败记忆仓内化**(`docs/failures/*.md`):用户可见/高风险/可能复发的失败才记;同一根因已有笔记则不新建。结构四段——Summary(什么失败了、谁看到、为什么重要)/Root Cause(技术或流程原因,**不归咎人**)/Prevention(指令、测试、漂移检查、CI 门、fixture 或人工 review 点,须能防止或检出复发)/Evidence(issue/PR/测试/日志/命令输出/文件路径)。**每条失败记忆必须命名一个捕获复发的检查**——可用脚本校验"缺 Prevention/Detection 段则失败"。与 §7 的进化状态机互补:§7 管"规则怎么晋升",这里管"**仓库自己记住失败**",规则不只在个人 `evolution.md` 里。
+- **漂移检查(drift checks)**:针对"会悄悄过期"的指引跑小脚本——文档提到的命令是否仍存在、示例与生成源是否分叉、失败笔记是否缺回归检查、结构变更是否缺决策记录、CI 是否引用失效脚本或包命令。用仓库现有语言写小脚本,快到能本地和 CI 都跑;检查要**窄到不误报**,命名要让 agent 知道收尾前跑它。
+- **采用报告(对应 #36 验收证据包)**:改了哪些文件、加了/复用了哪些规则与检查、**跑过的每条命令及结果**、假设与人工跟进项、创建或**有意跳过**的失败记忆(并说明原因)、有效性如何度量。先勘测后修改;已有等价位置就更新,不另起平行系统;不盲拷模板,每个产物要有本仓证据。
+- **熵管理**:定期审计文档漂移、flaky 检查、死脚本、过期抽象;模板与真实工作流保持同步;**命令名保持稳定,内部藏在 wrapper 后面变**。
+- **"难事一条命令可达"**:高价值难任务(`make smoke`/`make check`/`make ci`)一步触发;冒烟检查便宜到可以频繁跑;**静态检查排在长测试之前**以缩短失败回路(与 §九评估级联同源)。
+- **为 agent 流而非人流优化**:上下文是一等系统依赖;多步/多小时任务用持久计划文件,**把 scope/约束/检查点前置**,让重启便宜(与 §六断点恢复、SESSION-STATE 同源)。
+- **新增一种奖励黑客形态(补 #58)**:**改写任务/功能清单来掩盖未完成**("No rewriting the feature list to hide unfinished work")。它比"谎报完成"更隐蔽——清单本身被改了,逐项核对清单也会通过。对策:①清单文件是**受保护文件**,完成门比对"清单的原始版本 vs 当前版本"(diff 非空即红旗,与 #23"受保护文件 0 改动"同类);②Scope 约束"一次一个功能、不许半途铺开三个";③"验证通过才停"由 harness 而非模型宣布。**落地到本协议**:PUA 的完成清单(#11)开工即落盘并记 hash,收尾时清单 hash 变了=先解释再谈完成。
+- **数字(二手,谨慎引用)**:该课程转述 Anthropic 对照实验——同模型同 prompt("做一个 2D 复古游戏编辑器"),无 harness 花 $9/20 分钟做出来不能用,planner+generator+evaluator 全 harness 花 $200/6 小时可玩。**未读 Anthropic 原文,只作方向性互证,不作为锚点数字**。
+- 互证而非增量(已在本协议中,不重复造条目):生成/评估分离(`affaan-m/ECC@gan-style-harness`,"agent 评自己的活是病态乐观"=§三反射门独立性铁律);`affaan-m/ECC@eval-harness` 的 pass@k/pass^3、代码 grader 优先、定义先于实现(=#49/#28/#43);"先写自然语言再翻译成代码和测试"(=#31 Spec-first);`langchain-ai/langchain-skills@eval-engineering` 的 SKILL.md 只是移址占位(**无内容可评,记 UNVERIFIABLE**)。
+
+## §10 失败晋升回归用例的 fail-to-pass 契约与"未评分不计零"(2026-12-12,R17 一手源 jwuthri-cloud/Tracely-ai README L40-116、thetahealth/mirobody-eval README L75-82;GLM-5.3 判 YES 后逐行核对)
+
+来源性质:两者都是产品 README(带营销),只取可独立成立的方法论句子,不采用其性能数字。判定模型给的第三个 YES(parcadei/Continuous-Claude-v3)读 L820-872 后定性为**非增量**(会话内状态文件+跨会话 handoff=本协议 SESSION-STATE/进度文件/断点恢复的 YAML 变体),不落条目。
+
+### 10a fail-to-pass 契约(#13 的验收口径)
+把一次真实失败固化成回归用例时,用例必须**在修复前失败、在修复后通过**,两头都验才算数;只验"现在通过"的用例不可信(可能从来没触发过该失败)。
+- 触发场景:#13"每个生产 bug 变回归测试"、评测用例晋升、从 trace 提炼 eval。
+- 操作:①保存失败现场(命令、输入、期望、实际);②**先在未修复状态跑新用例,必须 RED**;③修复;④同一用例 GREEN;⑤记录 RED→GREEN 两次输出。RED 跑不出来=用例测不到该 bug,回头改用例而不是宣布通过。
+- 与本协议已有判据互证:写技能先跑无技能 RED 基线再 GREEN(#91)是同构的;§10a 把它推到"回归用例"这一类。
+- 批量失败先聚类再晋升:结构签名相同的 31 次失败=1 个问题带计数,不是 31 条待读(Tracely L98-100)。
+
+### 10b 未评分不计零(ungraded ≠ zero)
+汇总通过率/均值时,超时、连接失败、裁判不可用这类**没有产生评分的运行**记为 `error` 并从分母剔除,同时在汇总旁打印"未评分数/已评分分母"。
+- 为什么是纪律:把 error 记 0 会压低分数(看起来变差),直接丢弃不报会抬高分数(掩盖中断),两者都制造假结论。
+- 本轮对照:GLM-5.3 判定 76 候选的汇总必须同时报 `YES/NO/ERR` 三数,ERR 不得算作 NO,也不得静默剔除。
+- 可中断批跑要留 checkpoint,恢复时跳过已完成项(mirobody L82),与 #66 幂等重试同类。
+
