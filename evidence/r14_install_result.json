@@ -1,0 +1,16 @@
+{
+ "verdict": "VERIFIED",
+ "installed": true,
+ "files": [
+  "SKILL.md",
+  "references/details.md"
+ ],
+ "roots": [
+  "/root/.agents/skills/memory-forensics",
+  "/root/.codebuddy/skills/memory-forensics"
+ ],
+ "sha": {
+  "SKILL.md": "051546e6887f9143",
+  "references/details.md": "8514082b51b5a251"
+ }
+}

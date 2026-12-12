@@ -1,0 +1,179 @@
+{
+ "reports": [
+  {
+   "tag": "A1 已下沉 SKILL(read_file)",
+   "tool": "read_file",
+   "chars": 8426,
+   "before": 2206,
+   "after": 2206,
+   "saved": 0,
+   "saved_pct": 0.0,
+   "alive": 8,
+   "total": 8,
+   "missing": []
+  },
+  {
+   "tag": "A2 已下沉 SKILL(logs路由)",
+   "tool": "logs",
+   "chars": 8426,
+   "before": 2205,
+   "after": 2205,
+   "saved": 0,
+   "saved_pct": 0.0,
+   "alive": 8,
+   "total": 8,
+   "missing": []
+  },
+  {
+   "tag": "A3 已下沉 details(read_file)",
+   "tool": "read_file",
+   "chars": 2719,
+   "before": 735,
+   "after": 735,
+   "saved": 0,
+   "saved_pct": 0.0,
+   "alive": 4,
+   "total": 4,
+   "missing": []
+  },
+  {
+   "tag": "A4 SKILL+details 合并",
+   "tool": "read_file",
+   "chars": 11147,
+   "before": 2901,
+   "after": 2901,
+   "saved": 0,
+   "saved_pct": 0.0,
+   "alive": 8,
+   "total": 8,
+   "missing": []
+  },
+  {
+   "tag": "B1 ctf-pwn 散文(read_file)",
+   "tool": "read_file",
+   "chars": 20918,
+   "before": 5349,
+   "after": 5349,
+   "saved": 0,
+   "saved_pct": 0.0,
+   "alive": 8,
+   "total": 8,
+   "missing": []
+  },
+  {
+   "tag": "B2 ctf-pwn 散文(logs路由)",
+   "tool": "logs",
+   "chars": 20918,
+   "before": 5348,
+   "after": 5348,
+   "saved": 0,
+   "saved_pct": 0.0,
+   "alive": 8,
+   "total": 8,
+   "missing": []
+  },
+  {
+   "tag": "B3 ctf-pwn 散文(bash路由)",
+   "tool": "bash",
+   "chars": 20918,
+   "before": 5348,
+   "after": 5348,
+   "saved": 0,
+   "saved_pct": 0.0,
+   "alive": 8,
+   "total": 8,
+   "missing": []
+  },
+  {
+   "tag": "C1 eval JSON(read_file)",
+   "tool": "read_file",
+   "chars": 5672,
+   "before": 2435,
+   "after": 2435,
+   "saved": 0,
+   "saved_pct": 0.0,
+   "alive": 8,
+   "total": 8,
+   "missing": []
+  },
+  {
+   "tag": "C2 eval JSON(logs路由)",
+   "tool": "logs",
+   "chars": 5672,
+   "before": 2434,
+   "after": 1856,
+   "saved": 578,
+   "saved_pct": 23.7,
+   "alive": 8,
+   "total": 8,
+   "missing": []
+  },
+  {
+   "tag": "D1 锚点=结构化清单",
+   "tool": "read_file",
+   "chars": 170,
+   "before": 100,
+   "after": 100,
+   "saved": 0,
+   "saved_pct": 0.0,
+   "alive": 8,
+   "total": 8,
+   "missing": []
+  },
+  {
+   "tag": "D2 散文+结构化清单",
+   "tool": "read_file",
+   "chars": 1803,
+   "before": 381,
+   "after": 381,
+   "saved": 0,
+   "saved_pct": 0.0,
+   "alive": 8,
+   "total": 8,
+   "missing": []
+  },
+  {
+   "tag": "D3 锚点埋进长散文(无清单)",
+   "tool": "read_file",
+   "chars": 3527,
+   "before": 691,
+   "after": 691,
+   "saved": 0,
+   "saved_pct": 0.0,
+   "alive": 8,
+   "total": 8,
+   "missing": []
+  },
+  {
+   "tag": "D4 长散文(logs路由)",
+   "tool": "logs",
+   "chars": 3527,
+   "before": 690,
+   "after": 690,
+   "saved": 0,
+   "saved_pct": 0.0,
+   "alive": 8,
+   "total": 8,
+   "missing": []
+  }
+ ],
+ "summary": {
+  "A_saved_pct": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "B_saved_pct": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "C_saved_pct": [
+   0.0,
+   23.7
+  ],
+  "total_scenarios": 13,
+  "all_anchors_alive": true
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "facts": {
+  "memory-forensics": {
+   "repo": "wshobson/agents",
+   "bytes": 8426,
+   "user_invocable": "true",
+   "unique_local_deps": 0,
+   "deps_resolved": 0,
+   "dir_files": 2,
+   "assembly_bytes": 11147,
+   "theme": [
+    "memory acquisition",
+    "Volatility 3",
+    "process injection",
+    "YARA",
+    "rootkit",
+    "credential dump"
+   ],
+   "pivots": []
+  },
+  "ctf-pwn": {
+   "repo": "ljagiello/ctf-skills",
+   "bytes": 20918,
+   "user_invocable": "false",
+   "unique_local_deps": 22,
+   "deps_resolved": 22,
+   "dir_files": 71,
+   "assembly_bytes": 1148340,
+   "theme": [
+    "ROP",
+    "heap",
+    "format string",
+    "kernel exploit",
+    "seccomp",
+    "shellcode",
+    "ret2libc"
+   ],
+   "pivots": [
+    "/ctf-reverse",
+    "/ctf-misc",
+    "/ctf-web",
+    "/ctf-crypto"
+   ]
+  },
+  "ctf-malware": {
+   "repo": "ljagiello/ctf-skills",
+   "bytes": 9184,
+   "user_invocable": "false",
+   "unique_local_deps": 4,
+   "deps_resolved": 4,
+   "dir_files": 5,
+   "assembly_bytes": 46879,
+   "theme": [
+    "C2 traffic",
+    "PE/.NET",
+    "YARA",
+    "deobfuscation",
+    "anti-analysis",
+    "PCAP",
+    "malware config"
+   ],
+   "pivots": [
+    "/ctf-reverse",
+    "/ctf-forensics",
+    "/ctf-osint"
+   ]
+  }
+ },
+ "results": [
+  {
+   "skill": "memory-forensics",
+   "dimensions": {
+    "orthogonality": {
+     "value": 0.9,
+     "gate": "VERIFIED",
+     "evidence": "一手 description do-not-use 边界逐句比对（非关键词proxy）",
+     "note": "全新能力：输入物=RAM dump(Volatility/EPROCESS/VAD/凭证)，与RE的二进制静态动态分析输入物不同；一手源无 do-not-use 冲突",
+     "superseded_proxy": "keyword-overlap(weak assertion, grader 判定 false confidence, 已废弃)"
+    },
+    "self_contained": {
+     "value": 1,
+     "evidence": "user_invocable=true, pivots=[]",
+     "gate": "VERIFIED",
+     "note": "可直接调用、不靠总控路由"
+    },
+    "dep_integrity": {
+     "value": 1,
+     "evidence": "0/0 本地依赖可解析",
+     "gate": "VERIFIED",
+     "note": "全部依赖在仓库内可装配"
+    },
+    "assembly_cost": {
+     "value": 11147,
+     "evidence": "2 files / 11147 bytes",
+     "gate": "VERIFIED",
+     "note": "轻量可装"
+    }
+   },
+   "grader_critique": [
+    "D1 关键词命中已实测证伪为 weak proxy：ROP/heap/shellcode 在已装RE里出现59/25/23次但都是'识别上下文'非'利用能力'(ret2libc=0)，会把互补误判成重复；已 SUPERSEDED 为一手 description do-not-use 边界的结构判据（可逐句复核）。",
+    "刻意排除 installs/stars/★ 作为判据（R11 的 12K/10.8K 是流行度非能力），符合 #7 不轻信榜单。",
+    "隐含 claim：'正交=值得装'。反例：正交但依赖残缺/不可调用/成本过高仍不值；故整体 Pass 必须同时满足 D1+D2+D3+D4，不得坐在 NOT-EARNED 之上（验收托管 §17）。"
+   ],
+   "overall": "VERIFIED",
+   "reason": "四维全 VERIFIED，可装",
+   "installable_now": true
+  },
+  {
+   "skill": "ctf-pwn",
+   "dimensions": {
+    "orthogonality": {
+     "value": 0.9,
+     "gate": "VERIFIED",
+     "evidence": "一手 description do-not-use 边界逐句比对（非关键词proxy）",
+     "note": "互补非重叠：已装RE description 明说'vuln understood→use pwn instead'，pwn 明说'blocker is understanding→use RE first'=同流水线上下游互斥段；关键词proxy误判为LOW已SUPERSEDED",
+     "superseded_proxy": "keyword-overlap(weak assertion, grader 判定 false confidence, 已废弃)"
+    },
+    "self_contained": {
+     "value": 0,
+     "evidence": "user_invocable=false, pivots=['/ctf-reverse', '/ctf-misc', '/ctf-web', '/ctf-crypto']",
+     "gate": "UNVERIFIABLE",
+     "note": "user-invocable:false + 跨技能pivot → 单装不可直接调用，需总控"
+    },
+    "dep_integrity": {
+     "value": 1,
+     "evidence": "22/22 本地依赖可解析",
+     "gate": "VERIFIED",
+     "note": "全部依赖在仓库内可装配"
+    },
+    "assembly_cost": {
+     "value": 1148340,
+     "evidence": "71 files / 1148340 bytes",
+     "gate": "NOT-EARNED",
+     "note": "超1MB含大量writeups，装配/维护成本过高，需按需裁剪"
+    }
+   },
+   "grader_critique": [
+    "D1 关键词命中已实测证伪为 weak proxy：ROP/heap/shellcode 在已装RE里出现59/25/23次但都是'识别上下文'非'利用能力'(ret2libc=0)，会把互补误判成重复；已 SUPERSEDED 为一手 description do-not-use 边界的结构判据（可逐句复核）。",
+    "刻意排除 installs/stars/★ 作为判据（R11 的 12K/10.8K 是流行度非能力），符合 #7 不轻信榜单。",
+    "D2 对 user-invocable:false 记 UNVERIFIABLE 而非 WEAK：单装不可直接调用，但若连同仓库总控/路由一起装则可用；'值不值'取决于是否接受整套装配，不硬判。",
+    "D4 体积大记 NOT-EARNED 而非 WEAK：1.15MB 里主要是 43 篇 writeups（案例库），本身有价值，只是不该无条件全装；需用户明确'要案例库'才算 earned。",
+    "隐含 claim：'正交=值得装'。反例：正交但依赖残缺/不可调用/成本过高仍不值；故整体 Pass 必须同时满足 D1+D2+D3+D4，不得坐在 NOT-EARNED 之上（验收托管 §17）。"
+   ],
+   "overall": "NOT-EARNED",
+   "reason": "存在未挣得组分，整体 Pass 不得坐在 NOT-EARNED 之上",
+   "installable_now": false
+  },
+  {
+   "skill": "ctf-malware",
+   "dimensions": {
+    "orthogonality": {
+     "value": 0.6,
+     "gate": "VERIFIED",
+     "evidence": "一手 description do-not-use 边界逐句比对（非关键词proxy）",
+     "note": "目标物不同(漏洞机理 vs 恶意行为/C2/IOC)，但 anti-analysis/deobfuscation 工具与已装RE部分共用，故仅 MEDIUM 正交",
+     "superseded_proxy": "keyword-overlap(weak assertion, grader 判定 false confidence, 已废弃)"
+    },
+    "self_contained": {
+     "value": 0,
+     "evidence": "user_invocable=false, pivots=['/ctf-reverse', '/ctf-forensics', '/ctf-osint']",
+     "gate": "UNVERIFIABLE",
+     "note": "user-invocable:false + 跨技能pivot → 单装不可直接调用，需总控"
+    },
+    "dep_integrity": {
+     "value": 1,
+     "evidence": "4/4 本地依赖可解析",
+     "gate": "VERIFIED",
+     "note": "全部依赖在仓库内可装配"
+    },
+    "assembly_cost": {
+     "value": 46879,
+     "evidence": "5 files / 46879 bytes",
+     "gate": "VERIFIED",
+     "note": "轻量可装"
+    }
+   },
+   "grader_critique": [
+    "D1 关键词命中已实测证伪为 weak proxy：ROP/heap/shellcode 在已装RE里出现59/25/23次但都是'识别上下文'非'利用能力'(ret2libc=0)，会把互补误判成重复；已 SUPERSEDED 为一手 description do-not-use 边界的结构判据（可逐句复核）。",
+    "刻意排除 installs/stars/★ 作为判据（R11 的 12K/10.8K 是流行度非能力），符合 #7 不轻信榜单。",
+    "D2 对 user-invocable:false 记 UNVERIFIABLE 而非 WEAK：单装不可直接调用，但若连同仓库总控/路由一起装则可用；'值不值'取决于是否接受整套装配，不硬判。",
+    "隐含 claim：'正交=值得装'。反例：正交但依赖残缺/不可调用/成本过高仍不值；故整体 Pass 必须同时满足 D1+D2+D3+D4，不得坐在 NOT-EARNED 之上（验收托管 §17）。"
+   ],
+   "overall": "UNVERIFIABLE",
+   "reason": "存在判不了组分，绝不塌缩成 PASS/FAIL",
+   "installable_now": false
+  }
+ ]
+}
