@@ -103,6 +103,10 @@ def main():
     kept = [remote_blobs[p] for p in remote_blobs if p not in staged and not p.startswith('pua-pro-plus/')]
     print('删除远端旁支目录 pua-pro-plus/ 的文件数: %d' % sum(1 for p in remote_blobs if p.startswith('pua-pro-plus/')), flush=True)
     print('保留远端独有文件 %d 个' % len(kept), flush=True)
+    # 显式删除:base_tree 会继承未列出条目,删除必须传 sha=None 的显式条目
+    for p in remote_blobs:
+        if p.startswith('pua-pro-plus/'):
+            tree_entries.append({'path': p, 'mode': '100644', 'type': 'blob', 'sha': None})
     new_tree = call('POST', API + '/git/trees', {'base_tree': base_tree, 'tree': tree_entries})
     commit = call('POST', API + '/git/commits', {'message': MSG, 'tree': new_tree['sha'], 'parents': [ref]})
     upd = call('PATCH', API + '/git/refs/heads/main', {'sha': commit['sha'], 'force': False})
