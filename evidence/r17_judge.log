@@ -1,0 +1,77 @@
+[01/76] affaan-m/ECC                                   NO    描述仅罗列 Skills/instincts/memory/security 等泛类别与产品定位，无任何可核对的机制名称
+[02/76] shareAI-lab/learn-claude-code                  NO    仅为类claude code的轻量agent harness的构建说明，属纯工具类内容，未提供PUA未吸收的可操作纪律或
+[03/76] rohitg00/agentmemory                           NO    描述仅声明通用持久化记忆功能，无具体机制名称/数字/步骤，未提供可提炼成 PUA 未有的可操作纪律。
+[04/76] walkinglabs/learn-harness-engineering          NO    描述仅为从0到1的harness工程入门教程，未提供任何可提炼为纪律的具体机制、数字或步骤。
+[05/76] coleam00/Archon                                NO    描述仅为产品定位与营销口号，缺乏可提炼的一手可核对名称、数字或步骤等具体可操作纪律，属纯工具介绍与营销噪音。
+[06/76] 1jehuang/jcode                                 NO    候选仅介绍高性能Rust编码智能体harness与多智能体工作流定位，未给出可提炼成纪律的具体机制、步骤或带名称/数字的
+[07/76] FailproofAI/failproofai                        NO    该候选仅泛述可观测与策略强制执行，未给出 PUA 未覆盖的可操作纪律或可核对的具体机制步骤。
+[08/76] gsd-build/gsd-2                                NO    描述仅为泛泛的营销口号（meta-prompting/context engineering/spec-driven），
+[09/76] NVIDIA/SkillEvaluator                          NO    候选仅罗列质量门/安全扫描/harness兼容/语义重叠/合成数据/实时评估等工具功能，无具体可提炼的纪律步骤，且har
+[10/76] walkinglabs/awesome-harness-engineering        NO    仅是工具与指南的合集罗列，未给出PUA未吸收的可提炼成纪律的一手机制、步骤或数字，属纯工具无方法论。
+[11/76] parcadei/Continuous-Claude-v3                  YES   候选提供了PUA已有机制未覆盖的ledger-handoff状态维护、MCP无污染执行隔离、隔离上下文窗口编排等具体可操
+[12/76] Windy3f3f3f3f/how-claude-code-works            NO    候选仅是对 Claude Code 架构与源码的解析性介绍，未提供可提炼为 PUA 尚未吸收的可操作纪律或具体机制步骤。
+[13/76] Meirtz/Awesome-Context-Engineering             NO    候选仅为上下文工程论文/框架的文献聚合索引，未提供 PUA 未吸收的可操作纪律或具体机制。
+[14/76] rpamis/comet                                   NO    描述仅为工具定位自述，缺乏可核对的纪律机制/数字/步骤，未超出PUA已有harness与验证范畴
+[15/76] wquguru/harness-books                          NO    候选仅泛泛提及约束、查询循环、上下文治理与多智能体验证，均与PUA已有的常驻护栏、循环判定、上下文压缩分层及元验证三件套
+[16/76] humanlayer/advanced-context-engineering-for-co NO    候选仅提供仓库名与热度，无描述或可核对正文，无法证明存在 PUA 未吸收的可操作纪律，且主题与已有上下文压缩/渐进披露能
+[17/76] deer-flow/llm-space                            NO    候选仅描述桌面工具的原型、检查、重放与评估能力，未提炼出 PUA 未吸收的可操作纪律或具体机制，相关回放与 harnes
+[18/76] ZHangZHengEric/Sage                            NO    描述仅罗列工具、技能、MCP、有状态执行和多智能体工作流等产品能力，未给出PUA未吸收的可操作纪律或可核对机制。
+[19/76] claw-eval/claw-eval                            NO    仅描述为人工验证任务的评估harness，未给出可提炼为纪律的具体机制或方法论，属工具性介绍。
+[20/76] jwuthri-cloud/Tracely-ai                       YES   候选提供了PUA现有回放/投递面门控未覆盖的、从生产trace失败聚类到冻结回归测试并阻断PR回退的端到端可操作纪律。
+[21/76] IsuruMaduranga/harness-engineering-101         NO    仅为“LLM为脑、harness为体”的泛概念/产品化介绍，无可核对的纪律、步骤或具体机制，未提供PUA未吸收的方法论增
+[22/76] MichengAI/dsh-skills-manager                   NO    描述仅为特定 Harness 下加载/管理本地技能的工具性介绍，未给出可提炼为纪律的具体机制，且技能管理已由 PUA 的
+[23/76] keyuchen21/agentic-engineering-handbook        NO    描述仅为学习路线图，未提供可提炼为PUA纪律的具体机制、名称、数字或步骤，属于工具/知识整合而非可操作方法论。
+[24/76] agentic-in/inferoa                             NO    描述仅为推理原生与 Tokenmaxxing/Loop Engineering 的工具定位陈述，未给出可提炼为纪律的具体
+[25/76] GlitterKill/sdl-mcp                            NO    描述仅是工具功能介绍，未给出可核对的具体机制、步骤或量化纪律，其符号图上下文预算概念未超出PUA已有的上下文压缩敏感度分
+[26/76] thetahealth/mirobody-eval                      YES   该候选提供PUA未覆盖的多基准复现+统一评分纪律的评估方法论，属于可提炼的可操作纪律。
+[27/76] RickyTong1/audit-harness                       NO    候选仅为审计框架的组件罗列，hooks/skills/context recovery 与 PUA 已有常驻护栏、技能三
+[28/76] eqtylab/cupcake                                NO    仅是基于 OPA/Rego 的工具封装与产品描述，未提炼出 PUA 未吸收的可操作纪律或具体方法论。
+[29/76] GenAI-Security-Project/agent-control-standard  NO    仅提到声明式 hooks、策略执行与可观测性等通用能力，未给出 PUA 尚未吸收的可操作纪律、具体名称/数字/步骤，且与
+[30/76] anothervibecoder-s/claudecode-harness          NO    描述仅为harness产品功能概述，未提供PUA未吸收的可提炼、可核对的可操作纪律或具体方法论细节。
+[31/76] microsoft/azure-skills@microsoft-foundry       NO    候选仅为 azure 技能安装工具的简要描述，installs/harness 等表述与 PUA 已有的技能安装三态、投
+[32/76] google/agents-cli@google-agents-cli-eval       NO    仅为工具相关描述，无具体可操作纪律或方法论
+[33/76] liarjsdev/liarjs-skills@fingerprint-ci-gate    NO    候选仅提供'installs; queries=harness'的工具安装与查询功能描述，未给出指纹生成规则、门控判定步
+[34/76] mastra-ai/skills@mastra                        NO    仅提及install与verification agent查询，未提供PUA未吸收的可操作机制，与已有技能安装三态和元验
+[35/76] browser-act/skills@browser-act                 NO    候选仅描述浏览器操作技能的安装与验证代理查询，未提供 PUA 未吸收的可提炼纪律或具体机制。
+[36/76] addyosmani/agent-skills@context-engineering    NO    候选仅为技能安装与查询的产品级描述，未提供可提炼为纪律的具体机制或步骤，且上下文管理已有PUA覆盖，无新增可操作方法论。
+[37/76] firebase/agent-skills@extension-to-functions-c NO    候选仅描述安装与 hooks/agent 查询，未提供任何 PUA 未吸收的可提炼为可操作纪律的具体机制、名称、数字或步
+[38/76] obra/superpowers@diagnosing-superpowers        NO    描述仅含 installs 与 queries=harness 的安装/接口说明，未提供可提炼的诊断纪律或具体步骤，属纯
+[39/76] zhaono1/agent-playbook@self-improving-agent    NO    描述仅提及安装与 agent 评估，未提供可提炼为纪律的具体机制、数字或步骤，与 PUA 已有的自进化、技能安装、元验证
+[40/76] callstackincubator/agent-skills@react-native-b NO    描述仅为安装与 agent memory 查询的工具性说明，未提供可核对的新纪律/方法论名称、数字或步骤，属纯工具无方法
+[41/76] bmad-code-org/bmad-method@bmad-agent-architect NO    候选仅描述安装与查询入口，未给出任何可提炼、可核对的可操作纪律或方法论。
+[42/76] warpdotdev/common-skills@saga                  NO    仅提及技能安装与上下文窗口查询，未给出可提炼的可操作纪律或机制，属工具功能描述。
+[43/76] langchain-ai/langchain-skills@deep-agents-memo NO    候选仅描述技能安装与 agent memory 查询能力，属纯工具型功能，未给出任何可提炼的可操作纪律或方法论，与 PU
+[44/76] halthelobster/proactive-agent@proactive-agent  NO    候选仅罗列安装与上下文压缩功能，分别与PUA已有的技能安装三态及上下文压缩敏感度分层重合，未给出可提炼的新可操作纪律。
+[45/76] dart-lang/skills@dart-setup-ffi-assets         NO    候选仅涉及技能安装与钩子调用的笼统描述，未提供任何可提炼为纪律的具体机制、步骤或数字，属纯工具操作无方法论。
+[46/76] okx/onchainos-skills@okx-ai                    NO    候选仅提及技能安装与agent评估查询，未提供任何可提炼为PUA纪律的一手可核对机制，与已有技能安装三态及评估相关能力重
+[47/76] getcargohq/cargo-skills@cargo-orchestration    NO    候选仅描述技能安装与工具 schema 查询功能，属纯功能/工具介绍，未提供可提炼为纪律的具体机制、步骤或数字，且技能安
+[48/76] samber/developer-platform-skills@mcp-server-of NO    候选仅描述工具安装与脚手架查询用途，未提供 PUA 未吸收的可操作纪律或具体机制
+[49/76] github/awesome-copilot@make-skill-template     NO    该候选为技能安装的脚手架模板，未提供PUA已有技能安装机制之外可提炼的可操作纪律或方法论，属于纯工具类无增量内容
+[50/76] vercel/eve@eve                                 NO    描述仅提及安装与 agent evals 查询，未提供可提炼的一手纪律机制或步骤/数字，属于工具介绍无方法论增量。
+[51/76] cursor/plugins@principle-guard-the-context-win NO    候选仅描述插件安装与 context window 查询，未提供可提炼的可操作纪律或具体机制，属于工具功能无方法论。
+[52/76] samber/cc-skills@skill-progressive-disclosure- NO    候选的渐进披露设计与技能安装均属PUA已吸收的『渐进披露三层』和『技能安装三态』范畴，描述仅为工具性说明，未提供可提炼的
+[53/76] jeffallan/claude-skills@mcp-developer          NO    候选仅涉及技能安装与工具schema查询的纯工具操作，无PUA未吸收的可提炼成纪律的具体机制
+[54/76] muratcankoylan/agent-skills-for-context-engine NO    该候选仅为上下文工程相关技能集合的安装与查询介绍，无可提炼的、可核对名称/数字/步骤的可操作纪律或方法论，属纯工具无方法
+[55/76] pydantic/skills@pydantic-ai-harness            NO    候选仅描述 installs 与 context compaction，重复 PUA 已有技能安装三态及上下文压缩敏感度
+[56/76] deanpeters/product-manager-skills@context-engi NO    候选仅描述技能安装与查询上下文工程，未提供任何可核对的具体纪律、机制或步骤，属于工具/营销层面而非 PUA 未吸收的可操
+[57/76] claw-opus/proactive-self-improving-agent@proac NO    描述仅提及安装与自我改进查询，未提供可提炼的具名纪律或步骤，且与技能安装三态、自进化8态机重叠或属纯功能描述。
+[58/76] brianlovin/agent-config@workflow               NO    候选仅描述子代理编排配置的安装与查询，未提供任何可提炼为可靠性纪律的具体机制、步骤或数字。
+[59/76] juliusbrussee/skills@context-canary            NO    描述仅提及安装与查询上下文压缩，属纯工具功能且上下文压缩相关机制 PUA 已有覆盖，无可提炼的可操作纪律或方法论增量。
+[60/76] sentimony/skills@subagent-plan-dev             NO    描述仅提及技能安装与subagent编排的泛泛概念，未给出可提炼成纪律的一手步骤/名称/数字，且技能安装已被PUA技能安
+[61/76] elastic/agent-skills@observability-service-rel NO    候选仅描述技能安装与查询功能，未给出 PUA 未有的具体可靠性方法论或可操作纪律，属重复技能安装与纯工具介绍。
+[62/76] cheaper-inference/omniroute@omni-compression   NO    候选仅描述安装与 prompt compression 查询，未给出可提炼的压缩纪律或步骤，且 PUA 已含上下文压缩敏
+[63/76] zubair-trabzada/geo-seo-claude@geo-audit       NO    该候选仅为地理SEO审计相关的工具场景描述，仅提及子代理编排的使用，无可提炼的、PUA尚未吸收的可操作纪律或方法论。
+[64/76] denissergeevitch/agents-best-practices@agents- NO    描述仅涉及 install 与 context compaction，分别已被 PUA 的『技能安装三态』和『上下文压缩
+[65/76] boshu2/agentops@recover                        NO    候选仅罗列 installs 与 context compaction 功能，均属 PUA 已有（技能安装三态、上下文压
+[66/76] alirezarezvani/claude-skills@self-improving-ag NO    该候选仅提及泛化的“self-improving agent”相关安装与查询，无PUA未吸收的可提炼成可操作纪律或方法论
+[67/76] steel-dev/skills@steel-browser                 NO    候选仅描述安装与查询功能，缺乏可提炼为 PUA 新纪律的具体机制与方法论细节。
+[68/76] dimillian/skills@review-swarm                  NO    候选仅提及安装与查询，未提供任何可提炼为PUA尚未吸收的可操作纪律或方法论的一手机制、数字或步骤。
+[69/76] grail-computer/self-improving-agent@self-impro NO    描述仅提及安装与 self-improving agent 查询，未给出任何可操作机制、名称、数字或步骤，属纯工具/营销
+[70/76] broomva/harness-engineering@harness-engineerin NO    候选仅指向 harness-engineering-playbook 的安装与查询入口，未给出可提炼的可操作纪律或一手机
+[71/76] pproenca/dot-skills@harness-engineering        NO    候选仅提及安装与查询 harness engineering，未给出 PUA 未吸收的可提炼纪律、具体数字或步骤机制
+[72/76] redis/agent-skills@add-context-gateway         ERR   
+[73/76] guanyang/open-agent-hub@harness-engineering    NO    描述仅提及'installs'与泛化的'harness engineering'，既无具体机制名称、数字或步骤，也与PU
+[74/76] kangarooking/kangarooking-skills@harness-engin NO    候选仅描述技能安装与 harness engineering 查询，无具体机制/数字/步骤，未提供 PUA 未有的可操作
+[75/76] necmttn/ax@efficient-dispatch                  NO    仅描述工具安装与子代理编排功能，未提供可提炼为纪律的机制或步骤
+[76/76] samhvw8/dot-claude@prompt-enhancer             NO    该候选仅提及prompt压缩相关的功能属性，未提供PUA尚未吸收的可操作纪律或方法论
+=== DONE total=76 YES=3 points=75 model_use={'GLM-5.3-Flash': 60, 'Kimi-k2.6': 8, 'qwen3.8-flash': 4, 'spark-x': 3} ===

@@ -1,0 +1,593 @@
+{
+ "items": [
+  {
+   "name": "microsoft/azure-skills@microsoft-foundry",
+   "inst": 888400.0,
+   "queries": [
+    "harness",
+    "agent harness",
+    "scaffold agent"
+   ]
+  },
+  {
+   "name": "google/agents-cli@google-agents-cli-eval",
+   "inst": 628200.0,
+   "queries": [
+    "agent evaluation"
+   ]
+  },
+  {
+   "name": "google/agents-cli@google-agents-cli-scaffold",
+   "inst": 628000.0,
+   "queries": [
+    "scaffold agent"
+   ]
+  },
+  {
+   "name": "liarjsdev/liarjs-skills@fingerprint-ci-gate",
+   "inst": 155600.0,
+   "queries": [
+    "harness"
+   ]
+  },
+  {
+   "name": "liarjsdev/liarjs-skills@playwright-stealth-verify",
+   "inst": 155400.0,
+   "queries": [
+    "harness"
+   ]
+  },
+  {
+   "name": "mastra-ai/skills@mastra",
+   "inst": 125200.0,
+   "queries": [
+    "verification agent"
+   ]
+  },
+  {
+   "name": "browser-act/skills@browser-act",
+   "inst": 108700.0,
+   "queries": [
+    "verification agent"
+   ]
+  },
+  {
+   "name": "addyosmani/agent-skills@context-engineering",
+   "inst": 89000.0,
+   "queries": [
+    "context engineering"
+   ]
+  },
+  {
+   "name": "firebase/agent-skills@extension-to-functions-codebase",
+   "inst": 77800.0,
+   "queries": [
+    "hooks agent"
+   ]
+  },
+  {
+   "name": "vercel/ai@ai-sdk",
+   "inst": 76100.0,
+   "queries": [
+    "hooks agent"
+   ]
+  },
+  {
+   "name": "obra/superpowers@diagnosing-superpowers",
+   "inst": 59600.0,
+   "queries": [
+    "harness"
+   ]
+  },
+  {
+   "name": "othmanadi/planning-with-files@planning-with-files",
+   "inst": 51400.0,
+   "queries": [
+    "hooks agent"
+   ]
+  },
+  {
+   "name": "zhaono1/agent-playbook@self-improving-agent",
+   "inst": 36600.0,
+   "queries": [
+    "self improving agent",
+    "agent evals",
+    "hooks agent"
+   ]
+  },
+  {
+   "name": "callstackincubator/agent-skills@react-native-best-practices",
+   "inst": 35800.0,
+   "queries": [
+    "agent memory"
+   ]
+  },
+  {
+   "name": "bmad-code-org/bmad-method@bmad-agent-architect",
+   "inst": 30800.0,
+   "queries": [
+    "agent evaluation"
+   ]
+  },
+  {
+   "name": "warpdotdev/common-skills@saga",
+   "inst": 21700.0,
+   "queries": [
+    "context window"
+   ]
+  },
+  {
+   "name": "langchain-ai/langchain-skills@deep-agents-memory",
+   "inst": 20200.0,
+   "queries": [
+    "agent memory"
+   ]
+  },
+  {
+   "name": "tw93/waza@health",
+   "inst": 19600.0,
+   "queries": [
+    "hooks agent"
+   ]
+  },
+  {
+   "name": "bmad-code-org/bmad-method@bmad-eval",
+   "inst": 16900.0,
+   "queries": [
+    "agent harness",
+    "agent evals"
+   ]
+  },
+  {
+   "name": "bmad-code-org/bmad-method@bmad-toolsmith",
+   "inst": 16900.0,
+   "queries": [
+    "agent evals",
+    "scaffold agent"
+   ]
+  },
+  {
+   "name": "halthelobster/proactive-agent@proactive-agent",
+   "inst": 15600.0,
+   "queries": [
+    "context compaction"
+   ]
+  },
+  {
+   "name": "affaan-m/ecc@database-migrations",
+   "inst": 15400.0,
+   "queries": [
+    "tool schema"
+   ]
+  },
+  {
+   "name": "affaan-m/ecc@strategic-compact",
+   "inst": 15300.0,
+   "queries": [
+    "context compaction"
+   ]
+  },
+  {
+   "name": "dart-lang/skills@dart-setup-ffi-assets",
+   "inst": 15300.0,
+   "queries": [
+    "hooks agent"
+   ]
+  },
+  {
+   "name": "affaan-m/ecc@eval-harness",
+   "inst": 14300.0,
+   "queries": [
+    "harness",
+    "agent harness",
+    "agent reliability"
+   ]
+  },
+  {
+   "name": "wshobson/agents@wcag-audit-patterns",
+   "inst": 13800.0,
+   "queries": [
+    "verification agent"
+   ]
+  },
+  {
+   "name": "affaan-m/ecc@context-budget",
+   "inst": 13800.0,
+   "queries": [
+    "context window"
+   ]
+  },
+  {
+   "name": "affaan-m/ecc@blueprint",
+   "inst": 13100.0,
+   "queries": [
+    "context engineering"
+   ]
+  },
+  {
+   "name": "okx/onchainos-skills@okx-ai",
+   "inst": 13000.0,
+   "queries": [
+    "agent evaluation"
+   ]
+  },
+  {
+   "name": "getcargohq/cargo-skills@cargo-orchestration",
+   "inst": 12800.0,
+   "queries": [
+    "tool schema"
+   ]
+  },
+  {
+   "name": "affaan-m/ecc@ralphinho-rfc-pipeline",
+   "inst": 12700.0,
+   "queries": [
+    "verification agent"
+   ]
+  },
+  {
+   "name": "affaan-m/ecc@dmux-workflows",
+   "inst": 12600.0,
+   "queries": [
+    "agent harness"
+   ]
+  },
+  {
+   "name": "rohitg00/agentmemory@agentmemory-agents",
+   "inst": 12500.0,
+   "queries": [
+    "agent memory"
+   ]
+  },
+  {
+   "name": "rohitg00/agentmemory@agentmemory-mcp-tools",
+   "inst": 12400.0,
+   "queries": [
+    "agent memory"
+   ]
+  },
+  {
+   "name": "rohitg00/agentmemory@agentmemory-config",
+   "inst": 12400.0,
+   "queries": [
+    "agent memory"
+   ]
+  },
+  {
+   "name": "affaan-m/ecc@santa-method",
+   "inst": 12300.0,
+   "queries": [
+    "verification agent"
+   ]
+  },
+  {
+   "name": "wshobson/agents@workflow-patterns",
+   "inst": 12000.0,
+   "queries": [
+    "verification agent"
+   ]
+  },
+  {
+   "name": "affaan-m/ecc@gan-style-harness",
+   "inst": 11800.0,
+   "queries": [
+    "agent harness"
+   ]
+  },
+  {
+   "name": "samber/developer-platform-skills@mcp-server-offering",
+   "inst": 10400.0,
+   "queries": [
+    "scaffold agent"
+   ]
+  },
+  {
+   "name": "samber/developer-platform-skills@sql-jdbc-access-design",
+   "inst": 10200.0,
+   "queries": [
+    "tool schema"
+   ]
+  },
+  {
+   "name": "github/awesome-copilot@make-skill-template",
+   "inst": 8900.0,
+   "queries": [
+    "scaffold agent"
+   ]
+  },
+  {
+   "name": "vercel/eve@eve",
+   "inst": 8400.0,
+   "queries": [
+    "agent evals"
+   ]
+  },
+  {
+   "name": "affaan-m/ecc@agent-self-evaluation",
+   "inst": 8000.0,
+   "queries": [
+    "agent evaluation"
+   ]
+  },
+  {
+   "name": "getcargohq/cargo-skills@cargo-mcp",
+   "inst": 7500.0,
+   "queries": [
+    "tool schema"
+   ]
+  },
+  {
+   "name": "cursor/plugins@principle-guard-the-context-window",
+   "inst": 7500.0,
+   "queries": [
+    "context window"
+   ]
+  },
+  {
+   "name": "langchain-ai/langchain-skills@eval-engineering",
+   "inst": 6400.0,
+   "queries": [
+    "agent evals"
+   ]
+  },
+  {
+   "name": "aws/agent-toolkit-for-aws@rds-sqlserver",
+   "inst": 6200.0,
+   "queries": [
+    "context window"
+   ]
+  },
+  {
+   "name": "samber/cc-skills@skill-progressive-disclosure-design",
+   "inst": 5200.0,
+   "queries": [
+    "context window"
+   ]
+  },
+  {
+   "name": "jeffallan/claude-skills@mcp-developer",
+   "inst": 4800.0,
+   "queries": [
+    "tool schema"
+   ]
+  },
+  {
+   "name": "muratcankoylan/agent-skills-for-context-engineering@context-engineering-collection",
+   "inst": 4700.0,
+   "queries": [
+    "context engineering"
+   ]
+  },
+  {
+   "name": "rohitg00/ai-engineering-from-scratch@learn-mcp",
+   "inst": 4600.0,
+   "queries": [
+    "context engineering"
+   ]
+  },
+  {
+   "name": "softaworks/agent-toolkit@session-handoff",
+   "inst": 4300.0,
+   "queries": [
+    "context window"
+   ]
+  },
+  {
+   "name": "pydantic/skills@pydantic-ai-harness",
+   "inst": 3500.0,
+   "queries": [
+    "context compaction"
+   ]
+  },
+  {
+   "name": "anthropics/knowledge-work-plugins@customer-escalation",
+   "inst": 3200.0,
+   "queries": [
+    "context engineering"
+   ]
+  },
+  {
+   "name": "deanpeters/product-manager-skills@context-engineering-advisor",
+   "inst": 3000.0,
+   "queries": [
+    "context engineering"
+   ]
+  },
+  {
+   "name": "claw-opus/proactive-self-improving-agent@proactive-self-improving-agent",
+   "inst": 2800.0,
+   "queries": [
+    "self improving agent"
+   ]
+  },
+  {
+   "name": "brianlovin/agent-config@workflow",
+   "inst": 2700.0,
+   "queries": [
+    "subagent orchestration"
+   ]
+  },
+  {
+   "name": "figma/mcp-server-guide@figma-generate-diagram",
+   "inst": 2700.0,
+   "queries": [
+    "tool schema"
+   ]
+  },
+  {
+   "name": "juliusbrussee/skills@context-canary",
+   "inst": 2200.0,
+   "queries": [
+    "context compaction"
+   ]
+  },
+  {
+   "name": "sentimony/skills@subagent-plan-dev",
+   "inst": 2200.0,
+   "queries": [
+    "subagent orchestration"
+   ]
+  },
+  {
+   "name": "elastic/agent-skills@observability-service-reliability",
+   "inst": 1800.0,
+   "queries": [
+    "agent reliability"
+   ]
+  },
+  {
+   "name": "cheaper-inference/omniroute@omni-compression",
+   "inst": 1600.0,
+   "queries": [
+    "prompt compression"
+   ]
+  },
+  {
+   "name": "cheaper-inference/omniroute@omni-context-rtk",
+   "inst": 1500.0,
+   "queries": [
+    "prompt compression"
+   ]
+  },
+  {
+   "name": "cheaper-inference/omniroute@cli-compression",
+   "inst": 1500.0,
+   "queries": [
+    "prompt compression"
+   ]
+  },
+  {
+   "name": "zubair-trabzada/geo-seo-claude@geo-audit",
+   "inst": 1400.0,
+   "queries": [
+    "subagent orchestration"
+   ]
+  },
+  {
+   "name": "denissergeevitch/agents-best-practices@agents-best-practices",
+   "inst": 1200.0,
+   "queries": [
+    "context compaction"
+   ]
+  },
+  {
+   "name": "boshu2/agentops@recover",
+   "inst": 1100.0,
+   "queries": [
+    "context compaction"
+   ]
+  },
+  {
+   "name": "alirezarezvani/claude-skills@self-improving-agent",
+   "inst": 1100.0,
+   "queries": [
+    "self improving agent"
+   ]
+  },
+  {
+   "name": "volcengine/openviking@ov-experience-memory",
+   "inst": 1000.0,
+   "queries": [
+    "agent reliability"
+   ]
+  },
+  {
+   "name": "steel-dev/skills@steel-browser",
+   "inst": 992.0,
+   "queries": [
+    "agent reliability"
+   ]
+  },
+  {
+   "name": "dimillian/skills@review-swarm",
+   "inst": 869.0,
+   "queries": [
+    "agent reliability"
+   ]
+  },
+  {
+   "name": "github/awesome-copilot@harness-engineering",
+   "inst": 564.0,
+   "queries": [
+    "harness engineering"
+   ]
+  },
+  {
+   "name": "grail-computer/self-improving-agent@self-improving-agent",
+   "inst": 537.0,
+   "queries": [
+    "self improving agent"
+   ]
+  },
+  {
+   "name": "sentimony/skills@plan-execution",
+   "inst": 445.0,
+   "queries": [
+    "subagent orchestration"
+   ]
+  },
+  {
+   "name": "broomva/harness-engineering@harness-engineering-playbook",
+   "inst": 389.0,
+   "queries": [
+    "harness engineering"
+   ]
+  },
+  {
+   "name": "pproenca/dot-skills@harness-engineering",
+   "inst": 322.0,
+   "queries": [
+    "harness engineering"
+   ]
+  },
+  {
+   "name": "redis/agent-skills@add-context-gateway",
+   "inst": 306.0,
+   "queries": [
+    "prompt compression"
+   ]
+  },
+  {
+   "name": "muratcankoylan/agent-skills-for-context-engineering@harness-engineering",
+   "inst": 254.0,
+   "queries": [
+    "harness engineering"
+   ]
+  },
+  {
+   "name": "muratcankoylan/agent-skills-for-context-engineering@long-horizon-prompting",
+   "inst": 206.0,
+   "queries": [
+    "prompt compression"
+   ]
+  },
+  {
+   "name": "guanyang/open-agent-hub@harness-engineering",
+   "inst": 203.0,
+   "queries": [
+    "harness engineering"
+   ]
+  },
+  {
+   "name": "kangarooking/kangarooking-skills@harness-engineering",
+   "inst": 187.0,
+   "queries": [
+    "harness engineering"
+   ]
+  },
+  {
+   "name": "necmttn/ax@efficient-dispatch",
+   "inst": 122.0,
+   "queries": [
+    "subagent orchestration"
+   ]
+  },
+  {
+   "name": "samhvw8/dot-claude@prompt-enhancer",
+   "inst": 84.0,
+   "queries": [
+    "prompt compression"
+   ]
+  }
+ ]
+}

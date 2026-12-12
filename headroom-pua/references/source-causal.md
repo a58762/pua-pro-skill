@@ -1,7 +1,54 @@
 # headroom 压缩源码因果链与实验数据（按需加载）
 
-> 来源：headroom 0.46.0 源码逐行读（R14，2026-12-12）+ 9 轮对照实验（R6–R14）。
-> 本文件是 `SKILL.md` §六 的展开；主判据不在这里重复（单一事实源在 SKILL.md）。
+> 来源：headroom 0.46.0 源码逐行读（R14/R17，2026-12-12）+ 11 轮对照实验（R6–R17）。
+> 本文件是 `SKILL.md` §九 的展开；主判据不在这里重复（单一事实源在 SKILL.md，可执行版在 `tools/predict.py`）。
+
+## 0. R17 新发现（先读这节，它修正了 §3.5/§4b 的 v1.0 说法）
+
+### 0.1 模式：默认有损 vs `mode="agent"` 无损（`compress.py:165-182, 273-279, 410`）
+源码注释要点：`"agent"` = Lossless densification only — no CCR/removal, no ML text compression — so it is deterministic and prompt-cache-safe；any message that cannot be proven to round-trip is reverted to its original。`mode="agent"` 时强制 `cfg.verify_lossless = True`、`cfg.kompress_model = "disabled"`。
+
+实测（同输入，token 绝对值）：
+
+| 场景 | 默认 before→after (saved) | 默认锚点 | agent before→after (saved) | agent 锚点 | reverted |
+|---|---|---|---|---|---|
+| eval JSON × logs | 2427→1849 (578, 23.8%) | 6/6 | 2427→2427 (0) | 6/6 | 1 |
+| CSV × logs | 3915→3915 (0) | 5/5 | 3915→3915 (0) | 5/5 | 0 |
+| 规整日志 × logs | 7169→70 (7099, 99.0%) | **0/3** | 7169→7169 (0) | 3/3 | 1 |
+| unified diff × logs | 4212→4212 (0) | 3/3 | 4212→4212 (0) | 3/3 | 0 |
+
+⇒ 无损模式在本批输入上**基本不省**，它的价值是「保证不丢」而非「省 token」。
+
+### 0.2 读保护 `HEADROOM_PROTECT_READS`（`content_router.py:710, 1986-2023`）
+- 默认 `"0"` 关闭。开启后机制是 **protect by default, release only DATA**：`_read_output_should_be_protected` 在检测失败时保守保护（返回 True），仅 `_RELEASABLE_READ_TYPES`（JSON/SEARCH/BUILD/GIT_DIFF/HTML/TABULAR）放行，`format == "fixed_width"` 一律保护。
+- 实测：`cat` 日志 7178→79（98.9%）锚点 0/3、`grep` 输出 5565→859（84.6%）锚点 0/3，**PROTECT_READS=0 与 =1 数值逐项完全相同**（属可释放 DATA）。
+- `cat` 源码（内容×3）两种设置下均 saved=0——该场景**区分不出**读保护是否生效，不作为证据（如实记录：未观察到保护起效的样本，仅源码定性）。
+- 单独调用验证：`_is_read_command('cat /tmp/app.log')` 返回 True、`_read_output_should_be_protected(源码)` 返回 True。
+
+### 0.3 路由矩阵（默认模式，5 类型 × 4 工具名 = 20 条，`/workspace/tools/headroom_r17_matrix.py`）
+
+| 内容 | 检测类型(format) | read_file | logs | bash | unknown_tool | 锚点 |
+|---|---|---|---|---|---|---|
+| CSV 220 行 | tabular(csv) | 0 | 0 | 0 | 0 | 2/2 |
+| markdown 表 220 行 | tabular | 0 | 440 (14.4%) | 440 (14.4%) | 440 (14.4%) | 2/2 |
+| JSON 数组 150 项 | json_array | 0 | 1789 (47.3%) | 1789 (47.3%) | 1789 (47.3%) | 3/3 |
+| YAML 120 段 | structured_config | 0 | 0 | 0 | 0 | 2/2 |
+| Python 90 函数 | source_code | 0 | 0 | 0 | 0 | 2/2 |
+
+补测（`/workspace/tools/headroom_r17_compare.py` 组3）：diff 三路由均 0（锚点 3/3）；HTML 三路由均 0（3/3）；检索结果 read_file=0，logs/bash=4706 (84.8%) **锚点 0/3**。
+
+**工具排除集**（`config.py:242` DEFAULT_EXCLUDE / `:302` VERBATIM / `:350` BYTE_EXACT）：Read/read/read_file/view/Glob/grep/Grep/Write/Edit/Skill/WebFetch/WebSearch/headroom_retrieve/caveman_retrieve 等。`config.py:355-364` 注释记录了一个反直觉坑：**把读工具加进 EXCLUDE 反而可能让它进「排除工具折叠」通道被改写**，保护读工具要「排除有损路径 + 不进折叠」两半都做。
+
+### 0.4 v1.0 判据被修正的地方（判据修正轨迹，技能自证价值）
+1. v1.0 写「markdown 表格 / CSV 会压」→ **CSV 实测不压**，只有 markdown 表压。
+2. v1.0 写 C2「BACK_HEAVY 保尾生效」所以锚点存活 → 更准确的因果是 **JSON 走 lossless-first（值还在）**；BACK_HEAVY 只管日志类，而日志类标识符实测**全丢**。
+3. v1.0 未覆盖 search/diff/html → 现已实测：search 走 logs/bash **丢标识符**，diff/html 不压。
+4. R17 测试脚本自身又出一处锚点字面错（`port-8077` vs 原文 `port: 8077`），被 `assert` 拦下——第三次实证「丢锚点先查测试脚本」。
+
+`tools/predict.py --selftest`：40/40（headroom 原生检测）；headroom 不可导入时降级引擎 37/40 并显式标注 `engine=degraded`。
+
+### 0.5 抓取通道 bug（影响「拿一手源」这件事本身）
+`urllib` 读 >600KB 的 GitHub tree 响应抛 `IncompleteRead`，旧脚本当瞬态异常静默重试 3×(30s 超时)→单仓卡死数分钟；限流正常（core 4947）。改 `curl --compressed` 后 2426 entries 的 tree 一次成功。
 
 ## 1. 三道门串联（缺一不压）
 
@@ -28,7 +75,7 @@ AnchorStrategy: FRONT_HEAVY(search) / BACK_HEAVY(logs) / BALANCED(time)
 - `LOGS → BACK_HEAVY`：保尾部最近条目。故日志类压缩率高，尾部标识符可能幸存，但**前缀/中部照样丢**，不能依赖"放尾部就安全"。
 - 低于 token 阈值不切分时用 fallback 策略。
 
-### 门 3.5：tabular 走 SmartCrusher 也会压（R16 实测修正）
+### 门 3.5：tabular 走 SmartCrusher 也会压（R16 实测修正；**R17 再修正：CSV 不压，见 §0.3/§0.4**）
 `compress.py:468` 提及"the tabular compressor (CSV → SmartCrusher, lossless-first + lossy CCR)"。
 ⇒ **markdown 表格 / CSV 会被 detect 成 tabular 并进入 SmartCrusher 压缩**，与工具名无关。
 R16 实测：markdown 表格 + logs 路由 saved=685（**证伪"tabular 不压"**）；但 markdown 表格 + read_file 路由 saved=0。
@@ -37,7 +84,7 @@ R16 实测：markdown 表格 + logs 路由 saved=685（**证伪"tabular 不压"*
 **数据表格 + logs/bash** 会被 SmartCrusher 压。故"表格=安全"是错的，数据表里的精确值同样要"会压的情形单独成消息 + 压后验锚点"。
 **判据修正轨迹（技能自证价值）**：v1.0 判据 80%（tabular 当不压）→ 修正"tabular 会压"→ 100% 回测但 markdown表格+read_file 仍误判 → 再修正"tabular 需 logs/bash 工具名"→ **未见场景 5/5 全中**。
 
-## 4b. 判据可执行化（R16 `tools/r16_skill_diff.py`）
+## 4b. 判据可执行化（R16 `tools/r16_skill_diff.py`；**已被 R17 `tools/predict.py` 取代，见 §0.4**）
 ```
 pred_will_compress(content, tool):
   json 且 tool∈{logs,bash}        → 压

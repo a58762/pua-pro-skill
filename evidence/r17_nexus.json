@@ -1,0 +1,181 @@
+{
+  "mode": "deep",
+  "query": "agent harness evaluation skill",
+  "findings": [
+    {
+      "url": "https://github.com/NVIDIA/SkillEvaluator",
+      "title": "NVIDIA/SkillEvaluator",
+      "source": "github",
+      "lang": "en",
+      "snippet": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection,",
+      "video_id": ""
+    },
+    {
+      "url": "https://github.com/rpamis/comet",
+      "title": "rpamis/comet",
+      "source": "github",
+      "lang": "en",
+      "snippet": "Comet: agent skill harness for turning ideas into evaluated workflows",
+      "video_id": ""
+    },
+    {
+      "url": "https://github.com/ZHangZHengEric/Sage",
+      "title": "ZHangZHengEric/Sage",
+      "source": "github",
+      "lang": "en",
+      "snippet": "An RSI Agent Harness for running, evaluating, and evolving agents—with tools, skills, MCP, stateful execution, and multi-agent workflows.",
+      "video_id": ""
+    },
+    {
+      "url": "https://github.com/adewale/skill-eval-harness",
+      "title": "adewale/skill-eval-harness",
+      "source": "github",
+      "lang": "en",
+      "snippet": "Agent Skill evaluation harness for paired variants, trace artifacts, and runner adapters",
+      "video_id": ""
+    },
+    {
+      "url": "https://github.com/nano-step/eval-harness",
+      "title": "nano-step/eval-harness",
+      "source": "github",
+      "lang": "en",
+      "snippet": "Typed evaluation for OpenCode skills and AI agents: capability, regression and product checks; provider-neutral evidence grading, provenance, and CI reports.",
+      "video_id": ""
+    },
+    {
+      "url": "https://github.com/ai-boost/awesome-harness-engineering",
+      "title": "ai-boost/awesome-harness-engineering",
+      "source": "github",
+      "lang": "en",
+      "snippet": "Awesome list for AI agent harness engineering: tools, patterns, evals, memory, MCP, permissions, observability, and orchestration.",
+      "video_id": ""
+    },
+    {
+      "url": "https://github.com/claw-eval/claw-eval",
+      "title": "claw-eval/claw-eval",
+      "source": "github",
+      "lang": "en",
+      "snippet": "Claw-Eval is an evaluation harness for evaluating LLM as agents. All tasks verified by humans.",
+      "video_id": ""
+    },
+    {
+      "url": "https://github.com/fullsend-ai/agent-eval-harness",
+      "title": "fullsend-ai/agent-eval-harness",
+      "source": "github",
+      "lang": "en",
+      "snippet": "",
+      "video_id": ""
+    },
+    {
+      "url": "https://github.com/Azure/agent-innovator-lab",
+      "title": "Azure/agent-innovator-lab",
+      "source": "github",
+      "lang": "en",
+      "snippet": "Agent Innovator Lab – building AI agents on Azure, covering search optimization, agent design, evaluation, and RAG best practices.",
+      "video_id": ""
+    },
+    {
+      "url": "https://github.com/gtzheng/Awesome-Agentic-System-Design",
+      "title": "gtzheng/Awesome-Agentic-System-Design",
+      "source": "github",
+      "lang": "en",
+      "snippet": "A curated collection of resources, frameworks, papers, and best practices for designing, evaluating, and deploying agentic AI systems—from architecture patterns",
+      "video_id": ""
+    },
+    {
+      "url": "https://github.com/chaosync-org/awesome-ai-agent-testing",
+      "title": "chaosync-org/awesome-ai-agent-testing",
+      "source": "github",
+      "lang": "en",
+      "snippet": "🤖 A curated list of resources for testing AI agents - frameworks, methodologies, benchmarks, tools, and best practices for ensuring reliable, safe, and effectiv",
+      "video_id": ""
+    },
+    {
+      "url": "https://github.com/databricks-solutions/genie-best-practices-agent",
+      "title": "databricks-solutions/genie-best-practices-agent",
+      "source": "github",
+      "lang": "en",
+      "snippet": "Evaluates a Databricks Genie Space configuration and its underlying Unity Catalog data against best practices",
+      "video_id": ""
+    },
+    {
+      "url": "https://github.com/NVIDIA/digital-health-skills",
+      "title": "NVIDIA/digital-health-skills",
+      "source": "github",
+      "lang": "en",
+      "snippet": "NVIDIA Digital Health skills repo for agent-guided healthcare AI workflows, including evaluation, data generation, model adaptation, deployment guidance, and de",
+      "video_id": ""
+    }
+  ],
+  "video_ids": [],
+  "evidence": [
+    {
+      "llm_expand": [
+        "agent eval harness",
+        "LLM agent benchmarking framework",
+        "agent evaluation best practices",
+        "에이전트 하네스 평가 스킬",
+        "에이전트 하네스 스킬 테스트",
+        "에이전트 하네스 이브류리온 스킬"
+      ]
+    },
+    {
+      "channel": "github",
+      "lang": "en",
+      "q": "agent harness evaluation skill",
+      "http": 200,
+      "cached": false,
+      "len": 32865,
+      "ok": true,
+      "n": 5
+    },
+    {
+      "channel": "github",
+      "lang": "en",
+      "q": "agent eval harness",
+      "http": 200,
+      "cached": false,
+      "len": 33236,
+      "ok": true,
+      "n": 5
+    },
+    {
+      "channel": "github",
+      "lang": "en",
+      "q": "LLM agent benchmarking framework",
+      "http": 403,
+      "cached": false,
+      "len": 280,
+      "ok": false,
+      "n": 0
+    },
+    {
+      "channel": "github",
+      "lang": "en",
+      "q": "agent evaluation best practices",
+      "http": 200,
+      "cached": false,
+      "len": 35292,
+      "ok": true,
+      "n": 5
+    }
+  ],
+  "omissions": [
+    "--channels 显式限制=['github']（仅保留 LANG_ENGINE 中的交集）",
+    "语区 ko 在 --channels=['github'] 下无可用通道，跳过",
+    "语区 ko 在 --channels=['github'] 下无可用通道，跳过",
+    "语区 ko 在 --channels=['github'] 下无可用通道，跳过",
+    "矩阵=4 组合，均匀取样实跑=4 查询"
+  ],
+  "residual_risks": [
+    "authoritative 仅表示命中白名单关键词，仍需人工确认本人/原始来源",
+    "B站/Niconico/红lib 等无 YouTube ID 的平台以线索形式保留，需单独核验"
+  ],
+  "stats": {
+    "entries": 3244,
+    "hits": 0,
+    "misses": 4,
+    "root": "/root/.cache/deep-search-nexus"
+  },
+  "created_at": "2026-12-12 16:26:58"
+}

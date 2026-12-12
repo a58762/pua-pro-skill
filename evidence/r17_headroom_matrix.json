@@ -1,0 +1,222 @@
+[
+ {
+  "content": "csv",
+  "tool": "read_file",
+  "type": "tabular",
+  "conf": 0.89,
+  "before": 3036,
+  "saved": 0,
+  "pct": 0.0,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "csv",
+  "tool": "logs",
+  "type": "tabular",
+  "conf": 0.89,
+  "before": 3035,
+  "saved": 0,
+  "pct": 0.0,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "csv",
+  "tool": "bash",
+  "type": "tabular",
+  "conf": 0.89,
+  "before": 3035,
+  "saved": 0,
+  "pct": 0.0,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "csv",
+  "tool": "unknown_tool",
+  "type": "tabular",
+  "conf": 0.89,
+  "before": 3036,
+  "saved": 0,
+  "pct": 0.0,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "md",
+  "tool": "read_file",
+  "type": "tabular",
+  "conf": 0.95,
+  "before": 3050,
+  "saved": 0,
+  "pct": 0.0,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "md",
+  "tool": "logs",
+  "type": "tabular",
+  "conf": 0.95,
+  "before": 3049,
+  "saved": 440,
+  "pct": 14.4,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "md",
+  "tool": "bash",
+  "type": "tabular",
+  "conf": 0.95,
+  "before": 3049,
+  "saved": 440,
+  "pct": 14.4,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "md",
+  "tool": "unknown_tool",
+  "type": "tabular",
+  "conf": 0.95,
+  "before": 3050,
+  "saved": 440,
+  "pct": 14.4,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "json",
+  "tool": "read_file",
+  "type": "json_array",
+  "conf": 1.0,
+  "before": 3785,
+  "saved": 0,
+  "pct": 0.0,
+  "alive": 3,
+  "total": 3
+ },
+ {
+  "content": "json",
+  "tool": "logs",
+  "type": "json_array",
+  "conf": 1.0,
+  "before": 3784,
+  "saved": 1789,
+  "pct": 47.3,
+  "alive": 3,
+  "total": 3
+ },
+ {
+  "content": "json",
+  "tool": "bash",
+  "type": "json_array",
+  "conf": 1.0,
+  "before": 3784,
+  "saved": 1789,
+  "pct": 47.3,
+  "alive": 3,
+  "total": 3
+ },
+ {
+  "content": "json",
+  "tool": "unknown_tool",
+  "type": "json_array",
+  "conf": 1.0,
+  "before": 3785,
+  "saved": 1789,
+  "pct": 47.3,
+  "alive": 3,
+  "total": 3
+ },
+ {
+  "content": "yaml",
+  "tool": "read_file",
+  "type": "structured_config",
+  "conf": 0.9,
+  "before": 2913,
+  "saved": 0,
+  "pct": 0.0,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "yaml",
+  "tool": "logs",
+  "type": "structured_config",
+  "conf": 0.9,
+  "before": 2912,
+  "saved": 0,
+  "pct": 0.0,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "yaml",
+  "tool": "bash",
+  "type": "structured_config",
+  "conf": 0.9,
+  "before": 2912,
+  "saved": 0,
+  "pct": 0.0,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "yaml",
+  "tool": "unknown_tool",
+  "type": "structured_config",
+  "conf": 0.9,
+  "before": 2913,
+  "saved": 0,
+  "pct": 0.0,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "code",
+  "tool": "read_file",
+  "type": "source_code",
+  "conf": 1.0,
+  "before": 3003,
+  "saved": 0,
+  "pct": 0.0,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "code",
+  "tool": "logs",
+  "type": "source_code",
+  "conf": 1.0,
+  "before": 3002,
+  "saved": 0,
+  "pct": 0.0,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "code",
+  "tool": "bash",
+  "type": "source_code",
+  "conf": 1.0,
+  "before": 3002,
+  "saved": 0,
+  "pct": 0.0,
+  "alive": 2,
+  "total": 2
+ },
+ {
+  "content": "code",
+  "tool": "unknown_tool",
+  "type": "source_code",
+  "conf": 1.0,
+  "before": 3003,
+  "saved": 0,
+  "pct": 0.0,
+  "alive": 2,
+  "total": 2
+ }
+]

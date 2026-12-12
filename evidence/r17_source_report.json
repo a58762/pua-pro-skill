@@ -1,0 +1,237 @@
+[
+ {
+  "repo": "trailofbits/skills",
+  "skill": "harness-writing",
+  "stars": 8779,
+  "files": [
+   {
+    "path": "plugins/testing-handbook-skills/skills/harness-writing/SKILL.md",
+    "bytes": 21244,
+    "local": "/workspace/r17_source/trailofbits__skills__harness-writing__SKILL.md"
+   }
+  ],
+  "repo_files": 1663
+ },
+ {
+  "repo": "affaan-m/ECC",
+  "skill": "strategic-compact",
+  "stars": 321499,
+  "files": [
+   {
+    "path": ".agents/skills/strategic-compact/SKILL.md",
+    "bytes": 6583,
+    "local": "/workspace/r17_source/affaan-m__ECC__strategic-compact__SKILL.md"
+   }
+  ],
+  "repo_files": 4951
+ },
+ {
+  "repo": "affaan-m/ECC",
+  "skill": "gan-style-harness",
+  "stars": 321500,
+  "files": [
+   {
+    "path": "docs/ja-JP/skills/gan-style-harness/SKILL.md",
+    "bytes": 12281,
+    "local": "/workspace/r17_source/affaan-m__ECC__gan-style-harness__SKILL.md"
+   }
+  ],
+  "repo_files": 4951
+ },
+ {
+  "repo": "juliusbrussee/skills",
+  "skill": "context-canary",
+  "stars": 185,
+  "files": [
+   {
+    "path": "skills/context-canary/SKILL.md",
+    "bytes": 6572,
+    "local": "/workspace/r17_source/juliusbrussee__skills__context-canary__SKILL.md"
+   },
+   {
+    "path": "skills/context-canary/references/research.md",
+    "bytes": 6917,
+    "local": "/workspace/r17_source/juliusbrussee__skills__context-canary__research.md"
+   }
+  ],
+  "repo_files": 35
+ },
+ {
+  "repo": "github/awesome-copilot",
+  "skill": "harness-engineering",
+  "stars": 42058,
+  "files": [
+   {
+    "path": "skills/harness-engineering/SKILL.md",
+    "bytes": 7884,
+    "local": "/workspace/r17_source/github__awesome-copilot__harness-engineering__SKILL.md"
+   }
+  ],
+  "repo_files": 4451
+ },
+ {
+  "repo": "samber/cc-skills",
+  "skill": "skill-progressive-disclosure-design",
+  "stars": 383,
+  "files": [
+   {
+    "path": "skills/skill-progressive-disclosure-design/SKILL.md",
+    "bytes": 17095,
+    "local": "/workspace/r17_source/samber__cc-skills__skill-progressive-disclosure-design__SKILL.md"
+   }
+  ],
+  "repo_files": 182
+ },
+ {
+  "repo": "langchain-ai/langchain-skills",
+  "skill": "eval-engineering",
+  "stars": 1385,
+  "files": [
+   {
+    "path": "config/skills/eval-engineering/SKILL.md",
+    "bytes": 436,
+    "local": "/workspace/r17_source/langchain-ai__langchain-skills__eval-engineering__SKILL.md"
+   }
+  ],
+  "repo_files": 144
+ },
+ {
+  "repo": "walkinglabs/learn-harness-engineering",
+  "skill": null,
+  "stars": 27126,
+  "files": [
+   {
+    "path": "README.md",
+    "bytes": 44566,
+    "local": "/workspace/r17_source/walkinglabs__learn-harness-engineering__README.md"
+   }
+  ],
+  "repo_files": 2881
+ },
+ {
+  "repo": "wquguru/harness-books",
+  "skill": null,
+  "stars": 3291,
+  "files": [
+   {
+    "path": "README.md",
+    "bytes": 9984,
+    "local": "/workspace/r17_source/wquguru__harness-books__README.md"
+   }
+  ],
+  "repo_files": 223
+ },
+ {
+  "repo": "NVIDIA/SkillEvaluator",
+  "skill": null,
+  "stars": 4944,
+  "files": [
+   {
+    "path": "README.md",
+    "bytes": 16592,
+    "local": "/workspace/r17_source/NVIDIA__SkillEvaluator__README.md"
+   },
+   {
+    "path": "ci/templates/all-tiers/README.md",
+    "bytes": 54945,
+    "local": "/workspace/r17_source/NVIDIA__SkillEvaluator__README.md"
+   }
+  ],
+  "repo_files": 1537
+ },
+ {
+  "repo": "humanlayer/advanced-context-engineering-for-coding-agents",
+  "skill": null,
+  "stars": 2870,
+  "files": [],
+  "repo_files": 85
+ },
+ {
+  "repo": "broomva/harness-engineering",
+  "skill": "harness-engineering-playbook",
+  "stars": 26,
+  "files": [
+   {
+    "path": ".skills/harness-engineering-playbook/SKILL.md",
+    "bytes": 5420,
+    "local": "/workspace/r17_source/broomva__harness-engineering__harness-engineering-playbook__SKILL.md"
+   },
+   {
+    "path": ".skills/harness-engineering-playbook/assets/templates/AGENTS.md",
+    "bytes": 1849,
+    "local": "/workspace/r17_source/broomva__harness-engineering__harness-engineering-playbook__AGENTS.md"
+   },
+   {
+    "path": ".skills/harness-engineering-playbook/assets/templates/PLANS.md",
+    "bytes": 811,
+    "local": "/workspace/r17_source/broomva__harness-engineering__harness-engineering-playbook__PLANS.md"
+   }
+  ],
+  "repo_files": 33
+ },
+ {
+  "repo": "shareAI-lab/learn-claude-code",
+  "skill": null,
+  "stars": 81595,
+  "files": [
+   {
+    "path": "README-ja.md",
+    "bytes": 33448,
+    "local": "/workspace/r17_source/shareAI-lab__learn-claude-code__README-ja.md"
+   }
+  ],
+  "repo_files": 417
+ },
+ {
+  "repo": "coleam00/Archon",
+  "skill": null,
+  "stars": 24102,
+  "files": [
+   {
+    "path": ".archon/workflows/rasmus-tests/README.md",
+    "bytes": 974,
+    "local": "/workspace/r17_source/coleam00__Archon__README.md"
+   }
+  ],
+  "repo_files": 4584
+ },
+ {
+  "repo": "FailproofAI/failproofai",
+  "skill": null,
+  "stars": 10554,
+  "files": [
+   {
+    "path": "README.md",
+    "bytes": 20108,
+    "local": "/workspace/r17_source/FailproofAI__failproofai__README.md"
+   }
+  ],
+  "repo_files": 3486
+ },
+ {
+  "repo": "rpamis/comet",
+  "skill": null,
+  "stars": 3344,
+  "files": [
+   {
+    "path": "README-zh.md",
+    "bytes": 21513,
+    "local": "/workspace/r17_source/rpamis__comet__README-zh.md"
+   }
+  ],
+  "repo_files": 4476
+ },
+ {
+  "repo": "claw-eval/claw-eval",
+  "skill": null,
+  "stars": 974,
+  "files": [
+   {
+    "path": "README.md",
+    "bytes": 8668,
+    "local": "/workspace/r17_source/claw-eval__claw-eval__README.md"
+   }
+  ],
+  "repo_files": 1145
+ }
+]

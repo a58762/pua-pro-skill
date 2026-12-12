@@ -1,0 +1,460 @@
+{
+ "items": [
+  {
+   "full_name": "affaan-m/ECC",
+   "stars": 321490,
+   "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+   "source": "gh"
+  },
+  {
+   "full_name": "shareAI-lab/learn-claude-code",
+   "stars": 81594,
+   "description": "Bash is all you need -  A nano claude code–like 「agent harness」, built from 0 to 1",
+   "source": "gh"
+  },
+  {
+   "full_name": "rohitg00/agentmemory",
+   "stars": 30887,
+   "description": "#1 Persistent memory for AI coding agents based on real-world benchmarks",
+   "source": "gh"
+  },
+  {
+   "full_name": "walkinglabs/learn-harness-engineering",
+   "stars": 27126,
+   "description": "Harness engineering beginner tutorial, from 0 to 1",
+   "source": "gh"
+  },
+  {
+   "full_name": "coleam00/Archon",
+   "stars": 24102,
+   "description": "The first open-source harness builder for AI coding. Make AI coding deterministic and repeatable.",
+   "source": "gh"
+  },
+  {
+   "full_name": "1jehuang/jcode",
+   "stars": 22518,
+   "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
+   "source": "gh"
+  },
+  {
+   "full_name": "FailproofAI/failproofai",
+   "stars": 10554,
+   "description": "Observability and enforcement for AI agent harnesses. Capture every run and runtime reliability with policy enforcement.  ",
+   "source": "gh"
+  },
+  {
+   "full_name": "gsd-build/gsd-2",
+   "stars": 7716,
+   "description": "A powerful meta-prompting, context engineering and spec-driven development system that enables agents to work for long periods of time autonomously without losing track of the big picture",
+   "source": "gh"
+  },
+  {
+   "full_name": "NVIDIA/SkillEvaluator",
+   "stars": 4944,
+   "description": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skil",
+   "source": "gh"
+  },
+  {
+   "full_name": "walkinglabs/awesome-harness-engineering",
+   "stars": 4884,
+   "description": "🛠️ Awesome tools & guides for harness engineering.",
+   "source": "gh"
+  },
+  {
+   "full_name": "parcadei/Continuous-Claude-v3",
+   "stars": 3960,
+   "description": "Context management for Claude Code. Hooks maintain state via ledgers and handoffs. MCP execution without context pollution. Agent orchestration with isolated context windows.",
+   "source": "gh"
+  },
+  {
+   "full_name": "Windy3f3f3f3f/how-claude-code-works",
+   "stars": 3880,
+   "description": "Deep dive into Claude Code internals — architecture, agent loop, context engineering, and more. / 深入解析 Claude Code 源码：架构、Agent 循环、上下文工程、工具系统等",
+   "source": "gh"
+  },
+  {
+   "full_name": "Meirtz/Awesome-Context-Engineering",
+   "stars": 3346,
+   "description": " 🔥 Comprehensive survey on Context Engineering: from prompt engineering to production-grade AI systems. hundreds of papers, frameworks, and  implementation guides for LLMs and AI agents.",
+   "source": "gh"
+  },
+  {
+   "full_name": "rpamis/comet",
+   "stars": 3344,
+   "description": "Comet: agent skill harness for turning ideas into evaluated workflows",
+   "source": "gh"
+  },
+  {
+   "full_name": "wquguru/harness-books",
+   "stars": 3291,
+   "description": "Harness engineering in two books: constraints, query loops, context governance and multi-agent verification in Claude Code and Codex. harness-books.agentway.dev",
+   "source": "gh"
+  },
+  {
+   "full_name": "humanlayer/advanced-context-engineering-for-coding-agents",
+   "stars": 2870,
+   "description": "",
+   "source": "gh"
+  },
+  {
+   "full_name": "deer-flow/llm-space",
+   "stars": 2197,
+   "description": "A desktop app to prototype agent ideas, inspect every harness step, replay failures, and evaluate performance, all in one place. Local-first, cloud-ready for managed agents.",
+   "source": "gh"
+  },
+  {
+   "full_name": "ZHangZHengEric/Sage",
+   "stars": 1226,
+   "description": "An RSI Agent Harness for running, evaluating, and evolving agents—with tools, skills, MCP, stateful execution, and multi-agent workflows.",
+   "source": "gh"
+  },
+  {
+   "full_name": "claw-eval/claw-eval",
+   "stars": 974,
+   "description": "Claw-Eval is an evaluation harness for evaluating LLM as agents. All tasks verified by humans.",
+   "source": "gh"
+  },
+  {
+   "full_name": "jwuthri-cloud/Tracely-ai",
+   "stars": 844,
+   "description": "Trace-native CI/CD for AI agents: grade production traces, cluster failures, freeze them into replayable regression tests, and block PRs that regress. Self-hostable.",
+   "source": "gh"
+  },
+  {
+   "full_name": "IsuruMaduranga/harness-engineering-101",
+   "stars": 677,
+   "description": "Harness Engineering 101 — building AI agents from first principles. The LLM is the brain; the harness is the body.",
+   "source": "gh"
+  },
+  {
+   "full_name": "MichengAI/dsh-skills-manager",
+   "stars": 666,
+   "description": "DSH Skills Manager — 在 DeepSeek Harness 中统一加载并安全管理本机 Agent Skills · Load and safely manage local Agent Skills in DSH",
+   "source": "gh"
+  },
+  {
+   "full_name": "keyuchen21/agentic-engineering-handbook",
+   "stars": 617,
+   "description": "The definitive OpenAI, Claude, MCP, Harness, Evals, and Production Agent Systems learning roadmap.",
+   "source": "gh"
+  },
+  {
+   "full_name": "agentic-in/inferoa",
+   "stars": 572,
+   "description": "Inference-native Tokenmaxxing Agent Harness for Loop Engineering",
+   "source": "gh"
+  },
+  {
+   "full_name": "GlitterKill/sdl-mcp",
+   "stars": 505,
+   "description": "Symbol Delta Ledger (SDL-MCP) is a policy-centered context budget layer for coding agents: Symbol-graph intelligence combined with precision tools.  It turns sprawling codebases into compact, high-signal context that saves tokens, speeds up workflows",
+   "source": "gh"
+  },
+  {
+   "full_name": "thetahealth/mirobody-eval",
+   "stars": 487,
+   "description": "An evaluation harness for medical/health AI agents — reproduce and cover multiple benchmarks under one scoring discipline",
+   "source": "gh"
+  },
+  {
+   "full_name": "RickyTong1/audit-harness",
+   "stars": 467,
+   "description": "Three-layer audit enforcement framework for AI agents — hooks, skills, context recovery, and audit-driven daily reports",
+   "source": "gh"
+  },
+  {
+   "full_name": "eqtylab/cupcake",
+   "stars": 311,
+   "description": "A native policy enforcement layer for AI coding agents. Built on OPA/Rego.",
+   "source": "gh"
+  },
+  {
+   "full_name": "GenAI-Security-Project/agent-control-standard",
+   "stars": 303,
+   "description": "The open standard for runtime agent control — declarative hooks, policy enforcement, and observability across AI agent frameworks.",
+   "source": "gh"
+  },
+  {
+   "full_name": "anothervibecoder-s/claudecode-harness",
+   "stars": 226,
+   "description": "Production-grade orchestration harness for Claude Code — Context discipline, subagents, and multi-model consensus.",
+   "source": "gh"
+  },
+  {
+   "full_name": "microsoft/azure-skills@microsoft-foundry",
+   "stars": 888400,
+   "description": "installs; queries=harness;agent harness",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "google/agents-cli@google-agents-cli-eval",
+   "stars": 628200,
+   "description": "installs; queries=agent evaluation",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "liarjsdev/liarjs-skills@fingerprint-ci-gate",
+   "stars": 155600,
+   "description": "installs; queries=harness",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "mastra-ai/skills@mastra",
+   "stars": 125200,
+   "description": "installs; queries=verification agent",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "browser-act/skills@browser-act",
+   "stars": 108700,
+   "description": "installs; queries=verification agent",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "addyosmani/agent-skills@context-engineering",
+   "stars": 89000,
+   "description": "installs; queries=context engineering",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "firebase/agent-skills@extension-to-functions-codebase",
+   "stars": 77800,
+   "description": "installs; queries=hooks agent",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "obra/superpowers@diagnosing-superpowers",
+   "stars": 59600,
+   "description": "installs; queries=harness",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "zhaono1/agent-playbook@self-improving-agent",
+   "stars": 36600,
+   "description": "installs; queries=self improving agent;agent evals",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "callstackincubator/agent-skills@react-native-best-practices",
+   "stars": 35800,
+   "description": "installs; queries=agent memory",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "bmad-code-org/bmad-method@bmad-agent-architect",
+   "stars": 30800,
+   "description": "installs; queries=agent evaluation",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "warpdotdev/common-skills@saga",
+   "stars": 21700,
+   "description": "installs; queries=context window",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "langchain-ai/langchain-skills@deep-agents-memory",
+   "stars": 20200,
+   "description": "installs; queries=agent memory",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "halthelobster/proactive-agent@proactive-agent",
+   "stars": 15600,
+   "description": "installs; queries=context compaction",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "dart-lang/skills@dart-setup-ffi-assets",
+   "stars": 15300,
+   "description": "installs; queries=hooks agent",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "okx/onchainos-skills@okx-ai",
+   "stars": 13000,
+   "description": "installs; queries=agent evaluation",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "getcargohq/cargo-skills@cargo-orchestration",
+   "stars": 12800,
+   "description": "installs; queries=tool schema",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "samber/developer-platform-skills@mcp-server-offering",
+   "stars": 10400,
+   "description": "installs; queries=scaffold agent",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "github/awesome-copilot@make-skill-template",
+   "stars": 8900,
+   "description": "installs; queries=scaffold agent",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "vercel/eve@eve",
+   "stars": 8400,
+   "description": "installs; queries=agent evals",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "cursor/plugins@principle-guard-the-context-window",
+   "stars": 7500,
+   "description": "installs; queries=context window",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "samber/cc-skills@skill-progressive-disclosure-design",
+   "stars": 5200,
+   "description": "installs; queries=context window",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "jeffallan/claude-skills@mcp-developer",
+   "stars": 4800,
+   "description": "installs; queries=tool schema",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "muratcankoylan/agent-skills-for-context-engineering@context-engineering-collection",
+   "stars": 4700,
+   "description": "installs; queries=context engineering",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "pydantic/skills@pydantic-ai-harness",
+   "stars": 3500,
+   "description": "installs; queries=context compaction",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "deanpeters/product-manager-skills@context-engineering-advisor",
+   "stars": 3000,
+   "description": "installs; queries=context engineering",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "claw-opus/proactive-self-improving-agent@proactive-self-improving-agent",
+   "stars": 2800,
+   "description": "installs; queries=self improving agent",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "brianlovin/agent-config@workflow",
+   "stars": 2700,
+   "description": "installs; queries=subagent orchestration",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "juliusbrussee/skills@context-canary",
+   "stars": 2200,
+   "description": "installs; queries=context compaction",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "sentimony/skills@subagent-plan-dev",
+   "stars": 2200,
+   "description": "installs; queries=subagent orchestration",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "elastic/agent-skills@observability-service-reliability",
+   "stars": 1800,
+   "description": "installs; queries=agent reliability",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "cheaper-inference/omniroute@omni-compression",
+   "stars": 1600,
+   "description": "installs; queries=prompt compression",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "zubair-trabzada/geo-seo-claude@geo-audit",
+   "stars": 1400,
+   "description": "installs; queries=subagent orchestration",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "denissergeevitch/agents-best-practices@agents-best-practices",
+   "stars": 1200,
+   "description": "installs; queries=context compaction",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "boshu2/agentops@recover",
+   "stars": 1100,
+   "description": "installs; queries=context compaction",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "alirezarezvani/claude-skills@self-improving-agent",
+   "stars": 1100,
+   "description": "installs; queries=self improving agent",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "steel-dev/skills@steel-browser",
+   "stars": 992,
+   "description": "installs; queries=agent reliability",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "dimillian/skills@review-swarm",
+   "stars": 869,
+   "description": "installs; queries=agent reliability",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "grail-computer/self-improving-agent@self-improving-agent",
+   "stars": 537,
+   "description": "installs; queries=self improving agent",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "broomva/harness-engineering@harness-engineering-playbook",
+   "stars": 389,
+   "description": "installs; queries=harness engineering",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "pproenca/dot-skills@harness-engineering",
+   "stars": 322,
+   "description": "installs; queries=harness engineering",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "redis/agent-skills@add-context-gateway",
+   "stars": 306,
+   "description": "installs; queries=prompt compression",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "guanyang/open-agent-hub@harness-engineering",
+   "stars": 203,
+   "description": "installs; queries=harness engineering",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "kangarooking/kangarooking-skills@harness-engineering",
+   "stars": 187,
+   "description": "installs; queries=harness engineering",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "necmttn/ax@efficient-dispatch",
+   "stars": 122,
+   "description": "installs; queries=subagent orchestration",
+   "source": "find-skills"
+  },
+  {
+   "full_name": "samhvw8/dot-claude@prompt-enhancer",
+   "stars": 84,
+   "description": "installs; queries=prompt compression",
+   "source": "find-skills"
+  }
+ ]
+}
