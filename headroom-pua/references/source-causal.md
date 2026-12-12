@@ -129,3 +129,26 @@ pred_will_compress(content, tool):
 | C2 saved 23.7% | 真差异，非 bug——源码级因果已查实 |
 
 结论：**"丢锚点"先查测试脚本与输入构造，不先怀疑工具或改契约。**
+
+## §11 R18 真实语料复验 v2.0 判据（2026-12-12，"奎师那年/湿婆年"检索任务；零算力）
+
+用途：v2.0 的 predict.py 判据在 R17 是用合成语料标定的；R18 用一次真实检索任务的语料复验，**判据 9/9 全对**（`tools/headroom_r18_test.py`，数据 `/workspace/r18_headroom_result.json`）。
+
+| 场景 | detector 类型 | 有损 tok→tok / saved / 锚点 | 无损 tok→tok / saved / 锚点 | predict 预测 |
+|---|---|---|---|---|
+| nexus 裸 URL 列表（36 行） | text conf=0.50 | 516→516 / 0% / 3/3 | 516→516 / 0% / 3/3 lossless=True | skip ✅ |
+| `path:line: url` 检索结果（60 行） | search conf=1.00 | 696→696 / 0% / 3/3 | 696→696 / 0% / 3/3 | skip ✅ |
+| 60 行 markdown 表（本轮一手源） | tabular conf=0.95 | 517→383 / **25.9% / 3/3** | 517→517 / 0% / 0/3 reverted=1 | lossless 值全活 ✅ |
+| Exact 锚点清单单独成消息 | text conf=0.50 | 104→104 / 0% / 3/3 | 104→104 / 0% / 3/3 | skip ✅ |
+| 锚点+URL 混一条 | text conf=0.50 | 592→592 / 0% / 2/2 | 592→592 / 0% / 2/2 | skip ✅ |
+
+**反直觉但已实测确认**：
+1. **裸 URL 列表和 `path:line:` 检索结果都不压**（saved=0%）——R17 路由表说"grep 检索结果压 84.6%"成立的前提是**真实 grep 输出格式**；nexus 这种一行一个 `https://...` 的清单 detector 判 text、判 search 都 passthrough。所以"检索结果一定会压丢锚点"是过宽的印象，predict 按 detector 实判而非按印象。
+2. **markdown 表走 lossless-first 验证过**：有损模式压 25.9%（md 表→`[60]{位,年名}\n1,Prabhava...` CSV 型），值全在；无损模式 round-trip 证明不了就 reverted=1 回退原文、saved=0%。v2.0 表里"markdown 表 14.4% 全活"方向对，本轮实测到 25.9%（表更规整，压缩更狠）。
+
+**"丢锚点先查脚本"第三次应验（与 R14 port-8077、R17 port:8077 同类）**：
+- 第 1、2 次误判：锚点写 `| 40 | Parabhava |` 等带 markdown 分隔符的字面串，压缩后表转 CSV 变成 `40,Parabhava`，字符串匹配失败被误报"锚点 0/3"。
+- 第 3 次误判：search 场景锚点写 `results.md:120:`，但切片后只有 60 行，行号不存在。
+- 修正：锚点用**压缩后仍稳定的纯值**（`Parabhava`/`30,Durmukhi`）而非带格式分隔符的字面串；引擎输出格式会变（md→CSV），**值不变**。这与 §0.4/§13 的教训是同一条：断言前先确认锚点在输入里、且用压缩不破坏的形态。
+
+**真因源码佐证**：`headroom/transforms/content_router.py:354` 的 tabular descriptor 写 `lossless=False, recoverable=True`，content_types=`text/csv`；`compress.py:491-526` 的 `densify()`=`compress(mode="agent")` 强制 round-trip、不过则回退。所以无损模式 saved=0% 是设计使然，不是失效。
