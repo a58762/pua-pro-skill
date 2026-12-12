@@ -149,3 +149,17 @@ PUA #21 复用门有原则缺清单,此清单补齐:
 | OpenCode | 51,200 / 2,000 | bytes / lines |
 
 即"UTF-16 单位"只对 Copilot CLI 成立,Codex/Claude/Hermes 按 characters、OpenCode 按 bytes——**写 skill 时按目标 harness 逐个核阈值,不存在统一上限**。这与 PUA"前 80 字节核心触发词"互补:80 字节是路由权重经验值,上表是硬性截断线,两者都要满足。零 API key 可跑 harness-check 实测自身 skill。
+
+---
+
+## §2g 技能安装与装配纪律（2026-12-12，R10/R14 实测 + 源码/CLI 定性，非榜单）
+
+第三方技能"找到了"≠"装上了"≠"能用了"。三次实测（zhaoxuya520/reverse-skill、wshobson/agents@memory-forensics、ljagiello/ctf-skills@ctf-pwn）把安装拆成可核验的三态，每态都有具体失效模式：
+
+- **`npx skills add -g` 的静默假失败**：目标 SKILL.md 带 `metadata.user-invocable: "false"`（设计为被总控路由调用的子技能）时，skills CLI 全局安装会**过滤**它，输出 `No valid skills found. Skills require a SKILL.md with name and description.`——但**退出码经管道尾（`tail`/`echo`）会被洗成 0**。故：①判断安装成败只能读回文件系统，不看 exit code；②`user-invocable:false` 是"不可直接调用"不是"无效"，不代表技能质量差。
+- **多文件技能必须一并装依赖（否则=假安装）**：一手 SKILL.md 里的相对引用（`references/*.md`、同级 `tools*.md`、跨目录 `../field-journal/x.md`、`../tool-index.md`、`../ops/*.md`）缺一即运行时读不到。装配前先用 `grep -oE '\]\([^)]+\.md'` 抽出全部依赖 + 用仓库 tree（`?recursive=1`）逐个核对存在，再按**原相对路径结构**落地，才能让 `../` 引用成立。
+- **大仓库别 clone 整仓**：633 文件 / 89 个 SKILL.md 的大仓 `git clone --depth 1` 实测 150s 超时。改走 **GitHub Data API**：`GET /git/trees/{branch}?recursive=1` 拿全量 blob 清单 → `GET /contents/{path}?ref=` 取 base64 内容（比 `raw.githubusercontent.com` 稳，后者曾卡死 4 分钟）→ 只取目标技能目录 + 显式依赖。
+- **装配成本是判据的一部分**：同为 STRONG，`memory-forensics` 2 文件 11KB / 零依赖 / `user-invocable:true` 可直接用；`ctf-pwn` 71 文件 1.15MB（含 43 篇 writeups）+ `user-invocable:false` + 4 个 `/ctf-*` pivot，装完仍需总控才能调。**体积大≠差，但"无条件全装"是负收益**——案例库型技能要按需裁剪。
+- **安装后读回三件套（#23 落到文件系统）**：①`SKILL.md` frontmatter 的 `name`/`description` 存在且非空；②每条相对依赖路径 `os.path.exists` 为真；③多个发现目录（`~/.agents/skills` CLI 全局 + `~/.codebuddy/skills` WorkBuddy）**逐字节一致**（`diff -rq` / sha256）。三件套全过才算装成，否则记 UNVERIFIED。
+- **"值不值得装"要先过正交性判据，且不能用关键词命中当判据**：R13 实测——用主题词命中率算正交性，把 `ctf-pwn` 误判为 0.143（"已重复"），但逐字查发现 `ROP/heap/shellcode` 在已装 RE 技能里出现 59/25/23 次却都是**"识别上下文"非"利用能力"**（`ret2libc` 命中=0）。**正确判据=一手 description 的 `do-not-use` 边界**（RE 明说"vuln understood→use pwn"、pwn 明说"blocker is understanding→use RE"=同流水线上下游互补，非重叠）。关键词 proxy 是弱断言，弱断言上判"值得/不值得"比不判更糟。
+- **装/不装用三值门，不硬判**：VERIFIED（四维正交性/自包含/依赖完整/成本全过）=装；NOT-EARNED（成本或路由硬伤，需用户明确接受才算挣得）≠ 直接装；UNVERIFIABLE（判不了，如 `user-invocable:false` 单装不可调用但连总控可用）绝不塌缩成 PASS/FAIL。判据脚本见 `/workspace/tools/r12_eval_worth_install.py`（可执行 artifact、0600、hash-lock）。

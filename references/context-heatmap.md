@@ -278,3 +278,14 @@ tool message 发(前缀为 0),别跟结构化清单混。120/121 是密度相关
 **Decision**:用 headroom 处理多条工具结果时,先按消息类型分流:标识符归结构化/独立消息,
 日志归日志消息且不带标识符;压后跨所有消息核对锚点。与 §11 互补:§11 是单消息内的窗口
 饱和,本节是多消息间的逐消息路由。证据 G3(headroom 0.46.0 三场景对照 + token 绝对值)。
+
+## §13 headroom 压缩决策的完整源码因果链(2026-12-12,R14 逐行读 0.46.0 源码,把 §8-§12 的黑盒观测升级为源码证据)
+
+§8-§12 是黑盒对照实验得出的行为规律(工具名白名单/行结构/内容类型竞争/窗口饱和/逐消息路由)。R14 直接读 headroom 0.46.0 源码,把"是什么"补成"为什么",且**证伪了残留的行数阈值想象**:
+
+- **第一道门=内容类型检测顺序(`transforms/content_detector.py` 第 210-262 行)**：`detect_content_type` 按固定顺序 `json→diff→html→git_status→search(≥0.6)→log(≥0.5)→tabular(≥0.6)→structured_config(≥0.6)→code(≥0.5)→fixed_width` 逐个试,先命中且过阈值者定类型。**log 检测只看前 200 行**,conf=`0.3 + log行占比×0.5 + error行×0.05`——这就是 §10/§11"结构化前缀稀释 log 占比致 conf 跌破 0.5、路由从 build 翻到 tabular 不压"的源码级根因,**不是 120/121 行数阈值**。
+- **第二道门=压缩通道选择(`compress.py` 第 118-120 行)**：源码注释明写"Applies only to content detected as source code; **JSON, log and text tool payloads are not shielded by it**"——即 `protect_recent` 只保护被识别为 code 的近期消息,JSON/log/text 载荷**不受保护**,会进入压缩。这解释了 §6"结构化候选清单 0% 压"与 R14"eval JSON 走 logs 路由压 23.7%"并存:同内容不同工具名→不同检测类型→不同保护。
+- **第三道门=锚点策略(`transforms/anchor_selector.py` 第 84-115 行)**：`DataPattern` 枚举 `SEARCH_RESULTS/LOGS/TIME_SERIES/GENERIC`,对应 `AnchorStrategy` `FRONT_HEAVY(search)/BACK_HEAVY(logs 尾重)/BALANCED(time)`,低于 token 阈值不切分时用 fallback。**logs 走 BACK_HEAVY=保尾部最近条目**,故 logs 路由压缩率高但若标识符在尾部仍可能存活——与 §12"标识符别进日志消息"不矛盾(尾部幸存≠可依赖,前缀/中部照样丢)。
+- **R14 实测(14 场景,零算力,报 token 绝对值)**:A 已下沉正文/B 散文大正文/C 结构化 JSON × read_file/logs/bash,**12/13 场景 saved=0**(结构化一手源整条 SKIP,逐字节保全,8426B 与 20918B 同样不压);唯一 C2=eval JSON 走 logs,saved 578(23.7%)且锚点 8/8 仍存活(尾重策略生效)。同内容同字节、仅工具名不同→差异全由"内容类型竞争+锚点策略"决定。
+- **实操纪律(在 §6/§12 上收口)**:①想知道 headroom 会不会压,先判断"这段会被 detect 成什么类型 + 走哪个工具名",而不是看多长;②要保精确标识符:放结构化(read_file/表格)、或单独一条消息、或干脆不放日志消息;**尾部≠安全**;③压后必跨全部消息验锚点存活;④报 token 绝对值+锚点存活数,不报压缩率百分比(#9)。
+- **5 处"异常"的 #4 教训(再次自证)**:R14 首轮报 4 处"锚点丢失",逐字读回原文全是**测试脚本自身 bug**(`Chain of custody` 大小写 / `profile` 是 v2 臆造词 Volatility3 无此概念 / `hash-lock` 字面不在输入 / D3 锚点没写进输入=无效场景)。**"丢锚点"第一反应查测试脚本与输入构造,不是先怀疑工具或改契约**(与 v7.14 R9 同类,已二次实证)。修法:锚点必须是一手源逐字存在的字面 + `assert` 输入确实含锚点 + py_compile 语法门后再重跑,14/14 存活。

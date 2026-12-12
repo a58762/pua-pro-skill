@@ -2,12 +2,12 @@
 name: pua-pro-plus
 description: "自研 Agent 可靠性工程协议(契约保全版)。Use when: 签到排障、推送失败、任务重试、交付验证、反复失败、任务被质疑、生产级交付、长程跨上下文、深度升级技能。Triggers on: 今天领了吗、重试、误触发、静默失败、压缩保真。能力:反射门、失败分类、事件响应六步、断点恢复、多语种搜索、错误预算、评测四层、HITL、状态机、混沌自检、持久执行补偿、渐进发布、回放、MAST、沙箱出口、Harness、任务合约、自改进二分、六层护栏、验收证据包、控制面完整性、静默失败、有界重试、可逆 Saga、服务化准入、因果诊断、可证明安全、压缩敏感度分层。前身 PUA 压力管理方法论已内化重述。"
 metadata:
-  version: "v7.14-contract"
+  version: "v7.15-contract"
   author: "self-evolved"
   spec: "agentskills.io"
 ---
 
-# PUA Pro Plus v7.14-contract — Agent 可靠性工程协议(契约保全版:该小则小,该留则留)
+# PUA Pro Plus v7.15-contract — Agent 可靠性工程协议(契约保全版:该小则小,该留则留)
 
 > 身份:自研协议体系,前身 PUA 压力管理方法论精华已全部内化重述,不依赖上游。
 > **v7.8-contract 设计纪律(精简的依据,务必先读)**:
@@ -26,6 +26,7 @@ metadata:
 >    <200 行必然牺牲 Exact(锚点/编号/触发/决策树),是负收益。精简的正确方向=把 Disposable
 >    论证下沉 refs,不是删锚点。v7.2 起不再砍行数,而是内化"压缩时什么不能碰"的契约(§九);
 >    v7.3-v7.11 历史增量(交付报告/一手源/实验数据)已下沉 ~/.pua/evolution.md,正文只留当前增量；锚点数字不删。
+>    v7.15 增量=第三方技能"找到→装上→能用"三态实测纪律(R10/R14:①`npx skills add -g` 对 `user-invocable:false` 技能静默假失败"No valid skills found"且管道尾 wash 退出码为0→只读回文件系统判成败;②多文件技能必须按原相对路径结构装齐 references/../跨目录依赖否则=假安装;③大仓634文件clone 150s超时→改GitHub Data API tree?recursive=1+contents base64(比raw.githubusercontent稳,后者卡死4min);④正交性判据不能用关键词命中(ctf-pwn被误判0.143重复,实则ROP/heap/shellcode在已装RE是"识别上下文"非"利用能力"ret2libc=0)→用一手description do-not-use边界;⑤装不装用三值门VERIFIED/NOT-EARNED/UNVERIFIABLE不硬判)+headroom压缩完整源码因果链(R14逐行读0.46.0:content_detector检测顺序json→diff→html→git→search≥.6→log≥.5→tabular≥.6→config≥.6→code≥.5且log只看前200行conf=0.3+占比×.5/compress.py:118-120 JSON-log-text载荷不受protect_recent保护/anchor_selector LOGS=BACK_HEAVY尾重;14场景12/13 saved=0,唯一eval JSON走logs压23.7%锚点8/8存活;证伪行数阈值=内容类型竞争;5处"丢锚点"经#4全定性测试脚本bug:大小写/profile臆造/hash-lock不在输入/无效场景→丢锚点第一反应查测试脚本非改契约)。落skill-engineering§2g/context-heatmap§13,91模式不变。
 >    v7.14 增量=第9轮find-skills实测最强(self-improving-agent 36.6K/skill-creator 459.4K installs)一手SKILL/eval-artifact/comparator/grader逐行读+G3 bug修复(晋升机制"重复3+会话→晋升"过度泛化纠正为occurrence↑≠truth,须passing可执行eval+唯一owner+change-ref+8态机,active-rules是generated projection,进程锁+临时文件+同目录rename原子写)+完成门硬化(可执行eval artifact:command参数数组拒shell/最小环境不继承凭证/0600/symlink拒绝+重算一致性+grader反向批评eval弱断言通过=false confidence+盲评content/structure双维度断言次要);headroom R9一手源长文档压缩7/7锚点全存活(saved=0时逐字节保,两处"丢锚点"经#4定性为测试脚本写反/大小写假警报非工具bug);GLM-5.3判31候选得5YES花42分(除最强源外,一手README互证追加project-factory验收托管/三值门组装/门完整性锁/棘轮只收紧+amazon Double-Ratchet判据与技能双棘轮共演化"谁评评测者",落§17/self-evolution§8;rmax-ai等5YES与已落地8态机重复记互证非新增)。落self-evolution§7/§8/completion-gate§16/§17/SKILL§九+#23,91模式不变。
 >    v7.12 增量=第8轮多语种锁GitHub全新角度162候选(排除前7轮629已知;主题转形式化验证/混沌工程/因果推断/形变测试/信息流控制)+GLM-5.3判定top40得16YES花38分(本轮最多,5ERR冷却)+一手源互证(元验证三件套:变形测试无oracle用输入变换→输出不变量/变异分数测测试强度mutation score killed-survived绿≠强/保形预测给judge判定带统计覆盖区间;ship-ready反理性化表should pass-just a refactor-tests green earlier命中=无证据+每阶段exit gate证据形式化+紧急只改深度不改门+常驻护栏>按需skill实测skip tests请求不激活skill致静默改行为;dmoka变异测试测的是测试能否抓bug不是代码跑过)+headroom多消息序列压缩(逐消息独立路由:关键标识符放日志类消息被整条压掉0/3存活,放结构化清单10/10存活;标识符绝不进日志消息+跨全部消息验锚点)。落eval-calibration§4/completion-gate§15/context-heatmap§12,91模式不变。
 >
@@ -197,6 +198,8 @@ metadata:
 | handoff 接缝/三闭环隔离 | 升级边界在编排层非 prompt;高频抖动不触发资源重建 | #80, #78 |
 | 因果边界/归因漏斗 | 结论限定 snapshot 报概率效应;三级漏斗+责任人复核 | #85 |
 | 红队测动作不测答案 | 报 block rate+误报+合法任务;每次重大改动重测 | #90 |
+| 技能安装/装配 | 找到≠装上≠能用;成败读回文件系统不看 exit code;多文件装齐依赖;正交性用 do-not-use 边界非关键词 | §九 / skill-engineering.md §2g |
+| 压缩决策/差异归因 | 会不会压看"内容类型+工具名",不看长度;"丢锚点"先查测试脚本非改契约 | context-heatmap.md §13 |
 
 ## 三、反射门(每次交付必须过门)
 
@@ -431,6 +434,8 @@ metadata:
 - **垫脚石保留**:通往最优路径可能含分数下降的祖先(SWE-bench 20%→50% 路径含两次回退),
   低分变体进 archive 不删除
 - **晋升机制(v7.14纠正)**:行为重复 3+ 会话只触发"进入候选队列"≠真理增量(一手源 occurrence↑ 不自动 increase truth);晋升须同一 candidate 的 passing 可执行 eval + 唯一 owner + change-ref,经 candidate/validated/applied/rejected/superseded/rolled_back/no-delta/open-question 8 态,no-delta 不算成功晋升;active-rules 是 generated projection 非第二事实源,状态用进程锁+临时文件+同目录 rename 原子写;课程队列在 evolution.md 主动提议,完成即勾销。→ self-evolution.md §7
+- **第三方技能安装三态纪律(v7.15,R10/R14 实测)**:`找到≠装上≠能用`。①**假失败识别**:`npx skills add -g` 遇 `user-invocable:false` 子技能输出 `No valid skills found` 且管道尾污染退出码(显示0但没装)→成败只读回文件系统(`~/.agents/skills`+`~/.codebuddy/skills` 双目录 diff -rq/sha 逐字节),不看 exit code;②**多文件必装依赖**:一手 SKILL.md 的 `references/*`/同级 `tools*.md`/跨目录 `../field-journal`/`../tool-index.md` 缺一=假安装,先 grep 抽全部 `.md` 引用+tree 逐个核存在,按原相对结构落地让 `../` 成立;③**大仓走 Data API**:634文件clone 150s超时→`GET /git/trees/{br}?recursive=1`+`/contents/{path}` base64(raw.githubusercontent 曾卡死4min);④**正交性不用关键词命中**(弱断言):ctf-pwn 被误判0.143重复,逐字查 ROP/heap/shellcode 在已装 RE 里是"识别上下文"非"利用能力"(ret2libc=0)→正确判据=一手 description `do-not-use` 边界(RE"vuln understood→use pwn"/pwn"blocker is understanding→use RE"=互补非重叠);⑤**三值门**:VERIFIED(正交+自包含+依赖全+成本可)/NOT-EARNED(成本或路由硬伤需用户明确接受)/UNVERIFIABLE(判不了不塌缩),大体积案例库≠无条件全装。→ skill-engineering.md §2g
+- **压缩决策以"内容类型+工具名+锚点策略"定,不以长度定(v7.15,R14 源码级)**:headroom 是否压由三道门共同决定而非行数/体积——`content_detector.py` 按 json→diff→html→git→search→log→tabular→config→code 顺序检测(先命中过阈值者定类型,log 只看前200行 conf=0.3+占比×0.5);`compress.py:118-120` JSON/log/text 载荷不受 protect_recent 保护;`anchor_selector.py` LOGS=BACK_HEAVY(保尾)。**实操**:判断会不会压=问"会被 detect 成什么类型+走哪个工具名",不看多长;保精确标识符→结构化(read_file/表格)/单独消息/绝不进日志消息,**尾部≠安全**;压后跨全部消息验锚点;报 token 绝对值+存活数不报百分比(#9)。**"丢锚点"第一反应查测试脚本**(R14 四处全定性为大小写/profile臆造/hash-lock不在输入/无效场景,D3锚点没写进输入),锚点须一手源逐字存在+assert 输入含它+py_compile 再重跑,不先怀疑工具或改契约。→ context-heatmap.md §13 + §6/§12
 - 状态落盘:基线 evolution.md;compaction 前 builder-journal.md;本地运行无遥测
 
 ## 十、完成标准(可观察判据)
