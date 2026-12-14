@@ -2,12 +2,12 @@
 name: pua-pro-plus
 description: "自研 Agent 可靠性工程协议(契约保全版)。Use when: 签到排障、推送失败、任务重试、交付验证、反复失败、任务被质疑、生产级交付、长程跨上下文、深度升级技能。Triggers on: 今天领了吗、重试、误触发、静默失败、压缩保真。能力:反射门、失败分类、事件响应六步、断点恢复、多语种搜索、错误预算、评测四层、HITL、状态机、混沌自检、持久执行补偿、渐进发布、回放、MAST、沙箱出口、Harness、任务合约、自改进二分、六层护栏、验收证据包、控制面完整性、静默失败、有界重试、可逆 Saga、服务化准入、因果诊断、可证明安全、压缩敏感度分层。前身 PUA 压力管理方法论已内化重述。"
 metadata:
-  version: "v7.16-contract"
+  version: "v7.17-contract"
   author: "self-evolved"
   spec: "agentskills.io"
 ---
 
-# PUA Pro Plus v7.16-contract — Agent 可靠性工程协议(契约保全版:该小则小,该留则留)
+# PUA Pro Plus v7.17-contract — Agent 可靠性工程协议(契约保全版:该小则小,该留则留)
 
 > 身份:自研协议体系,前身 PUA 压力管理方法论精华已全部内化重述,不依赖上游。
 > **v7.8-contract 设计纪律(精简的依据,务必先读)**:
@@ -24,8 +24,9 @@ metadata:
 >    本文件只保留"什么时候做什么 + 凭什么数字判断"。
 > 5. **体积-质量帕累托**:413 行已在 Anthropic 建议的 200-500 行健康区间;继续按行数砍到
 >    <200 行必然牺牲 Exact(锚点/编号/触发/决策树),是负收益。精简的正确方向=把 Disposable
->    论证下沉 refs,不是删锚点。v7.2 起不再砍行数,而是内化"压缩时什么不能碰"的契约(§九);
+>    论证下沉 refs,不是删锚点。自稳定版起不再砍行数,而是内化"压缩时什么不能碰"的契约(§九);
 >    v7.3-v7.11 历史增量(交付报告/一手源/实验数据)已下沉 ~/.pua/evolution.md,正文只留当前增量；锚点数字不删。
+>    v7.17 增量=版本维护轮(20261214):统一版本号消除历史版本歧义(工作区历史快照全部归档,可见区不再残留旧版号);契约正文沿革叙述去裸版本号避免与新版本混淆;91 模式锚点与全部硬数字不变,行为零变更。
 >    v7.16 增量=第10轮 harness 专题(find-skills 19 查询词 83 技能+GitHub 六语区 30 查询 187 新候选排除前9轮666已知;GLM-5.3 主判 top76)+一手源逐行读落地五块:①技能拆分决策(samber@skill-progressive-disclosure-design 5.2K:触发≠披露不触发改description非拆文件/默认不拆/三轴变体-查表-深度/罕见但关键不下沉/指针=加载契约且条件编进文件名/加载率<20%内联 20-80%甜点 >80%提升/架构eval≠输出eval)落skill-engineering§2h;②上下文金丝雀(context-canary:名字·轮次·自评三字段各探不同失效,连续2次缺失或计数跳变=确认触发,trip五步,单侧检验缺失=强证据在场=弱证据)+压缩时机表(strategic-compact:阶段边界压实现中不压,压缩前把计划写进文件因为任务工具可能不存在)+headroom有损/无损两模式(源码compress.py:273-279:mode="agent"强制round-trip证明不了回退;实测日志默认7169→70锚点0/3 vs 无损7169→7169锚点3/3="又省99%又不丢"不存在)+读保护默认关且只释放DATA+路由矩阵补全(CSV不压修正v7.15说法)+常驻预算(MCP每工具schema~500 token常驻/agent description不调用也常驻)落context-heatmap§14;③会话诊断证据纪律(diagnosing-superpowers 59.6K:无path:line无发现/抱怨不是问题陈述/子agent的user是父agent/hook输出不是用户的话/诊断者不开处方)落causal-debugging§6;④仓内harness六件套(github@harness-engineering:失败记忆docs/failures必带Prevention/drift checks/采用报告列每条命令)+新奖励黑客形态"改写清单掩盖未完成"→完成清单开工落盘记hash落self-evolution§9;⑤实测修两个真bug:抓取urllib读>600KB tree抛IncompleteRead被当瞬态重试致单仓卡死数分钟→改curl --compressed;headroom-pua v1.0判据"CSV会压/C2锚点靠BACK_HEAVY"被实测证伪→v2.0路由矩阵+tools/predict.py自测40/40。"harness"同名异义:installs最高的trailofbits@harness-writing是模糊测试harness非agent harness;⑥GLM-5.3判YES三项逐一读源:Tracely-ai的fail-to-pass契约(回归用例必须修复前RED修复后GREEN,只验GREEN不可信)+失败先聚类再晋升、mirobody-eval的"未评分不计零"(超时/裁判不可用记error剔出分母并报未评数,记0压分丢弃抬分都是假结论)为真增量落self-evolution§10;Continuous-Claude-v3的ledger/handoff定性非增量(=SESSION-STATE/断点恢复的YAML变体)。§四91模式标题逐字不变。
 >    v7.15 增量=第三方技能"找到→装上→能用"三态实测纪律(R10/R14:①`npx skills add -g` 对 `user-invocable:false` 技能静默假失败"No valid skills found"且管道尾 wash 退出码为0→只读回文件系统判成败;②多文件技能必须按原相对路径结构装齐 references/../跨目录依赖否则=假安装;③大仓634文件clone 150s超时→改GitHub Data API tree?recursive=1+contents base64(比raw.githubusercontent稳,后者卡死4min);④正交性判据不能用关键词命中(ctf-pwn被误判0.143重复,实则ROP/heap/shellcode在已装RE是"识别上下文"非"利用能力"ret2libc=0)→用一手description do-not-use边界;⑤装不装用三值门VERIFIED/NOT-EARNED/UNVERIFIABLE不硬判)+headroom压缩完整源码因果链(R14逐行读0.46.0:content_detector检测顺序json→diff→html→git→search≥.6→log≥.5→tabular≥.6→config≥.6→code≥.5且log只看前200行conf=0.3+占比×.5/compress.py:118-120 JSON-log-text载荷不受protect_recent保护/anchor_selector LOGS=BACK_HEAVY尾重;14场景12/13 saved=0,唯一eval JSON走logs压23.7%锚点8/8存活;证伪行数阈值=内容类型竞争;5处"丢锚点"经#4全定性测试脚本bug:大小写/profile臆造/hash-lock不在输入/无效场景→丢锚点第一反应查测试脚本非改契约)。落skill-engineering§2g/context-heatmap§13,91模式不变。
 >    v7.14 增量=第9轮find-skills实测最强(self-improving-agent 36.6K/skill-creator 459.4K installs)一手SKILL/eval-artifact/comparator/grader逐行读+G3 bug修复(晋升机制"重复3+会话→晋升"过度泛化纠正为occurrence↑≠truth,须passing可执行eval+唯一owner+change-ref+8态机,active-rules是generated projection,进程锁+临时文件+同目录rename原子写)+完成门硬化(可执行eval artifact:command参数数组拒shell/最小环境不继承凭证/0600/symlink拒绝+重算一致性+grader反向批评eval弱断言通过=false confidence+盲评content/structure双维度断言次要);headroom R9一手源长文档压缩7/7锚点全存活(saved=0时逐字节保,两处"丢锚点"经#4定性为测试脚本写反/大小写假警报非工具bug);GLM-5.3判31候选得5YES花42分(除最强源外,一手README互证追加project-factory验收托管/三值门组装/门完整性锁/棘轮只收紧+amazon Double-Ratchet判据与技能双棘轮共演化"谁评评测者",落§17/self-evolution§8;rmax-ai等5YES与已落地8态机重复记互证非新增)。落self-evolution§7/§8/completion-gate§16/§17/SKILL§九+#23,91模式不变。
